@@ -512,7 +512,7 @@ id,marca,nombre,visible,precio_tienda,ml,concentracion,vende_liverpool,titulo_li
 53575,Nina Ricci,Les Sorbets de Nina,si,,,,,,,no encontrado en Liverpool
 942,Coach,Coach,si,,,,,,,no encontrado en Liverpool
 1508,Hugo Boss,Hugo Xx,si,,,,,,,no encontrado en Liverpool
-48115,Coach,Coach Floral Eau The Parfum,si,2650,100,edp,si,Eau de parfum Floral para mujer,https://www.liverpool.com.mx/tienda/pdp/x/1066726181,no encontrado en Liverpool
+48115,Coach,Coach Floral Eau The Parfum,si,2650,100,edp,si,Eau de parfum Floral para mujer,https://www.liverpool.com.mx/tienda/pdp/x/1066726181,encontrado con otro nombre (29-nov); marca y 100 ml comprobados en la página de Liverpool
 72450,Tous,Your Powers,si,,,,,,,no encontrado en Liverpool
 5609,Donna Karan,DKNY Be Delicious Fresh Blossom,si,,,,,,,no encontrado en Liverpool
 62386,Tous,Loveme,si,2900,90,parfum,si,Perfume Loveme para mujer,https://www.liverpool.com.mx/tienda/pdp/x/1142282701,no hay de 100 ml: se usó 90 ml
@@ -536,7 +536,7 @@ id,marca,nombre,visible,precio_tienda,ml,concentracion,vende_liverpool,titulo_li
 71654,Paco Rabanne,Phantom Legion,si,,,,,,,no encontrado en Liverpool
 45343,Coach,Coach For Men,si,,,,,,,no encontrado en Liverpool
 83134,Armaf,Odyssey Aqua Edition,si,,,,,,,no encontrado en Liverpool
-73210,Al Haramain,Amber Oud White Edition,si,2833,100,edp,no,Eau de parfum Amber Oud White unisex,https://www.liverpool.com.mx/tienda/pdp/x/99934738496,no encontrado en Liverpool
+73210,Al Haramain,Amber Oud White Edition,si,2833,100,edp,si,Eau de parfum Amber Oud White unisex,https://www.liverpool.com.mx/tienda/pdp/x/99934738496,encontrado con otro nombre (29-nov); marca y 100 ml comprobados en la página de Liverpool
 62966,Versace,Versace pour Femme Dylan Turquoise,si,,,,,,,no encontrado en Liverpool
 64606,Hugo Boss,Hugo Man,si,,,,,,,no encontrado en Liverpool
 30321,Loewe,Solo Loewe Cedro,si,,,,,,,no encontrado en Liverpool
@@ -608,7 +608,7 @@ id,marca,nombre,visible,precio_tienda,ml,concentracion,vende_liverpool,titulo_li
 64466,Armaf,Odyssey Homme White Edition,si,,,,,,,no encontrado en Liverpool
 115132,Armaf,Odyssey Marshmallow,si,1900,100,edp,no,Eau de parfum ODYSSEY MARSHMALLOW para mujer,https://www.liverpool.com.mx/tienda/pdp/x/1186991008,
 115130,Armaf,Odyssey Go Mango,si,1650,100,edp,no,Eau de parfum ODYSSEY GO MANGO unisex,https://www.liverpool.com.mx/tienda/pdp/x/1187948971,
-98695,Armaf,Odyssey Limoni Fresh,si,1370,100,edp,no,Eau de parfum Odyssey Limoni unisex,https://www.liverpool.com.mx/tienda/pdp/x/1186013847,no encontrado en Liverpool
+98695,Armaf,Odyssey Limoni Fresh,si,1370,100,edp,si,Eau de parfum Odyssey Limoni unisex,https://www.liverpool.com.mx/tienda/pdp/x/1186013847,encontrado con otro nombre (29-nov); marca y 100 ml comprobados en la página de Liverpool
 95752,Lattafa,Yara Candy,si,999,100,edp,no,Eau de parfum Yara Candy para mujer,https://www.liverpool.com.mx/tienda/pdp/x/999673005246,
 12201,Le Labo,Santal 33,si,,,,,,,no encontrado en Liverpool
 132745,Bharara,King Soleil,si,2870,100,edp,no,Eau de parfum King Soleil para hombre,https://www.liverpool.com.mx/tienda/pdp/x/1179805541,
