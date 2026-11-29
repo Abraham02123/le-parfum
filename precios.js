@@ -56,6 +56,10 @@
       if (k[c] < 0) { d.cab.push(nombre); k[c] = d.cab.length - 1; }
     }
     if (k.id < 0) throw new Error('el archivo no tiene la columna «id»');
+    // 29-nov, pedido del dueño: ver de qué precios de tienda salió cada precio y qué porcentaje se aplicó. Solo se
+    // LEEN (si faltan no se crean): las escribe datos/calcular_precios.py.
+    Object.assign(k, { liv: col(d, 'precio_liverpool'), amz: col(d, 'precio_amazon'), prom: col(d, 'precio_promedio'),
+      pcc: col(d, 'porcentaje_con_caja'), psc: col(d, 'porcentaje_sin_caja') });
     return k;
   }
 
@@ -107,6 +111,8 @@
         disp: L.leerDisponible(f[k.disp]) || 'no', temp: L.leerTemporadas(f[k.temp]) || [],
         vis: !['no', '0', 'false', 'oculto', 'ocultar'].includes(L.norm(f[k.vis] || '').trim()),
         ml: String(f[k.ml] || '').replace(/[^0-9]/g, '') };
+      const celda = (i) => (i >= 0 ? f[i] || '' : '');
+      o.ref = { liv: celda(k.liv), amz: celda(k.amz), prom: celda(k.prom), pcc: celda(k.pcc), psc: celda(k.psc) };   // fuera de huella: no es editable
       o.orig = huella(o); o.estado = 'normal';   // estado: normal · nuevo (agregado, aún sin guardar) · quitar
       return o;
     }).filter((o) => o.id);
@@ -149,6 +155,29 @@
     }
     botonGuardar();
   }
+  // Precios de referencia de las tiendas y qué porcentaje del promedio es el precio puesto (29-nov). En el archivo los
+  // porcentajes van con coma decimal («66,7973»); los precios, sin separador de miles.
+  const num = (v) => parseFloat(String(v == null ? '' : v).replace(',', '.'));
+  const pct = (v) => (Math.round(v * 10) / 10).toLocaleString('es-MX') + ' %';
+  // Precio que da la regla: el mismo redondeo que datos/calcular_precios.py (de 50 en 50; si faltan 20 o menos, sube).
+  // Se marca en rojo si el precio puesto se aparta MÁS de un escalón (50): comparar porcentajes daba falsas alarmas en
+  // los baratos, donde un escalón de 50 sobre 500 pesos mueve 10 puntos (Fantasy, CK IN2U; prueba del 29-nov).
+  const redondear = (x) => { const b = Math.floor(x / 50) * 50; return b + 50 - x <= 20 ? b + 50 : b; };
+  function refHtml(o) {
+    const r = o.ref || {}, p = num(r.prom), dinero = (v) => esc(L.dinero(v, C));
+    if (!(p > 0)) return '<div class="ref sin-ref">Sin precio de referencia de tiendas: este precio es el anterior o puesto a mano.</div>';
+    const liv = num(r.liv), amz = num(r.amz);
+    const como = liv > 0 && amz > 0 ? '65 % Liverpool + 35 % Amazon' : liv > 0 ? 'solo Liverpool' : 'solo Amazon';
+    const lado = (nombre, actual, regla) => {
+      const a = L.pesos(actual), real = a > 0 ? (a / p) * 100 : NaN, rg = num(regla), deRegla = rg > 0 ? redondear((p * rg) / 100) : NaN;
+      const lejos = isFinite(real) && isFinite(deRegla) && Math.abs(a - deRegla) > 50;
+      return `<span class="${lejos ? 'lejos' : ''}">${nombre}: ${a > 0 ? dinero(a) : '—'} = ${isFinite(real) ? pct(real) : '—'} del promedio${
+        isFinite(deRegla) ? ` · la regla da ${pct(rg)} → ${dinero(deRegla)}${lejos ? ' (no sigue la regla)' : ''}` : ''}</span>`;
+    };
+    return `<div class="ref"><p>Liverpool ${liv > 0 ? dinero(liv) : 'no lo tiene'} · Amazon ${amz > 0 ? dinero(amz) : 'no lo tiene'}${o.ml ? ` · ${esc(o.ml)} ml` : ''}</p>
+      <p><b>Promedio ${dinero(p)}</b> (${como})</p><p>${lado('Con caja', o.con, r.pcc)}<br>${lado('Sin caja', o.sin, r.psc)}</p></div>`;
+  }
+  const foto = (o) => `<img class="foto" src="img/${encodeURIComponent(o.id)}.webp" loading="lazy" alt="">`;
   function fila(o) {
     const dis = permiso ? '' : ' disabled';
     if (o.estado === 'quitar') {
@@ -157,7 +186,8 @@
         <div class="acciones"><button type="button" class="btn btn-borde" data-a="no-quitar">No quitar</button></div></article>`;
     }
     return `<article class="item${cambios.has(o.id) ? ' cambiado' : ''}${o.vis ? '' : ' oculto-tienda'}" data-id="${esc(o.id)}">
-      <h2>${esc(o.nombre)}<small>${esc(o.marca)}</small></h2>
+      <div class="cabeza">${foto(o)}<h2>${esc(o.nombre)}<small>${esc(o.marca)}</small></h2></div>
+      ${refHtml(o)}
       ${o.estado === 'nuevo' ? '<p class="nota-item">Nuevo: revisa el precio y las épocas sugeridas. Al guardar, la foto, las notas y su página se agregan solas (unos 10 minutos).</p>' : ''}
       <div class="campos">
         <label>Sin caja ($)<input data-c="sin" inputmode="numeric" value="${esc(o.sin)}" class="${valido(o.sin) ? '' : 'mal'}"${dis}></label>
@@ -238,8 +268,11 @@
     if (c === 'sin' || c === 'con') { o[c] = e.target.value.trim(); e.target.classList.toggle('mal', !valido(o[c])); }
     if (c === 'disp') o.disp = e.target.value;
     if (c === 'ml') { o.ml = e.target.value.replace(/[^0-9]/g, ''); e.target.classList.toggle('mal', !mlValido(o.ml)); }
+    if (c === 'sin' || c === 'con') { const ref = art.querySelector('.ref'); if (ref) ref.outerHTML = refHtml(o); }   // el % se recalcula al teclear
     anotar(o, art);
   });
+  // Perfume sin foto (p. ej. recién agregado): se quita el hueco en vez de mostrar la imagen rota.
+  $('#lista').addEventListener('error', (e) => { if (e.target.classList && e.target.classList.contains('foto')) e.target.remove(); }, true);
   $('#lista').addEventListener('click', (e) => {
     const ac = e.target.closest('button[data-a]');
     if (ac) {

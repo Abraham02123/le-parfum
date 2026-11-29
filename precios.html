@@ -32,6 +32,14 @@
     .item.cambiado { border-color: var(--ambar); box-shadow: inset 3px 0 0 var(--ambar); }
     .item.oculto-tienda { opacity: .6; }
     .item h2 { font: 500 16px/1.3 var(--sans); margin: 0 0 10px; }
+    .cabeza { display: flex; gap: 12px; align-items: center; margin: 0 0 8px; }
+    .cabeza h2 { margin: 0; }
+    .foto { width: 72px; height: 72px; object-fit: contain; flex: none; background: var(--papel); border-radius: var(--r); }
+    .ref { font-size: 13px; color: var(--suave); margin: 0 0 10px; line-height: 1.45; }
+    .ref p { margin: 0; }
+    .ref b { color: var(--tinta); font-weight: 500; }
+    .ref .lejos { color: var(--error); font-weight: 500; }
+    .ref.sin-ref { color: var(--ambar); }
     .item h2 small { display: block; color: var(--suave); font-weight: 400; font-size: 13px; }
     .campos { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 10px; } /* minmax(0,…): sin él, las casillas ensanchaban la página a 448 px en un celular de 390 y la barra de Guardar quedaba fuera */
     .campos label { font-size: 13px; color: var(--suave); display: flex; flex-direction: column; gap: 4px; }
@@ -115,6 +123,6 @@
 
   <script src="config.js?v=4b5f1b45"></script>
   <script src="logica.js?v=524c54dd"></script>
-  <script src="precios.js?v=29e2eca3"></script>
+  <script src="precios.js?v=d3f82e89"></script>
 </body>
 </html>
