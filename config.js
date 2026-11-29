@@ -11,6 +11,9 @@ window.TIENDA_CONFIG = {
   // Ejemplo Colombia: '573001234567'. Vacío = no se muestra el botón de WhatsApp.
   whatsapp: '528135905000',                        // 52 81 3590 5000 (26-nov)
 
+  // Cuenta de Instagram, sin «@». Vacío = no se muestra el botón de Instagram (28-nov).
+  instagram: 'leparfum_mty',
+
   // Base de datos en la nube (Supabase, plan gratis). VACÍO = MODO DEMOSTRACIÓN:
   // todo se guarda solo en el navegador donde abres la página (sirve para probar, no para vender).
   supabaseUrl: '',

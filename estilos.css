@@ -193,6 +193,14 @@ h1, h2, h3, h4 { margin: 0; font-weight: 400; }
   display: grid; place-items: center; box-shadow: 0 8px 22px -8px rgba(0,0,0,.45); }
 .wa-flotante svg { width: 30px; fill: #fff; }
 .wa-flotante:hover { background: #17603C; }
+/* Instagram (28-nov): mismo botón redondo, encima del de WhatsApp. */
+.ig-flotante { position: fixed; right: 20px; bottom: 90px; z-index: 25; width: 58px; height: 58px; border-radius: 50%;
+  background: radial-gradient(circle at 30% 107%, #FDF497 0%, #FD5949 45%, #D6249F 60%, #285AEB 90%);
+  display: grid; place-items: center; box-shadow: 0 8px 22px -8px rgba(0,0,0,.45); }
+.ig-flotante svg { width: 30px; fill: #fff; }
+.ig-flotante:hover { filter: brightness(.9); }
+.pie-ig { display: inline-flex; align-items: center; gap: 8px; color: #fff; }
+.pie-ig svg { width: 20px; fill: currentColor; }
 
 /* Ventanas */
 .capa { position: fixed; inset: 0; z-index: 50; background: rgba(30,26,29,.42); display: grid; place-items: center; padding: 20px;
@@ -338,6 +346,7 @@ h1, h2, h3, h4 { margin: 0; font-weight: 400; }
   .mini-rejilla { grid-template-columns: 1fr 1fr; }
   .acorde { grid-template-columns: 96px 1fr; }
   .wa-flotante { width: 52px; height: 52px; right: 14px; bottom: 14px; }
+  .ig-flotante { width: 52px; height: 52px; right: 14px; bottom: 76px; }
 }
 @media (prefers-reduced-motion: reduce) {
   *, *::before, *::after { animation: none !important; transition: none !important; scroll-behavior: auto !important; }

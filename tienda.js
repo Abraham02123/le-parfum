@@ -442,6 +442,12 @@
       $('#wa-flotante').href = consulta; $('#wa-flotante').hidden = false;
       $('#pie-whatsapp').href = consulta; $('#pie-whatsapp').hidden = false;
     }
+    // Instagram (28-nov): la dirección ya viene escrita en index.html; aquí se sigue a config.js por si cambia la cuenta.
+    const IG = String(C.instagram || '').replace(/^@/, '').trim();
+    for (const el of [$('#ig-flotante'), $('#pie-instagram')]) {
+      if (IG) { el.href = `https://www.instagram.com/${IG}/`; } else { el.hidden = true; }
+    }
+    if (IG) $('#pie-instagram').textContent = `Síguenos en Instagram @${IG}`;
     if (C.pagoEnLinea) $('#opcion-en-linea').hidden = false;
     $('#pie-precios').hidden = !C.preciosReferencia;
     $('#faq-precios').hidden = !C.preciosReferencia;
