@@ -232,7 +232,8 @@ for orden, fid in enumerate(miembros):
         else: fotos_nuevas.append(x['fid'])
     if not foto.exists(): sin_foto.append(x['fid'])
     p = {'id': x['fid'], 'nombre': nm['nombre'], 'marca': nm['marca'], 'genero': x['genero'], 'tipo': t, 'familia': fam,
-         'concentracion': concentracion_de(nm['nombre']), 'ml': None, 'precio': None, 'precio_antes': None, 'stock': 0,
+         'concentracion': concentracion_de(nm['nombre']), 'ml': 100,   # tamaño estándar (29-nov, dueño: «por mientras de 100 ml»); precios.csv columna ml manda
+         'precio': None, 'precio_antes': None, 'stock': 0,
          'notas_salida': ', '.join(lista_es(x['salida'])) or None, 'notas_corazon': ', '.join(lista_es(x['corazon'])) or None,
          'notas_fondo': ', '.join(lista_es(x['fondo'])) or None,
          'acordes': [cap(tr(a)) for a in x['acordes']], 'votos': x['votos'], 'anio': x['anio'],

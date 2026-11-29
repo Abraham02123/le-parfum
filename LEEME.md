@@ -103,9 +103,18 @@ como CSV → **Subir hoja corregida**. Antes de aplicar dice cuántos cambian y 
   si la tienda crece conviene reescribir las descripciones con texto propio.
 - **Fotos**: las del frasco que publican las marcas (las mismas que muestra Fragrantica), guardadas aquí en
   formato liviano (6,5 MB las 500). Es práctica común en tiendas de perfumes; el pie de página lo aclara.
-- **Precios** (27-nov, pedido del dueño): por escalones según lo caro del perfume — sin caja 750 / 850 / 950,
-  con caja 1.750 / 1.850 / 1.950, y 2.500 con caja para lo más fino (Tom Ford, Le Labo, Creed, Kilian…).
-  Lo fija `escalon()` en `datos/armar_catalogo.py`; se cambian perfume por perfume en `precios.html`.
+- **Precios** (29-nov, regla del dueño; reemplaza los escalones del 27-nov): porcentaje del precio de tienda
+  departamental (el «precio antes» más alto en Liverpool, tamaño más cercano a 100 ml, lo baja `datos/precio_tienda.py`).
+  Con caja del 55 % al 75 %, sin caja del 32 % al 52 %: el perfume de 7.500 pesos o más lleva 55 % / 32 %, el de
+  1.000 pesos o menos 75 % / 52 %, y en medio sube parejo conforme baja el precio. Redondeo de 100 en 100 hacia abajo
+  (29-nov 09:05; antes el extremo barato era el perfume más barato y se redondeaba de 50 en 50). Cuentas
+  exactas con fracciones en `datos/calcular_precios.py`, que escribe en `precios.csv` los dos precios, `ml`,
+  `precio tienda` y los dos porcentajes (no toca disponible, épocas ni visible). Para rehacerlo: `cd datos &&
+  python -I precio_tienda.py && python -I calcular_precios.py` (lo ya bajado no se vuelve a pedir: borrar
+  `datos/precio_tienda/<id>.json` para repetir uno). Los perfumes nuevos llevan el precio sugerido de `escalon()` hasta
+  que se corra esto. Se siguen pudiendo cambiar uno por uno en `precios.html`.
+- **Mililitros** (29-nov): columna `ml` de `precios.csv`, editable en `precios.html`; por defecto 100 (el tamaño
+  estándar), o el tamaño de Liverpool con el que se calculó el precio.
 - **Disponibilidad**: todos en `no disponible` al empezar → la tienda dice «te lo conseguimos en 2 días a
   1 semana». Se cambia en `precios.html`.
 - **Carrito**: no se vacía al pulsar «Abrir WhatsApp» (el cliente puede volver y corregir); se vacía con

@@ -3,3 +3,10 @@ datos/*.log
 __pycache__/
 reconstruir.lock/
 reconstruir.pendiente
+
+# copias de lo bajado de Liverpool / Palacio para el precio de tienda (29-nov): no se publican
+datos/precio_tienda/
+datos/precio_tienda_busq/
+datos/precio_tienda_fichas/
+datos/precio_palacio_busq/
+datos/*.log

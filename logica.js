@@ -190,17 +190,19 @@
       const p = normalizar({ ...p0 }), r = porId.get(String(p.id));
       if (!r) { if (opciones.soloHoja && p.visible !== false) { p.visible = false; cambiados++; } return p; }
       coinciden++;
-      const antes = JSON.stringify([p.precio_sin_caja, p.precio_con_caja, p.disponible, p.visible, p.temporadas]);
+      const antes = JSON.stringify([p.precio_sin_caja, p.precio_con_caja, p.disponible, p.visible, p.temporadas, p.ml]);
       const sin = pesos(r.sin_caja ?? r.precio_sin_caja), con = pesos(r.con_caja ?? r.precio_con_caja);
       if (sin >= 50 && sin <= 500000) p.precio_sin_caja = sin;
       if (con >= 50 && con <= 500000) p.precio_con_caja = con;
       const d = leerDisponible(r.disponible ?? r.disponibilidad); if (d) p.disponible = d;
       const te = leerTemporadas(r.temporadas ?? r.temporada ?? r.epoca); if (te) p.temporadas = te;
+      // Mililitros del frasco (29-nov, pedido del dueño: «ponle ml a todos y opción de cambiarlos»). Vacío o absurdo = sin tocar.
+      const ml = parseInt(String(r.ml ?? r.mililitros ?? '').replace(/[^0-9]/g, ''), 10); if (ml >= 1 && ml <= 1000) p.ml = ml;
       const vi = norm(r.visible ?? r.mostrar).trim();
       if (['no', '0', 'false', 'oculto', 'ocultar'].includes(vi)) p.visible = false;
       else if (['si', '1', 'true', 'x', 'mostrar'].includes(vi)) p.visible = true;
       normalizar(p);
-      if (JSON.stringify([p.precio_sin_caja, p.precio_con_caja, p.disponible, p.visible, p.temporadas]) !== antes) cambiados++;
+      if (JSON.stringify([p.precio_sin_caja, p.precio_con_caja, p.disponible, p.visible, p.temporadas, p.ml]) !== antes) cambiados++;
       return p;
     });
     return { lista: nueva, coinciden, cambiados, filas: porId.size };

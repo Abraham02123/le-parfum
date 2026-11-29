@@ -26,7 +26,7 @@
   let indice = null;         // buscador_perfumes.json, se baja solo al abrir «Agregar»
   const EPOCA = { P: 'Primavera', V: 'Verano', O: 'Otoño', I: 'Invierno' };
   const GENERO = { m: 'mujer', h: 'hombre', u: 'unisex' };
-  const huella = (o) => JSON.stringify([o.sin, o.con, o.disp, o.temp, o.vis]);
+  const huella = (o) => JSON.stringify([o.sin, o.con, o.disp, o.temp, o.vis, o.ml]);
 
   // ── CSV crudo: se conserva cada celda y el orden de columnas; solo se reescriben las filas que cambian ──
   function partirCsv(t) {
@@ -51,8 +51,8 @@
   function columnas(d) {
     const k = { id: col(d, 'id'), marca: col(d, 'marca'), nombre: col(d, 'nombre'), sin: col(d, 'sin_caja', 'precio_sin_caja'),
       con: col(d, 'con_caja', 'precio_con_caja'), disp: col(d, 'disponible', 'disponibilidad'), temp: col(d, 'temporadas', 'temporada', 'epoca'),
-      vis: col(d, 'visible', 'mostrar') };
-    for (const [c, nombre] of [['sin', 'sin caja'], ['con', 'con caja'], ['disp', 'disponible'], ['temp', 'temporadas'], ['vis', 'visible']]) {
+      vis: col(d, 'visible', 'mostrar'), ml: col(d, 'ml', 'mililitros') };
+    for (const [c, nombre] of [['sin', 'sin caja'], ['con', 'con caja'], ['disp', 'disponible'], ['temp', 'temporadas'], ['vis', 'visible'], ['ml', 'ml']]) {
       if (k[c] < 0) { d.cab.push(nombre); k[c] = d.cab.length - 1; }
     }
     if (k.id < 0) throw new Error('el archivo no tiene la columna «id»');
@@ -105,7 +105,8 @@
       const o = { id: String(f[k.id]).trim(), marca: f[k.marca] || '', nombre: f[k.nombre] || '',
         sin: String(L.pesos(f[k.sin]) || ''), con: String(L.pesos(f[k.con]) || ''),
         disp: L.leerDisponible(f[k.disp]) || 'no', temp: L.leerTemporadas(f[k.temp]) || [],
-        vis: !['no', '0', 'false', 'oculto', 'ocultar'].includes(L.norm(f[k.vis] || '').trim()) };
+        vis: !['no', '0', 'false', 'oculto', 'ocultar'].includes(L.norm(f[k.vis] || '').trim()),
+        ml: String(f[k.ml] || '').replace(/[^0-9]/g, '') };
       o.orig = huella(o); o.estado = 'normal';   // estado: normal · nuevo (agregado, aún sin guardar) · quitar
       return o;
     }).filter((o) => o.id);
@@ -123,6 +124,7 @@
 
   // ── Lista ──
   const valido = (v) => { const n = L.pesos(v); return n >= 50 && n <= 500000; };
+  const mlValido = (v) => v === '' || (/^[0-9]+$/.test(v) && +v >= 1 && +v <= 1000);   // vacío = sin dato
   const enPestana = (o) => (pestana === 'archivo' ? !o.vis && o.estado !== 'quitar' : o.vis || o.estado === 'quitar');
   const coincideTexto = (q, texto) => !q || q.split(/\s+/).every((w) => texto.includes(w));
   function visibles() {
@@ -160,7 +162,8 @@
       <div class="campos">
         <label>Sin caja ($)<input data-c="sin" inputmode="numeric" value="${esc(o.sin)}" class="${valido(o.sin) ? '' : 'mal'}"${dis}></label>
         <label>Con caja ($)<input data-c="con" inputmode="numeric" value="${esc(o.con)}" class="${valido(o.con) ? '' : 'mal'}"${dis}></label>
-        <label class="ancho2">Disponible<select data-c="disp"${dis}>${DISP.map(([v, t]) => `<option value="${v}"${o.disp === v ? ' selected' : ''}>${t}</option>`).join('')}</select></label>
+        <label>Mililitros (ml)<input data-c="ml" inputmode="numeric" value="${esc(o.ml)}" class="${mlValido(o.ml) ? '' : 'mal'}"${dis}></label>
+        <label>Disponible<select data-c="disp"${dis}>${DISP.map(([v, t]) => `<option value="${v}"${o.disp === v ? ' selected' : ''}>${t}</option>`).join('')}</select></label>
         <div class="ancho2"><span class="oculto">Épocas del año</span><div class="epocas" role="group" aria-label="Épocas del año">${L.TEMPORADAS.map((t) =>
           `<button type="button" data-t="${t}" aria-pressed="${o.temp.includes(t)}"${dis}>${L.EMOJI_TEMPORADA[t]} ${t}</button>`).join('')}</div></div>
       </div>
@@ -176,7 +179,7 @@
     botonGuardar();
   }
   function botonGuardar() {
-    const b = $('#guardar'), n = cambios.size, malos = [...cambios.values()].filter((o) => o.estado !== 'quitar' && (!valido(o.sin) || !valido(o.con))).length;
+    const b = $('#guardar'), n = cambios.size, malos = [...cambios.values()].filter((o) => o.estado !== 'quitar' && (!valido(o.sin) || !valido(o.con) || !mlValido(o.ml || ''))).length;
     b.disabled = !n || !permiso || malos > 0;
     b.textContent = !n ? 'No hay cambios' : malos ? `Revisa ${malos} precio${malos > 1 ? 's' : ''} en rojo` : `Guardar ${n} cambio${n > 1 ? 's' : ''}`;
   }
@@ -210,7 +213,7 @@
   function agregar(id) {
     const x = indice.find((y) => y.id === id); if (!x || items.some((o) => o.id === id)) return;
     const o = { id, marca: x.marca, nombre: x.nombre, sin: String(x.sin), con: String(x.con), disp: 'no',
-      temp: [...x.ep].map((e) => EPOCA[e]).filter(Boolean), vis: true, estado: 'nuevo', orig: '' };
+      temp: [...x.ep].map((e) => EPOCA[e]).filter(Boolean), vis: true, estado: 'nuevo', orig: '', ml: '100' };   // 100 ml: el tamaño estándar (29-nov)
     if (!o.temp.length) o.temp = L.TEMPORADAS.slice();
     items.push(o); anotar(o);
     aviso(`«${x.nombre}» agregado. Revísalo en «En la tienda» y pulsa Guardar.`, 'ok');
@@ -234,6 +237,7 @@
     const c = e.target.dataset.c;
     if (c === 'sin' || c === 'con') { o[c] = e.target.value.trim(); e.target.classList.toggle('mal', !valido(o[c])); }
     if (c === 'disp') o.disp = e.target.value;
+    if (c === 'ml') { o.ml = e.target.value.replace(/[^0-9]/g, ''); e.target.classList.toggle('mal', !mlValido(o.ml)); }
     anotar(o, art);
   });
   $('#lista').addEventListener('click', (e) => {
@@ -294,6 +298,7 @@
         if (L.leerDisponible(f[k.disp]) !== o.disp) f[k.disp] = DISP.find(([v]) => v === o.disp)[1];
         f[k.temp] = o.temp.join(' / ');
         f[k.vis] = o.vis ? 'si' : 'no';
+        f[k.ml] = o.ml || '';
       }
       const partes = [aplicados && `${aplicados} cambio${aplicados === 1 ? '' : 's'}`, agregados && `${agregados} agregado${agregados === 1 ? '' : 's'}`,
         quitados && `${quitados} quitado${quitados === 1 ? '' : 's'}`].filter(Boolean);

@@ -83,7 +83,8 @@ mira que llega completo. Comparte el enlace por WhatsApp a alguien: debe salir l
 
 ## Paso 4 · Tus precios, disponibilidad y épocas, desde el celular — 10 minutos una vez
 
-Hoy cada perfume tiene precio sin caja y con caja por escalones (750/850/950 y 1.750/1.850/1.950/2.500) y
+Desde el 29-nov cada perfume tiene precio sin caja (32 % a 52 % del precio de tienda) y con caja (55 % a 75 %),
+mayor el descuento cuanto más caro es el perfume (55 %/32 % desde 7.500 pesos, 75 %/52 % en 1.000 o menos), redondeado de 100 en 100 hacia abajo, y
 **todos dicen «no disponible: te lo conseguimos en 2 días a 1 semana»** hasta que lo cambies.
 
 Ya no hace falta Google: la tienda trae su propia página para editar precios, **`precios.html`**.
