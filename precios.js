@@ -59,7 +59,7 @@
     // 29-nov, pedido del dueño: ver de qué precios de tienda salió cada precio y qué porcentaje se aplicó. Solo se
     // LEEN (si faltan no se crean): las escribe datos/calcular_precios.py.
     Object.assign(k, { liv: col(d, 'precio_liverpool'), amz: col(d, 'precio_amazon'), prom: col(d, 'precio_promedio'),
-      pcc: col(d, 'porcentaje_con_caja'), psc: col(d, 'porcentaje_sin_caja'), pam: col(d, 'peso_amazon') });
+      pcc: col(d, 'porcentaje_con_caja'), psc: col(d, 'porcentaje_sin_caja'), pam: col(d, 'peso_amazon'), fg: col(d, 'factor_gama') });
     return k;
   }
 
@@ -112,11 +112,11 @@
         vis: !['no', '0', 'false', 'oculto', 'ocultar'].includes(L.norm(f[k.vis] || '').trim()),
         ml: String(f[k.ml] || '').replace(/[^0-9]/g, '') };
       const celda = (i) => (i >= 0 ? f[i] || '' : '');
-      o.ref = { liv: celda(k.liv), amz: celda(k.amz), prom: celda(k.prom), pcc: celda(k.pcc), psc: celda(k.psc), pam: celda(k.pam) };   // fuera de huella: no es editable
+      o.ref = { liv: celda(k.liv), amz: celda(k.amz), prom: celda(k.prom), pcc: celda(k.pcc), psc: celda(k.psc), pam: celda(k.pam), fg: celda(k.fg) };   // fuera de huella: no es editable
       o.orig = huella(o); o.estado = 'normal';   // estado: normal · nuevo (agregado, aún sin guardar) · quitar
       return o;
     }).filter((o) => o.id);
-    cambios.clear(); pintar();
+    cambios.clear(); pintarReglas(); pintar();
   }
 
   function marcarClave(ok, motivo) {
@@ -163,6 +163,47 @@
   // Se marca en rojo si el precio puesto se aparta MÁS de un escalón (50): comparar porcentajes daba falsas alarmas en
   // los baratos, donde un escalón de 50 sobre 500 pesos mueve 10 puntos (Fantasy, CK IN2U; prueba del 29-nov).
   const redondear = (x) => { const b = Math.floor(x / 50) * 50; return b + 50 - x <= 20 ? b + 50 : b; };
+  // Gamas por precio de Liverpool (29-nov 16:40, regla del dueño). Los mismos cortes que datos/calcular_precios.py (GAMAS).
+  const GAMAS = [[2000, 'hasta 2.000'], [4000, '2.001 a 4.000'], [Infinity, '4.001 o más']];
+  const gama = (liv) => GAMAS.find(([tope]) => liv <= tope)[1];
+  // Cuadro «Cómo se calculan los precios»: las reglas (los números escritos aquí son los de datos/calcular_precios.py;
+  // si cambian allá, cambiarlos aquí) y los datos sacados del archivo que se acaba de leer.
+  function pintarReglas() {
+    const ref = items.filter((o) => num(o.ref.prom) > 0), sinRef = items.length - ref.length;
+    const dos = ref.filter((o) => num(o.ref.liv) > 0 && num(o.ref.amz) > 0 && num(o.ref.pam) > 0);
+    const ajust = ref.filter((o) => num(o.ref.liv) > 0 && !(num(o.ref.amz) > 0 && num(o.ref.pam) > 0));
+    const soloAmz = ref.filter((o) => !(num(o.ref.liv) > 0)).length;
+    const fuera = ref.filter((o) => num(o.ref.liv) > 0 && num(o.ref.amz) > 0 && !(num(o.ref.pam) > 0)).length;
+    const filas = GAMAS.map(([, n]) => {
+      const b = dos.filter((o) => gama(num(o.ref.liv)) === n), a = ajust.filter((o) => gama(num(o.ref.liv)) === n);
+      const f = num((a[0] || b[0] || { ref: {} }).ref.fg);
+      return `<tr><td>${n}</td><td>${b.length}</td><td>${f > 0 ? pct(f) : '—'}</td><td>${a.length}</td></tr>`;
+    }).join('');
+    $('#reglas-datos').innerHTML = `
+      <p><b>1 · Precio promedio de cada perfume</b> (mismo tamaño en las dos tiendas):</p>
+      <ul>
+        <li>Si Amazon cuesta el 90 % de Liverpool o más: 65 % Liverpool + 35 % Amazon.</li>
+        <li>Si cuesta entre el 50 % y el 90 %: el peso de Amazon baja parejo de 35 % a 25 %.</li>
+        <li>Si cuesta menos de la mitad, Amazon no se considera: suele ser otro producto o no original.</li>
+        <li>Si Amazon no se considera o no lo tiene: Liverpool × el porcentaje promedio de su gama (tabla de abajo).</li>
+        <li>Si solo lo tiene Amazon: el precio de Amazon.</li>
+      </ul>
+      <p><b>2 · Porcentaje promedio por gama</b> (gama = precio en Liverpool). Sale de los perfumes que tienen las dos tiendas,
+        contando también los archivados: cuánto queda su promedio frente a Liverpool.</p>
+      <table class="gamas"><thead><tr><th>Gama</th><th>Perfumes con las dos tiendas</th><th>Promedio frente a Liverpool</th><th>Se aplicó a</th></tr></thead><tbody>${filas}</tbody></table>
+      <p class="nota">Con pocos perfumes en una gama, su porcentaje es menos firme: un solo perfume raro lo mueve.</p>
+      <p><b>3 · Tu precio, sobre el promedio:</b> con caja del 75 % (promedio de 1.000 o menos) al 40 % (6.500 o más); sin
+        caja del 45 % (1.000 o menos) al 20 % (6.000 o más). En medio baja parejo según el precio.</p>
+      <p><b>4 · Redondeo:</b> de 50 en 50; si faltan 20 pesos o menos para el siguiente, sube (1.680 → 1.700; 1.670 → 1.650).</p>
+      <p><b>5 · De dónde salen los datos</b> (${items.length} perfumes, en la tienda y archivados):</p>
+      <ul>
+        <li>${dos.length} con Liverpool y Amazon que cuenta.</li>
+        <li>${ajust.length} con Liverpool y porcentaje de su gama (${fuera} de ellos porque Amazon costaba menos de la mitad).</li>
+        <li>${soloAmz} solo con Amazon.</li>
+        <li>${sinRef} sin precio de referencia: su precio es el anterior o puesto a mano y se ven en ámbar.</li>
+      </ul>
+      <p class="nota">Mercado Libre, Palacio de Hierro, Walmart, Sam's y las tiendas oficiales bloquean a los programas que leen precios: no se usan.</p>`;
+  }
   function refHtml(o) {
     const r = o.ref || {}, p = num(r.prom), dinero = (v) => esc(L.dinero(v, C));
     if (!(p > 0)) return '<div class="ref sin-ref">Sin precio de referencia de tiendas: este precio es el anterior o puesto a mano.</div>';
@@ -170,10 +211,13 @@
     // 29-nov 16:15: el peso de Amazon depende de cuánto cuesta frente a Liverpool (35 % si cuesta 90 % o más; baja a 25 % en 50 %;
     // por debajo de la mitad no cuenta). Lo calcula datos/calcular_precios.py y lo escribe en «peso amazon».
     const w = num(r.pam), razon = liv > 0 && amz > 0 ? pct((amz / liv) * 100) : '';
+    // 29-nov 16:40: sin Amazon que cuente, el promedio es Liverpool × el promedio de su gama (columna «factor gama»).
+    const fg = num(r.fg), g = liv > 0 ? gama(liv) : '';
+    const porGama = fg > 0 ? `Liverpool × ${pct(fg)}, el promedio de la gama ${g}` : 'solo Liverpool';
     const como = liv > 0 && amz > 0
       ? (w > 0 ? `${pct(100 - w)} Liverpool + ${pct(w)} Amazon; Amazon cuesta el ${razon} de Liverpool`
-               : `solo Liverpool: Amazon cuesta el ${razon} de Liverpool, menos de la mitad, y no se considera`)
-      : liv > 0 ? 'solo Liverpool' : 'solo Amazon';
+               : `${porGama}: Amazon cuesta el ${razon} de Liverpool, menos de la mitad, y no se considera`)
+      : liv > 0 ? `${porGama}: Amazon no lo tiene en este tamaño` : 'solo Amazon: Liverpool no lo tiene';
     const lado = (nombre, actual, regla) => {
       const a = L.pesos(actual), real = a > 0 ? (a / p) * 100 : NaN, rg = num(regla), deRegla = rg > 0 ? redondear((p * rg) / 100) : NaN;
       const lejos = isFinite(real) && isFinite(deRegla) && Math.abs(a - deRegla) > 50;
