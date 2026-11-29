@@ -59,7 +59,7 @@
     // 29-nov, pedido del dueño: ver de qué precios de tienda salió cada precio y qué porcentaje se aplicó. Solo se
     // LEEN (si faltan no se crean): las escribe datos/calcular_precios.py.
     Object.assign(k, { liv: col(d, 'precio_liverpool'), amz: col(d, 'precio_amazon'), prom: col(d, 'precio_promedio'),
-      pcc: col(d, 'porcentaje_con_caja'), psc: col(d, 'porcentaje_sin_caja') });
+      pcc: col(d, 'porcentaje_con_caja'), psc: col(d, 'porcentaje_sin_caja'), pam: col(d, 'peso_amazon') });
     return k;
   }
 
@@ -112,7 +112,7 @@
         vis: !['no', '0', 'false', 'oculto', 'ocultar'].includes(L.norm(f[k.vis] || '').trim()),
         ml: String(f[k.ml] || '').replace(/[^0-9]/g, '') };
       const celda = (i) => (i >= 0 ? f[i] || '' : '');
-      o.ref = { liv: celda(k.liv), amz: celda(k.amz), prom: celda(k.prom), pcc: celda(k.pcc), psc: celda(k.psc) };   // fuera de huella: no es editable
+      o.ref = { liv: celda(k.liv), amz: celda(k.amz), prom: celda(k.prom), pcc: celda(k.pcc), psc: celda(k.psc), pam: celda(k.pam) };   // fuera de huella: no es editable
       o.orig = huella(o); o.estado = 'normal';   // estado: normal · nuevo (agregado, aún sin guardar) · quitar
       return o;
     }).filter((o) => o.id);
@@ -167,7 +167,13 @@
     const r = o.ref || {}, p = num(r.prom), dinero = (v) => esc(L.dinero(v, C));
     if (!(p > 0)) return '<div class="ref sin-ref">Sin precio de referencia de tiendas: este precio es el anterior o puesto a mano.</div>';
     const liv = num(r.liv), amz = num(r.amz);
-    const como = liv > 0 && amz > 0 ? '65 % Liverpool + 35 % Amazon' : liv > 0 ? 'solo Liverpool' : 'solo Amazon';
+    // 29-nov 16:15: el peso de Amazon depende de cuánto cuesta frente a Liverpool (35 % si cuesta 90 % o más; baja a 25 % en 50 %;
+    // por debajo de la mitad no cuenta). Lo calcula datos/calcular_precios.py y lo escribe en «peso amazon».
+    const w = num(r.pam), razon = liv > 0 && amz > 0 ? pct((amz / liv) * 100) : '';
+    const como = liv > 0 && amz > 0
+      ? (w > 0 ? `${pct(100 - w)} Liverpool + ${pct(w)} Amazon; Amazon cuesta el ${razon} de Liverpool`
+               : `solo Liverpool: Amazon cuesta el ${razon} de Liverpool, menos de la mitad, y no se considera`)
+      : liv > 0 ? 'solo Liverpool' : 'solo Amazon';
     const lado = (nombre, actual, regla) => {
       const a = L.pesos(actual), real = a > 0 ? (a / p) * 100 : NaN, rg = num(regla), deRegla = rg > 0 ? redondear((p * rg) / 100) : NaN;
       const lejos = isFinite(real) && isFinite(deRegla) && Math.abs(a - deRegla) > 50;

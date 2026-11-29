@@ -43,6 +43,7 @@
 1282 Dior Midnight Poison
 23280 Dior Miss Dior Blooming Bouquet
 11360 Guerlain Shalimar Parfum Initial
+1138 Paco Rabanne Black XS For Her
 6472 Nasomatto Black Afgano
 12258 Elie Saab Le Parfum
 10573 Jimmy Choo Jimmy Choo
@@ -56,6 +57,7 @@
 667 Guerlain Insolence
 13014 Burberry Body
 637 Versace Blue Jeans
+813 Burberry London
 244 Cacharel Eden
 46066 Maison Francis Kurkdjian Baccarat Rouge 540 Extrait de Parfum
 27417 Dior Dior Homme Parfum
@@ -120,6 +122,7 @@
 13066 Trussardi Trussardi Donna 2011
 17256 Dior Dior Homme Cologne 2013
 2366 Amouage Jubilation XXV Man
+2938 Estée Lauder Sensuous
 68404 Givenchy L'Interdit Eau de Parfum Rouge
 33443 Montblanc Legend Spirit
 13675 Roberto Cavalli Roberto Cavalli Eau de Parfum
@@ -215,6 +218,7 @@
 50507 Michael Kors Wonderlust Eau Fresh
 25298 Hugo Boss Boss Ma Vie pour Femme
 66336 Paco Rabanne Lady Million Fabulous
+4791 Halloween Halloween Kiss
 79160 Paco Rabanne Lady Million Royal
 54020 Azzaro Wanted Girl
 1336 Versace Versace pour Femme
