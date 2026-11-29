@@ -51,7 +51,7 @@ VERSION = set('intense intenso elixir night noir absolu absolute extreme sport f
                  'sheer bleue sunlight kiss sunrise delicate berry blast creamy sunshine yellow glitter intimate island '
                  'mysterious beach naked beyond striking lavender vibe vibes ambree silverlake bowtastic lily tiger orchid '
                  'ruby dew reborn florale infrared ristretto infinite lumiere cashmere cocoa flower eclat nude sapphire '
-                 'thunder miami enduring daze honey golden magic exclusif verve scarlet poudree essence society sexy oud sensual').split())
+                 'thunder miami enduring daze honey golden magic exclusif verve scarlet poudree essence society sexy oud sensual najim').split())
 GENERO_EXTRA = {'caballero': 'hombre', 'caballeros': 'hombre', 'dama': 'mujer', 'damas': 'mujer'}
 STD = [15, 20, 30, 35, 40, 50, 60, 75, 80, 90, 100, 110, 118, 120, 125, 150, 200]
 
