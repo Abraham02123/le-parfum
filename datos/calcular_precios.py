@@ -35,7 +35,7 @@
 # (su ejemplo: 1.680 → 1.700; 1.670 → 1.650). Reemplaza el «de 100 en 100 hacia abajo» de las 09:05.
 #
 # Regla (29-nov 14:05): con caja del 75 % (1.000 pesos o menos) al 40 % (6.500 o más); sin caja («suelto») del 45 %
-# (1.000 o menos) al 20 % (6.000 o más). En medio baja en línea recta; arriba del tope queda fijo. Mismo precio → mismo
+# (1.000 o menos) al 25 % (6.000 o más; 20 % hasta las 17:30 del 29-nov, el dueño lo subió a 25 «para evitar el problema»). En medio baja en línea recta; arriba del tope queda fijo. Mismo precio → mismo
 # porcentaje.
 # (Historia del redondeo: de 50 hacia abajo → de 100 hacia abajo 09:05 → de 50 con subida 12:40.) Él eligió «los porcentajes» cuando su ejemplo (3.575) no cuadraba con el 55 %
 # (7.500 × 55 % = 4.125 → 4.100).
@@ -65,6 +65,11 @@ SUBE = 20         # si faltan 20 o menos para el siguiente múltiplo, se sube
 AMZ_MAX, AMZ_MIN = F(35), F(25)          # peso de Amazon en % (29-nov 16:15)
 RAZON_ALTA, RAZON_BAJA = F(9, 10), F(1, 2)   # Amazon ÷ Liverpool: 0,90 o más → 35 %; menos de 0,50 → fuera
 FACTOR_GAMA = True                       # 29-nov 16:40: sin Amazon válido → Liverpool × promedio de su gama
+TOPE_AMAZON_LIVERPOOL = True             # 29-nov 17:40: Amazon más caro que Liverpool cuenta como el precio de Liverpool
+# 29-nov 17:40: una gama con pocos perfumes da un factor que baila (la de «hasta 2.000» tenía 8, con ±13 puntos de
+# diferencia entre ellos). Cada gama necesita MIN_GAMA perfumes; si tiene menos, los que faltan se rellenan con el
+# promedio de TODAS las gamas. Con 15 o más, su factor queda tal cual. Para volver: MIN_GAMA = 0.
+MIN_GAMA = 15
 GAMAS = [(2000, 'hasta 2.000'), (4000, '2.001 a 4.000'), (None, '4.001 o más')]
 
 
@@ -75,7 +80,7 @@ def gama(liv):
 # estatico. y los de sin caja de 45 a 20 igual pero hasta 6000». Cada uno con su propio tope (antes los dos en 7.500;
 # 13:20 era con caja 45-70 y sin caja 20-45; antes 55-75 y 28-48).
 CAJA_MIN, CAJA_MAX, TOPE_CAJA = F(40), F(75), F(6500)
-SUELTO_MIN, SUELTO_MAX, TOPE_SUELTO = F(20), F(45), F(6000)
+SUELTO_MIN, SUELTO_MAX, TOPE_SUELTO = F(25), F(45), F(6000)
 
 
 def porcentajes(p, pmin=PISO):
@@ -121,7 +126,11 @@ def referencia(liv, pal, amz):
     dep = F(sum(dep), len(dep)) if dep else None
     if dep is not None and a:
         peso = peso_amazon(F(a) / dep)
-        ref = (100 - peso) / 100 * dep + peso / 100 * a
+        # 29-nov 17:40: Amazon más caro que Liverpool NO sube la referencia (R.E.M.: Amazon 2.279 contra Liverpool 1.250
+        # subía el promedio a 1.610; casi siempre es un revendedor o otro tamaño). Se cuenta como si costara lo de Liverpool.
+        # La columna «precio amazon» sigue mostrando el precio real. Para volver: TOPE_AMAZON_LIVERPOOL = False.
+        a_ref = min(F(a), dep) if TOPE_AMAZON_LIVERPOOL else F(a)
+        ref = (100 - peso) / 100 * dep + peso / 100 * a_ref
     else:
         peso = F(100) if dep is None else F(0)
         ref = F(dep if dep is not None else a)
@@ -171,7 +180,7 @@ def main():
             cab.append(nueva)
     # 29-nov 16:50: de dónde sale el precio de Liverpool, para comprobarlo desde la página: su enlace y si es un ESTUCHE
     # de regalo (Liverpool no vende el frasco solo; lo pone datos/liverpool_estuches.py).
-    for nueva in ['factor gama', 'liverpool estuche', 'url liverpool']:
+    for nueva in ['factor gama', 'liverpool estuche', 'url liverpool', 'vendedor liverpool']:
         if nueva not in cab:
             cab.append(nueva)
     info_liv = {r['id'].strip(): r for r in csv.DictReader((AQUI / 'precio_tienda.csv').read_text(encoding='utf-8-sig').splitlines())}
@@ -183,7 +192,12 @@ def main():
     for i, (ref, ml, l, pa, a, peso) in tienda.items():
         if i in ids and l and a and peso > 0:
             base.setdefault(gama(l), []).append(ref / l)
-    factor = {n: (sum(v, F(0)) / len(v) if v and FACTOR_GAMA else F(1)) for n, v in ((n, base.get(n, [])) for _, n in GAMAS)}
+    todos = [x for v in base.values() for x in v]
+    general = sum(todos, F(0)) / len(todos) if todos else F(1)
+    def suavizar(v):
+        faltan = max(0, MIN_GAMA - len(v))
+        return (sum(v, F(0)) + faltan * general) / (len(v) + faltan) if (v or faltan) else F(1)
+    factor = {n: (suavizar(base.get(n, [])) if FACTOR_GAMA else F(1)) for _, n in GAMAS}
     aplicados = {n: 0 for _, n in GAMAS}
     for f in filas[1:]:
         if not any(x.strip() for x in f):
@@ -199,7 +213,7 @@ def main():
             # El precio de venta queda como estaba: lo revisa el dueño a mano.
             if f[k['precio promedio']].strip():
                 perdidos.append(f"{i} {f[k['marca']]} {f[k['nombre']]} · visible {f[k['visible']]} · con caja {f[k['con caja']]} · promedio viejo {f[k['precio promedio']]}")
-            for c in ('precio promedio', 'precio liverpool', 'precio amazon', 'peso amazon', 'porcentaje con caja', 'porcentaje sin caja', 'factor gama', 'liverpool estuche', 'url liverpool'):
+            for c in ('precio promedio', 'precio liverpool', 'precio amazon', 'peso amazon', 'porcentaje con caja', 'porcentaje sin caja', 'factor gama', 'liverpool estuche', 'url liverpool', 'vendedor liverpool'):
                 f[k[c]] = ''
             continue
         ref, ml, l, pa, a, peso = tienda[i]
@@ -207,6 +221,8 @@ def main():
         il = info_liv.get(i, {}) if l else {}
         f[k['liverpool estuche']] = 'si' if 'estuche' in (il.get('duda') or '') else ''
         f[k['url liverpool']] = il.get('url') or ''
+        # 29-nov 17:40: «otro» = el precio es de un vendedor de fuera dentro de la página de Liverpool, no de Liverpool.
+        f[k['vendedor liverpool']] = 'otro' if (il.get('vende_liverpool') or '').strip() == 'no' else ''
         if l and not (a and peso > 0):   # Liverpool sin Amazon que cuente → Liverpool × factor de su gama
             ref = l * factor[gama(l)]
             aplicados[gama(l)] += 1
@@ -223,11 +239,11 @@ def main():
             cambiados += 1
             detalle.append(f"{i} {f[k['marca']]} {f[k['nombre']]} ({f[k['visible']]}) · con caja {antes[1]}→{con} · sin caja {antes[0]}→{sin} · liv {l or '-'} amz {a or '-'} peso amz {pct_txt(peso)}" + (f" · gama {gama(l)} × {pct_txt(factor[gama(l)] * 100)} %" if l and not (a and peso > 0) else ''))
 
-    print(f'extremo barato fijo: {pmin} pesos o menos (75 % / 45 %) · con caja 40 % desde 6.500 · sin caja 20 % desde 6.000')
+    print(f'extremo barato fijo: {pmin} pesos o menos (75 % / 45 %) · con caja 40 % desde 6.500 · sin caja 25 % desde 6.000')
     pesos = [v[5] for v in tienda.values() if v[2] and v[4]]
     print(f'Amazon y Liverpool juntos: {len(pesos)} · Amazon 35 %: {sum(x == AMZ_MAX for x in pesos)} · entre 25 y 35 %: {sum(0 < x < AMZ_MAX for x in pesos)} · descartado (<50 %): {sum(x == 0 for x in pesos)}')
     for _, n in GAMAS:
-        print(f'  gama {n:>13}: {len(base.get(n, []))} con las dos tiendas · factor {pct_txt(factor[n] * 100)} % de Liverpool · aplicado a {aplicados[n]}')
+        print(f'  gama {n:>13}: {len(base.get(n, []))} con las dos tiendas (mínimo {MIN_GAMA}; general {pct_txt(general * 100)} %) · factor {pct_txt(factor[n] * 100)} % de Liverpool · aplicado a {aplicados[n]}')
     print(f'con precio de tienda: {len(tienda)} · precios que cambian: {cambiados} · sin precio de tienda: {len(sin_precio)}')
     for ej in [500, 1000, 2000, 3000, 4000, 5000, 6000, 7500, 9000]:
         con, sin, pc, ps = precios(ej, pmin)

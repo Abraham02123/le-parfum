@@ -26,7 +26,7 @@ id,marca,nombre,visible,precio_tienda,ml,concentracion,vende_liverpool,titulo_li
 228,Dior,Fahrenheit,si,3130,100,edt,si,Eau de toilette Fahrenheit para hombre,https://www.liverpool.com.mx/tienda/pdp/x/1145520943,
 13016,Dior,Dior Homme Intense 2011,no,,,,,,,no encontrado en Liverpool
 1460,Viktor&Rolf,Flowerbomb,no,5179,100,edp,no,Eau de parfum Flowerbomb para mujer,https://www.liverpool.com.mx/tienda/pdp/x/1186014339,
-209,Narciso Rodriguez,Narciso Rodriguez For Her,no,,,,,,,no encontrado en Liverpool
+209,Narciso Rodriguez,Narciso Rodriguez For Her,no,3190,100,edt,si,Eau de toilette For Her para mujer,https://www.liverpool.com.mx/tienda/pdp/x/48287336,hay varias concentraciones: edp/edt
 9099,Chanel,Bleu de Chanel,no,3000,100,edt,si,Eau de toilette BLEU DE CHANEL para hombre,https://www.liverpool.com.mx/tienda/pdp/x/1084982147,hay varias concentraciones: edp/edt
 39681,Carolina Herrera,Good Girl,si,3985,100,edp,si,Eau de parfum Carolina Herrera Good Girl para mujer,https://www.liverpool.com.mx/tienda/pdp/x/1151382131,
 6086,Dolce & Gabbana,D&G Anthology l'Impératrice 3,si,,,,,,,no encontrado en Liverpool
@@ -35,7 +35,7 @@ id,marca,nombre,visible,precio_tienda,ml,concentracion,vende_liverpool,titulo_li
 276,Calvin Klein,CK One,no,1800,200,edt,si,Eau de toilette calvin klein one unisex,https://www.liverpool.com.mx/tienda/pdp/x/1109923326,hay varias concentraciones: edt/parfum · no hay de 100 ml: se usó 200 ml
 34696,Armaf,Club de Nuit Intense Man,si,1508,105,edt,si,Eau de toilette Club De Nuit Intense para hombre,https://www.liverpool.com.mx/tienda/pdp/x/1170848698,hay varias concentraciones: edp/edt · no hay de 100 ml: se usó 105 ml
 53,Guerlain,Shalimar Eau de Parfum,no,3980,90,edp,si,Eau de parfum Shalimar unisex,https://www.liverpool.com.mx/tienda/pdp/x/1181772243,no hay de 100 ml: se usó 90 ml
-2318,Versace,Versace pour Homme,si,,,,,,,no encontrado en Liverpool
+2318,Versace,Versace pour Homme,si,3000,100,edt,si,Eau de toilette Pour Homme para hombre,https://www.liverpool.com.mx/tienda/pdp/x/1109921064,
 40031,Versace,Versace pour Homme Dylan Blue,si,3000,100,edt,si,Eau de toilette Dylan Blue para hombre,https://www.liverpool.com.mx/tienda/pdp/x/1074304931,
 214,Dior,Pure Poison,no,,,,,,,no encontrado en Liverpool
 698,Dolce & Gabbana,The One,no,3550,100,edp,si,Eau de parfum The One para mujer,https://www.liverpool.com.mx/tienda/pdp/x/1077498199,
@@ -49,7 +49,7 @@ id,marca,nombre,visible,precio_tienda,ml,concentracion,vende_liverpool,titulo_li
 8442,Giorgio Armani,Acqua di Gioia,no,3990,100,edp,si,Eau de parfum Acqua Di Gioia para mujer,https://www.liverpool.com.mx/tienda/pdp/x/1156161442,
 215,Dior,Dior Addict,no,,,,,,,no encontrado en Liverpool
 56077,Yves Saint Laurent,Libre,no,3360,90,edt,si,Eau de toilette Libre para mujer,https://www.liverpool.com.mx/tienda/pdp/x/1117055252,hay varias concentraciones: edp/edt · no hay de 100 ml: se usó 90 ml
-721,Issey Miyake,L'Eau d'Issey pour Homme,si,,,,,,,no encontrado en Liverpool
+721,Issey Miyake,L'Eau d'Issey pour Homme,si,2760,125,edt,si,Eau de toilette L'eau D'issey Pour Homme para hombre,https://www.liverpool.com.mx/tienda/pdp/x/1074619100,no hay de 100 ml: se usó 125 ml
 170,Lancôme,Hypnose,no,,,,,,,no encontrado en Liverpool
 29727,Giorgio Armani,Acqua di Giò Profumo,no,,,,,,,no encontrado en Liverpool
 1483,Chanel,Chance Eau Fraîche,no,,,,,,,no encontrado en Liverpool
@@ -86,7 +86,7 @@ id,marca,nombre,visible,precio_tienda,ml,concentracion,vende_liverpool,titulo_li
 242,Cacharel,Noa,no,1629,100,edt,no,Eau de toilette Noa para mujer,https://www.liverpool.com.mx/tienda/pdp/x/1174998104,
 171,Lancôme,Poème,no,,,,,,,no encontrado en Liverpool
 1361,Marc Jacobs,Daisy,no,3150,100,edt,si,Eau de toilette Daisy para mujer,https://www.liverpool.com.mx/tienda/pdp/x/64332775,
-14319,Narciso Rodriguez,Narciso Rodriguez For Her Eau de Parfum,no,,,,,,,no encontrado en Liverpool
+14319,Narciso Rodriguez,Narciso Rodriguez For Her Eau de Parfum,no,3690,100,edp,si,Eau de parfum For Her para mujer,https://www.liverpool.com.mx/tienda/pdp/x/1074619428,
 20541,Maison Margiela,Jazz Club,no,3590,100,edt,si,Eau de toilette Replica Jazz Club unisex,https://www.liverpool.com.mx/tienda/pdp/x/1203500790,
 13857,Viktor&Rolf,Spicebomb,no,3999,90,edt,no,Eau de toilette Spicebomb para hombre,https://www.liverpool.com.mx/tienda/pdp/x/1110803369,hay varias concentraciones: edp/edt · no hay de 100 ml: se usó 90 ml
 39314,Parfums de Marly,Layton,no,15000,125,edp,no,Eau de parfum Layton unisex,https://www.liverpool.com.mx/tienda/pdp/x/1173867944,no hay de 100 ml: se usó 125 ml
@@ -112,15 +112,15 @@ id,marca,nombre,visible,precio_tienda,ml,concentracion,vende_liverpool,titulo_li
 412,Giorgio Armani,Armani Code,no,3450,125,edt,si,Eau de toilette Code para hombre,https://www.liverpool.com.mx/tienda/pdp/x/1145676161,hay varias concentraciones: edp/edt/parfum · no hay de 100 ml: se usó 125 ml
 92,Yves Saint Laurent,Cinéma,no,,,,,,,no encontrado en Liverpool
 5752,Versace,Versense,no,,,,,,,no encontrado en Liverpool
-51694,Burberry,Burberry Her,no,,,,,,,no encontrado en Liverpool
+51694,Burberry,Burberry Her,no,3950,100,edp,si,Eau de parfum Her para mujer,https://www.liverpool.com.mx/tienda/pdp/x/1127139339,hay varias concentraciones: edp/parfum
 222,Dior,Dolce Vita,no,,,,,,,no encontrado en Liverpool
 1795,Prada,Infusion d'Iris,no,,,,,,,no encontrado en Liverpool
 614,Chanel,Égoïste Platinum,no,,,,,,,no encontrado en Liverpool
 1251,Joop!,Joop Homme,no,,,,,,,no encontrado en Liverpool
 11721,Lancôme,Trésor Midnight Rose,no,,,,,,,no encontrado en Liverpool
 664,Kenzo,Kenzo Amour,no,3100,100,edp,si,Eau de parfum Amour para mujer,https://www.liverpool.com.mx/tienda/pdp/x/53280439,
-705,Mugler,A*Men,no,,,,,,,no encontrado en Liverpool
-734,Yves Saint Laurent,L'Homme,no,,,,,,,no encontrado en Liverpool
+705,Mugler,A*Men,no,2590,100,edt,si,Eau de toilette A Men para hombre,https://www.liverpool.com.mx/tienda/pdp/x/1109356774,hay varias concentraciones: edp/edt
+734,Yves Saint Laurent,L'Homme,no,2910,100,edt,si,Eau de toilette L´Homme para hombre,https://www.liverpool.com.mx/tienda/pdp/x/1068784812,
 30529,Xerjoff,XJ 1861 Naxos,no,,,,,,,no encontrado en Liverpool
 15211,Mancera,Cedrat Boisé,no,,,,,,,no encontrado en Liverpool
 14669,Chanel,Allure Homme Sport Eau Extrême,no,,,,,,,no encontrado en Liverpool
@@ -190,7 +190,7 @@ id,marca,nombre,visible,precio_tienda,ml,concentracion,vende_liverpool,titulo_li
 46066,Maison Francis Kurkdjian,Baccarat Rouge 540 Extrait de Parfum,no,,,,,,,no encontrado en Liverpool
 22963,Tom Ford,Velvet Orchid,no,4700,100,edp,si,Eau de parfum Velvet Orchid para mujer,https://www.liverpool.com.mx/tienda/pdp/x/1072829042,
 39,Givenchy,Pi,no,2940,100,edt,si,Set eau de toilette pi para hombre,https://www.liverpool.com.mx/tienda/pdp/x/1204569980,estuche de regalo: Liverpool no vende el frasco solo; se usó el precio del estuche
-27417,Dior,Dior Homme Parfum,no,,,,,,,no encontrado en Liverpool
+27417,Dior,Dior Homme Parfum,no,4320,75,parfum,si,Perfume Dior Homme para hombre,https://www.liverpool.com.mx/tienda/pdp/x/1170932591,no hay de 100 ml: se usó 75 ml
 72158,Jean Paul Gaultier,Le Beau Le Parfum,si,3510,125,edp,si,Eau de parfum Le Beau Le Parfum para hombre,https://www.liverpool.com.mx/tienda/pdp/x/1118712974,no hay de 100 ml: se usó 125 ml
 472,Creed,Silver Mountain Water,no,11500,100,edt,no,Eau de toilette Silver Mountain Water unisex,https://www.liverpool.com.mx/tienda/pdp/x/99935868228,
 1822,Tom Ford,Noir de Noir,no,4700,100,edp,si,Eau de parfum Noir para hombre,https://www.liverpool.com.mx/tienda/pdp/x/1072845901,
@@ -254,7 +254,7 @@ id,marca,nombre,visible,precio_tienda,ml,concentracion,vende_liverpool,titulo_li
 1009,Paloma Picasso,Paloma Picasso,no,,,,,,,no encontrado en Liverpool
 12520,Calvin Klein,CK One Shock For Him,no,1600,100,edt,no,Kit eau de toilette one shock for him para hombre,https://www.liverpool.com.mx/tienda/pdp/x/999701021976,estuche de regalo: Liverpool no vende el frasco solo; se usó el precio del estuche
 1835,Lalique,Amethyst,no,,,,,,,no encontrado en Liverpool
-13015,Dior,Dior Homme,no,,,,,,,no encontrado en Liverpool
+13015,Dior,Dior Homme,no,3130,100,edt,si,Eau de toilette Homme para hombre,https://www.liverpool.com.mx/tienda/pdp/x/1145520315,hay varias concentraciones: edt/parfum
 55157,Xerjoff,Erba Pura,si,7800,100,edp,no,Eau de parfum Erba Pura unisex,https://www.liverpool.com.mx/tienda/pdp/x/1192566718,
 1068,Dolce & Gabbana,Light Blue pour Homme,no,2990,100,edt,si,Eau de toilette Light Blue para hombre,https://www.liverpool.com.mx/tienda/pdp/x/1177471140,hay varias concentraciones: edp/edt
 15512,Balenciaga,Florabotanica,no,,,,,,,no encontrado en Liverpool
@@ -294,7 +294,7 @@ id,marca,nombre,visible,precio_tienda,ml,concentracion,vende_liverpool,titulo_li
 15924,By Kilian,Good Girl Gone Bad,no,,,,,,,no encontrado en Liverpool
 38543,Chanel,Chanel No 5 L'Eau,no,,,,,,,no encontrado en Liverpool
 8019,Lancôme,Trésor in Love,si,,,,,,,no encontrado en Liverpool
-829,Azzaro,Azzaro pour Homme,si,,,,,,,no encontrado en Liverpool
+829,Azzaro,Azzaro pour Homme,si,929,100,edt,no,Eau de toilette Pour Homme para hombre,https://www.liverpool.com.mx/tienda/pdp/x/1127549618,
 154,Bvlgari,Black,no,,,,,,,no encontrado en Liverpool
 4908,Avon,Far Away,no,,,,,,,no encontrado en Liverpool
 15261,Maison Margiela,Beach Walk,no,3590,100,edt,si,Eau de toilette Replica Beach Walk unisex,https://www.liverpool.com.mx/tienda/pdp/x/1203502024,
@@ -440,7 +440,7 @@ id,marca,nombre,visible,precio_tienda,ml,concentracion,vende_liverpool,titulo_li
 2271,Lanvin,Rumeur 2 Rose,no,,,,,,,no encontrado en Liverpool
 38254,Valentino,Valentino Uomo Intense,no,,,,,,,no encontrado en Liverpool
 54878,Juliette Has a Gun,Vanilla Vibes,no,,,,,,,no encontrado en Liverpool
-1426,Rochas,Rochas Man,no,,,,,,,no encontrado en Liverpool
+1426,Rochas,Rochas Man,no,2077,100,edt,no,Eau de toilette Man para hombre,https://www.liverpool.com.mx/tienda/pdp/x/99929488401,
 10131,Le Labo,Another 13,no,,,,,,,no encontrado en Liverpool
 83483,Burberry,Goddess,no,4070,100,edp,si,Eau de parfum Goddess para mujer,https://www.liverpool.com.mx/tienda/pdp/x/1158059131,hay varias concentraciones: edp/parfum
 7145,Chanel,Les Exclusifs de Chanel Coromandel,no,,,,,,,no encontrado en Liverpool
@@ -534,11 +534,11 @@ id,marca,nombre,visible,precio_tienda,ml,concentracion,vende_liverpool,titulo_li
 4033,Dior,Dior Homme Sport,si,3440,125,edt,si,Eau de toilette Homme Sport para hombre,https://www.liverpool.com.mx/tienda/pdp/x/1142940950,no hay de 100 ml: se usó 125 ml
 88836,Jean Paul Gaultier,Le Beau Paradise Garden,si,3355,125,edp,si,Eau de parfum Le Beau Paradise Garden para hombre,https://www.liverpool.com.mx/tienda/pdp/x/1150387732,no hay de 100 ml: se usó 125 ml
 71654,Paco Rabanne,Phantom Legion,si,,,,,,,no encontrado en Liverpool
-45343,Coach,Coach For Men,si,,,,,,,no encontrado en Liverpool
+45343,Coach,Coach For Men,si,2730,100,edp,si,Eau de parfum For Men para hombre,https://www.liverpool.com.mx/tienda/pdp/x/1173881840,
 83134,Armaf,Odyssey Aqua Edition,si,,,,,,,no encontrado en Liverpool
 73210,Al Haramain,Amber Oud White Edition,si,2833,100,edp,si,Eau de parfum Amber Oud White unisex,https://www.liverpool.com.mx/tienda/pdp/x/99934738496,encontrado con otro nombre (29-nov); marca y 100 ml comprobados en la página de Liverpool
 62966,Versace,Versace pour Femme Dylan Turquoise,si,,,,,,,no encontrado en Liverpool
-64606,Hugo Boss,Hugo Man,si,,,,,,,no encontrado en Liverpool
+64606,Hugo Boss,Hugo Man,si,2760,125,edt,si,Eau de toilette man para hombre,https://www.liverpool.com.mx/tienda/pdp/x/1073569711,hay varias concentraciones: edp/edt · no hay de 100 ml: se usó 125 ml
 30321,Loewe,Solo Loewe Cedro,si,,,,,,,no encontrado en Liverpool
 417,Giorgio Armani,Emporio Armani Lei,si,,,,,,,no encontrado en Liverpool
 46093,Carolina Herrera,212 VIP Black,si,2890,100,edp,si,Eau de parfum 212 Vip Black para hombre,https://www.liverpool.com.mx/tienda/pdp/x/1109736950,
@@ -549,14 +549,14 @@ id,marca,nombre,visible,precio_tienda,ml,concentracion,vende_liverpool,titulo_li
 8825,Hugo Boss,Boss Bottled Night,si,,,,,,,no encontrado en Liverpool
 75126,Giorgio Armani,Armani Code Parfum,si,4550,125,parfum,si,Perfume Code para hombre,https://www.liverpool.com.mx/tienda/pdp/x/1136935058,no hay de 100 ml: se usó 125 ml
 25694,Bentley,Bentley For Men Absolute,si,,,,,,,no encontrado en Liverpool
-15148,Halloween,Halloween Man,si,,,,,,,no encontrado en Liverpool
+15148,Halloween,Halloween Man,si,1650,125,edt,si,Eau de toilette Man para hombre,https://www.liverpool.com.mx/tienda/pdp/x/1074607888,no hay de 100 ml: se usó 125 ml
 23711,Montblanc,Emblem,si,,,,,,,no encontrado en Liverpool
 3508,Abercrombie Fitch,Fierce,si,2200,100,colonia,si,Colonia Fierce para hombre,https://www.liverpool.com.mx/tienda/pdp/x/1139728151,hay varias concentraciones: colonia/edt
 62578,Ariana Grande,R E M,si,1250,30,edp,si,Eau de parfum R.E.M. para mujer,https://www.liverpool.com.mx/tienda/pdp/x/1194929958,no hay de 100 ml: se usó 30 ml
 83296,Yves Saint Laurent,Libre l'Absolu Platine,si,4100,90,parfum,si,Perfume Libre L'absolu Platine para mujer,https://www.liverpool.com.mx/tienda/pdp/x/1147896511,no hay de 100 ml: se usó 90 ml
 78873,Dolce & Gabbana,Q by Dolce Gabbana,si,3700,100,edp,si,Eau de parfum Q para mujer,https://www.liverpool.com.mx/tienda/pdp/x/1149743797,hay varias concentraciones: edp/parfum
 71708,Paco Rabanne,1 Million Élixir,si,,,,,,,no encontrado en Liverpool
-69818,Moncler,Moncler pour Homme,si,,,,,,,no encontrado en Liverpool
+69818,Moncler,Moncler pour Homme,si,5602,150,edp,no,Eau de parfum Pour Homme para hombre,https://www.liverpool.com.mx/tienda/pdp/x/1153913508,no hay de 100 ml: se usó 150 ml
 638,Versace,Red Jeans,si,,,,,,,no encontrado en Liverpool
 47511,Moschino,Gold Fresh Couture,si,,,,,,,no encontrado en Liverpool
 81927,Paco Rabanne,Phantom Parfum,si,3200,100,parfum,si,Perfume Phantom Parfum para hombre,https://www.liverpool.com.mx/tienda/pdp/x/1139918979,

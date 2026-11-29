@@ -144,11 +144,18 @@ def candidatos(fila, registros, kit=False):
         # la marca: la nuestra, un alias, o la que Liverpool pone está dentro de nuestro nombre (DKNY, Emporio Armani)
         if not (marca_ok(fila['marca'], r.get('brand') or '') or (suya_t and suya_t <= set(norm(fila['nombre'])) | marca_t)): continue
         if (FUERA - (ESTUCHE if kit else set())) & set(tt) or (kit and not ESTUCHE & set(tt)) or any(re.fullmatch(r'\d+pc|cnav\d*', w) for w in tt): continue
-        if not (conc_de(titulo) or {'extracto', 'fragancia', 'agua'} & set(tt)): continue   # tiene que ser un perfume
+        # 29-nov 17:50: «Perfume The Most Wanted para hombre», «Perfume Ralph's Club…»: Liverpool a veces no pone la
+        # concentración en el título sino «Perfume». Cremas, brumas y sets ya quedaron fuera por FUERA.
+        if not (conc_de(titulo) or {'extracto', 'fragancia', 'agua', 'perfume'} & set(tt)): continue   # tiene que ser un perfume
         ignorar = VACIAS | marca_t | suya_t | INOCUAS | (ESTUCHE if kit else set())
         nombre_t = [w for w in norm(fila['nombre']) if w not in ignorar]
-        if not nombre_t: continue   # el nombre es solo la marca («Prada», «Versace pour Femme»): no se sabe cuál es; a mano
-        if not all(w in tt for w in nombre_t): continue
+        # 29-nov 17:50: el nombre es la marca + palabras de género («Versace pour Homme», «Hugo Man», «Azzaro pour
+        # Homme»). Antes se descartaba siempre y 77 perfumes de la tienda quedaban sin precio aunque Liverpool los vende
+        # («Eau de toilette Pour Homme para hombre», VERSACE). Ahora se acepta SOLO si el título trae esas mismas palabras
+        # y ninguna otra (abajo, de_mas vacío): «Eau de toilette para Hombre» a secas NO vale para «Hugo Man».
+        genericas = [w for w in norm(fila['nombre']) if w not in marca_t | suya_t | INOCUAS and w in VACIAS - {'eau', 'de', 'du', 'des', 'd', 'l', 'la', 'le', 'les', 'el', 'the', 'of', 'a', 'parfum', 'perfume', 'toilette', 'cologne', 'colonia', 'edp', 'edt', 'spray', 'vaporizador', 'natural', 'ml', 'en', 'y', 'and', 'et'}]
+        if not nombre_t and not genericas: continue   # el nombre es solo la marca («Prada», «Tous»): no se sabe cuál es; a mano
+        if not all(w in tt for w in (nombre_t or genericas)): continue
         if kit and ({'y', 'and', 'con'} & set(tt) or any(nombre_t.count(w) > tt.count(w) for w in nombre_t)):
             continue   # estuche de DOS perfumes («Club De Nuit Intense Y Club De Nuit W») o nombre incompleto («I Love Love» ≠ «i love»)
         if frase and frase not in ' '.join(tt): continue
@@ -159,6 +166,10 @@ def candidatos(fila, registros, kit=False):
         resto = tt[3:] if tt[:2] == ['eau', 'de'] else tt[1:]
         if nuestra_conc and su_conc and nuestra_conc != su_conc and not ('parfum' in norm(fila['nombre']) and 'parfum' in resto): continue
         de_mas = [w for w in tt if w not in ignorar and w not in nombre_t and not w.isdigit() and len(w) > 1]
+        if not nombre_t:   # nombre genérico (ver arriba): más estricto, una letra suelta o «Colonia» ya es otro perfume
+            de_mas = [w for w in tt if w not in ignorar and not w.isdigit()]   # «Man X» ≠ «Man» (Halloween)
+            if {'colonia', 'cologne'} & set(tt) and not {'colonia', 'cologne'} & set(norm(fila['nombre'])):
+                continue   # «Colonia Homme» es Dior Homme Cologne, otro perfume, no Dior Homme
         if de_mas: continue       # otra versión del perfume (ver INOCUAS)
         salida.append({'pid': r['productId'], 'titulo': titulo, 'marca_suya': r.get('brand'), 'de_mas': de_mas, 'conc': su_conc,
                        'vende_liverpool': 'liverpool' in [str(s).lower() for s in (r.get('seller') or [])]})

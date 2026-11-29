@@ -115,6 +115,14 @@ def buscar(q, bajar=True):
     return out
 
 
+COMUNES = {'eau', 'de', 'du', 'des', 'd', 'l', 'la', 'le', 'les', 'el', 'the', 'of', 'a', 'parfum', 'perfume', 'toilette',
+           'cologne', 'colonia', 'edp', 'edt', 'spray', 'vaporizador', 'natural', 'ml', 'en', 'y', 'and', 'et'}
+UNIDADES = {'oz', 'onzas', 'onza', 'fl', 'ounce', 'ounces', 'mililitros', 'ml', 'pieza', 'piezas', 'pack', 'unidad'}
+# adornos de los títulos de Amazon que no cambian el producto (no son otra versión)
+ADORNOS = {'anuncio', 'patrocinado', 'perfumes', 'gianni', 'elegante', 'aroma', 'amaderado', 'amaderada', 'aromatico',
+           'fragancia', 'original', 'nuevo', 'sellado', 'sealed'}
+
+
 def coincide(fila, titulo, conc_obj, otras):
     tt = L.norm(titulo); s = set(tt)
     marca_t = set(L.norm(fila['marca']))
@@ -124,7 +132,17 @@ def coincide(fila, titulo, conc_obj, otras):
     if (FUERA_AMZ - nuestras) & s: return False   # 29-nov: una palabra de nuestro nombre no descarta (p. ej. «Body»)
     ign = L.VACIAS | marca_t | L.INOCUAS
     nombre_t = [w for w in L.norm(fila['nombre']) if w not in ign]
-    if not nombre_t or not all(w in s for w in nombre_t): return False
+    if not nombre_t:
+        # 29-nov: los nombres hechos solo de marca + género («Hugo Man», «Versace pour Homme», «Azzaro pour Homme»)
+        # se descartaban SIEMPRE: 79 perfumes visibles quedaban sin precio. Ahora se exigen esas palabras de género y el
+        # título no puede traer ninguna palabra de más (sería otra versión: «Man X», «Homme Intense»), ni «colonia»
+        # si nuestro nombre no la lleva. El nombre que es solo la marca («Prada») sigue a mano.
+        genericas = [w for w in L.norm(fila['nombre']) if w not in marca_t | L.INOCUAS and w in L.VACIAS - COMUNES]
+        if not genericas or not all(w in s for w in genericas): return False
+        if {'colonia', 'cologne'} & s and not {'colonia', 'cologne'} & nuestras: return False
+        de_mas = [w for w in tt if w not in ign and w not in nuestras and w not in UNIDADES | ADORNOS and not re.fullmatch(r'\d+(ml|oz)', w) and not w.isdigit() and len(w) > 1]
+        if de_mas: return False
+    elif not all(w in s for w in nombre_t): return False
     if 'le parfum' in ' '.join(L.norm(fila['nombre'])) and 'le parfum' not in ' '.join(tt): return False
     # 29-nov: «Eau Sauvage» y «Sauvage» son perfumes distintos de Dior y se mezclaban. Si nuestro nombre empieza con
     # «eau X», el título tiene que traer «eau X»; si no, el título no puede traer «eau X» (sí «X eau de …»).

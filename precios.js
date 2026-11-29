@@ -59,7 +59,7 @@
     // 29-nov, pedido del dueño: ver de qué precios de tienda salió cada precio y qué porcentaje se aplicó. Solo se
     // LEEN (si faltan no se crean): las escribe datos/calcular_precios.py.
     Object.assign(k, { liv: col(d, 'precio_liverpool'), amz: col(d, 'precio_amazon'), prom: col(d, 'precio_promedio'),
-      pcc: col(d, 'porcentaje_con_caja'), psc: col(d, 'porcentaje_sin_caja'), pam: col(d, 'peso_amazon'), fg: col(d, 'factor_gama'), est: col(d, 'liverpool_estuche'), url: col(d, 'url_liverpool') });
+      pcc: col(d, 'porcentaje_con_caja'), psc: col(d, 'porcentaje_sin_caja'), pam: col(d, 'peso_amazon'), fg: col(d, 'factor_gama'), est: col(d, 'liverpool_estuche'), url: col(d, 'url_liverpool'), vend: col(d, 'vendedor_liverpool') });
     return k;
   }
 
@@ -138,7 +138,7 @@
     const fF = $('#f-fuente').value, fG = $('#f-gama').value, fR = $('#f-razon').value, fP = $('#f-pct').value, orden = $('#f-orden').value;
     const pasa = (o) => {
       const d = diag(o);
-      if (fF && !(fF === 'estuche' ? d.estuche : fF === 'lejos' ? d.lejos : fF === 'revisar' ? d.revisar : d.fuente === fF)) return false;
+      if (fF && !(fF === 'estuche' ? d.estuche : fF === 'otro' ? d.otro : fF === 'amzcara' ? d.amzcara : fF === 'lejos' ? d.lejos : fF === 'revisar' ? d.revisar : d.fuente === fF)) return false;
       if (fG && d.gama !== fG) return false;
       if (fR && !(isFinite(d.razon) && (fR === 'm50' ? d.razon < 50 : fR === '50a90' ? d.razon >= 50 && d.razon < 90 : fR === '90a100' ? d.razon >= 90 && d.razon <= 100 : d.razon > 100))) return false;
       if (fP && !(isFinite(d.pctCon) && (fP === 'm45' ? d.pctCon < 45 : fP === '45a60' ? d.pctCon >= 45 && d.pctCon < 60 : d.pctCon >= 60))) return false;
@@ -154,7 +154,7 @@
   function contarFiltros() {
     const base = items.filter(enPestana).map(diag);
     const cumple = {
-      'f-fuente': (d, v) => (v === 'estuche' ? d.estuche : v === 'lejos' ? d.lejos : v === 'revisar' ? d.revisar : d.fuente === v),
+      'f-fuente': (d, v) => (v === 'estuche' ? d.estuche : v === 'otro' ? d.otro : v === 'amzcara' ? d.amzcara : v === 'lejos' ? d.lejos : v === 'revisar' ? d.revisar : d.fuente === v),
       'f-gama': (d, v) => d.gama === v,
       'f-razon': (d, v) => isFinite(d.razon) && (v === 'm50' ? d.razon < 50 : v === '50a90' ? d.razon >= 50 && d.razon < 90 : v === '90a100' ? d.razon >= 90 && d.razon <= 100 : d.razon > 100),
       'f-pct': (d, v) => isFinite(d.pctCon) && (v === 'm45' ? d.pctCon < 45 : v === '45a60' ? d.pctCon >= 45 && d.pctCon < 60 : d.pctCon >= 60),
@@ -208,7 +208,7 @@
     $('#reglas-datos').innerHTML = `
       <p><b>1 · Precio promedio de cada perfume</b> (mismo tamaño en las dos tiendas):</p>
       <ul>
-        <li>Si Amazon cuesta el 90 % de Liverpool o más: 65 % Liverpool + 35 % Amazon.</li>
+        <li>Si Amazon cuesta el 90 % de Liverpool o más: 65 % Liverpool + 35 % Amazon. Si Amazon es más caro que Liverpool, cuenta como si costara lo de Liverpool: el promedio nunca queda arriba de Liverpool.</li>
         <li>Si cuesta entre el 50 % y el 90 %: el peso de Amazon baja parejo de 35 % a 25 %.</li>
         <li>Si cuesta menos de la mitad, Amazon no se considera: suele ser otro producto o no original.</li>
         <li>Si Amazon no se considera o no lo tiene: Liverpool × el porcentaje promedio de su gama (tabla de abajo).</li>
@@ -217,9 +217,10 @@
       <p><b>2 · Porcentaje promedio por gama</b> (gama = precio en Liverpool). Sale de los perfumes que tienen las dos tiendas,
         contando también los archivados: cuánto queda su promedio frente a Liverpool.</p>
       <table class="gamas"><thead><tr><th>Gama</th><th>Perfumes con las dos tiendas</th><th>Promedio frente a Liverpool</th><th>Se aplicó a</th></tr></thead><tbody>${filas}</tbody></table>
-      <p class="nota">Con pocos perfumes en una gama, su porcentaje es menos firme: un solo perfume raro lo mueve.</p>
+      <p class="nota">Cada gama necesita 15 perfumes para usar su propio porcentaje. Si tiene menos, los que faltan se rellenan con el
+        promedio de todas las gamas, para que un solo perfume raro no lo mueva.</p>
       <p><b>3 · Tu precio, sobre el promedio:</b> con caja del 75 % (promedio de 1.000 o menos) al 40 % (6.500 o más); sin
-        caja del 45 % (1.000 o menos) al 20 % (6.000 o más). En medio baja parejo según el precio.</p>
+        caja del 45 % (1.000 o menos) al 25 % (6.000 o más). En medio baja parejo según el precio.</p>
       <p><b>4 · Redondeo:</b> de 50 en 50; si faltan 20 pesos o menos para el siguiente, sube (1.680 → 1.700; 1.670 → 1.650).</p>
       <p><b>5 · De dónde salen los datos</b> (${items.length} perfumes, en la tienda y archivados):</p>
       <ul>
@@ -228,6 +229,7 @@
         <li>${soloAmz} solo con Amazon: ninguna tienda departamental lo tiene. Se marcan en rojo para revisarlos.</li>
         <li>${items.filter((o) => o.ref.est === 'si').length} donde Liverpool solo vende el estuche de regalo (frasco con extras):
           se usa el precio del estuche, porque en Liverpool cuesta lo mismo que el frasco solo (CH Men: 2.850 los dos).</li>
+        <li>${items.filter((o) => o.ref.vend === 'otro').length} con precio de otro vendedor dentro de la página de Liverpool (no de Liverpool): se marcan para revisarlos.</li>
         <li>${sinRef} sin precio de referencia: su precio es el anterior o puesto a mano y se ven en ámbar.</li>
       </ul>
       <p class="nota">Mercado Libre, Palacio de Hierro, Walmart, Sam's y las tiendas oficiales bloquean a los programas que leen precios: no se usan.</p>`;
@@ -241,10 +243,10 @@
     const fuente = !(p > 0) ? 'sinref' : !(liv > 0) ? 'soloamz' : amz > 0 && w > 0 ? 'dos' : amz > 0 ? 'descartado' : 'gama';
     const lado = (actual, regla) => { const a = L.pesos(actual), rg = num(regla); return a > 0 && rg > 0 && p > 0 ? Math.abs(a - redondear((p * rg) / 100)) : NaN; };
     const dc = lado(o.con, r.pcc), ds = lado(o.sin, r.psc), dif = Math.max(isFinite(dc) ? dc : 0, isFinite(ds) ? ds : 0);
-    const lejos = dif > 50, estuche = r.est === 'si';
-    return { fuente, estuche, lejos, dif, gama: liv > 0 ? gama(liv) : '', razon: liv > 0 && amz > 0 ? (amz / liv) * 100 : NaN,
+    const lejos = dif > 50, estuche = r.est === 'si', otro = r.vend === 'otro', amzcara = liv > 0 && amz > liv;
+    return { fuente, estuche, otro, amzcara, lejos, dif, gama: liv > 0 ? gama(liv) : '', razon: liv > 0 && amz > 0 ? (amz / liv) * 100 : NaN,
       pctCon: p > 0 && L.pesos(o.con) > 0 ? (L.pesos(o.con) / p) * 100 : NaN,
-      revisar: lejos || estuche || fuente === 'soloamz' || fuente === 'sinref' || fuente === 'descartado' };
+      revisar: lejos || estuche || otro || fuente === 'soloamz' || fuente === 'sinref' || fuente === 'descartado' };
   }
   function marcas(d) {
     const m = [];
@@ -252,7 +254,9 @@
     if (d.fuente === 'sinref') m.push(['alerta', 'Sin precio de referencia']);
     if (d.lejos) m.push(['alerta', 'No sigue la regla']);
     if (d.estuche) m.push(['aviso', 'Liverpool solo lo vende en estuche de regalo']);
+    if (d.otro) m.push(['aviso', 'Precio de otro vendedor dentro de Liverpool, no de Liverpool']);
     if (d.fuente === 'descartado') m.push(['aviso', 'Amazon cuesta menos de la mitad: no cuenta']);
+    if (d.amzcara) m.push(['', 'Amazon más caro que Liverpool: cuenta como el precio de Liverpool']);
     if (d.fuente === 'gama' || d.fuente === 'descartado') m.push(['', 'Liverpool × promedio de su gama']);
     if (d.fuente === 'dos') m.push(['ok', 'Liverpool y Amazon']);
     return m.length ? `<p class="marcas">${m.map(([c, t]) => `<span class="marca ${c}">${t}</span>`).join('')}</p>` : '';
