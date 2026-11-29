@@ -1,625 +1,625 @@
-id,marca,nombre,sin caja,con caja,disponible,temporadas,visible,ml,precio tienda,porcentaje con caja,porcentaje sin caja
-707,Mugler,Alien,1000,1600,con y sin caja,Primavera / Otoño,si,100,2289,"71,0338","48,0338"
-704,Mugler,Angel,1600,2400,no disponible,Otoño / Invierno,no,100,3690,"66,7231","43,7231"
-485,Dolce & Gabbana,Light Blue,1400,2200,no disponible,Primavera / Verano,no,100,3250,"68,0769","45,0769"
-611,Chanel,Coco Mademoiselle,1400,2200,no disponible,Primavera / Otoño,no,100,3290,"67,9538","44,9538"
-14982,Lancôme,La Vie Est Belle,1600,2500,con y sin caja,Otoño / Invierno,si,100,3900,"66,0769","43,0769"
-1018,Tom Ford,Black Orchid,1600,2500,no disponible,Otoño / Invierno,no,100,3900,"66,0769","43,0769"
-25324,Yves Saint Laurent,Black Opium,1600,2500,con y sin caja,Otoño / Invierno,si,90,3800,"66,3846","43,3846"
-219,Dior,Hypnotic Poison,1400,2200,no disponible,Otoño / Invierno,no,100,3340,"67,8","44,8"
-210,Dior,J'adore,1400,2200,con y sin caja,Primavera / Verano,si,100,3340,"67,8","44,8"
-31861,Dior,Sauvage,1400,2100,no disponible,Primavera / Verano,no,100,3130,"68,4462","45,4462"
-1825,Tom Ford,Tobacco Vanille,2800,4900,no disponible,Otoño / Invierno,no,100,9000,55,32
-17,Hermès,Terre d'Hermès,1900,3000,no disponible,Primavera / Verano,no,200,4890,"63,0308","40,0308"
-631,Versace,Crystal Noir,1700,2600,no disponible,Primavera / Otoño,no,90,4000,"65,7692","42,7692"
-16657,Versace,Eros,1300,2000,no disponible,Primavera / Otoño,no,100,3000,"68,8462","45,8462"
-253,Calvin Klein,Euphoria,1200,1800,no disponible,Primavera / Otoño / Invierno,no,100,2700,"69,7692","46,7692"
-33519,Maison Francis Kurkdjian,Baccarat Rouge 540,4300,7400,no disponible,Otoño / Invierno,no,70,13549,55,32
-632,Versace,Bright Crystal,1700,2600,con y sin caja,Primavera / Verano,si,90,4000,"65,7692","42,7692"
-1733,Chloé,Chloé Eau de Parfum,850,1850,no disponible,Primavera / Verano,no,100,,,
-9828,Creed,Aventus,3800,6600,no disponible,Otoño / Invierno,no,100,12000,55,32
-5521,Yves Saint Laurent,La Nuit de l'Homme,1500,2400,no disponible,Primavera / Otoño,no,100,3600,67,44
-1834,Lalique,Encre Noire,750,1750,no disponible,Primavera / Otoño,no,100,,,
-3747,Paco Rabanne,1 Million,1300,1900,no disponible,Otoño / Invierno,no,100,2850,"69,3077","46,3077"
-410,Giorgio Armani,Acqua di Giò,1400,2100,no disponible,Primavera / Verano,no,100,3070,"68,6308","45,6308"
-430,Jean Paul Gaultier,Le Mâle,1400,2100,con y sin caja,Primavera / Otoño,si,125,3100,"68,5385","45,5385"
-228,Dior,Fahrenheit,1400,2100,con y sin caja,Primavera / Otoño,si,100,3130,"68,4462","45,4462"
-13016,Dior,Dior Homme Intense 2011,950,1950,no disponible,Primavera / Otoño,no,100,,,
-1460,Viktor&Rolf,Flowerbomb,2000,3200,no disponible,Primavera / Otoño,no,100,5179,"62,1415","39,1415"
-209,Narciso Rodriguez,Narciso Rodriguez For Her,850,1850,no disponible,Primavera / Verano,no,100,,,
-9099,Chanel,Bleu de Chanel,1300,2000,no disponible,Primavera / Otoño,no,100,3000,"68,8462","45,8462"
-39681,Carolina Herrera,Good Girl,1700,2600,con y sin caja,Primavera / Otoño / Invierno,si,100,3985,"65,8154","42,8154"
-6086,Dolce & Gabbana,D&G Anthology l'Impératrice 3,850,1850,con y sin caja,Primavera / Verano,si,100,,,
-18453,Giorgio Armani,Sì,1700,2600,no disponible,Primavera / Otoño,no,100,4100,"65,4615","42,4615"
-8069,Chanel,Chance Eau Tendre,950,1950,con y sin caja,Primavera / Verano,si,100,,,
-276,Calvin Klein,CK One,800,1300,no disponible,Primavera / Verano,no,200,1800,"72,5385","49,5385"
-34696,Armaf,Club de Nuit Intense Man,700,1100,con y sin caja,Primavera / Otoño,si,105,1508,"73,4369","50,4369"
-53,Guerlain,Shalimar Eau de Parfum,1700,2600,no disponible,Primavera / Otoño,no,90,3980,"65,8308","42,8308"
-2318,Versace,Versace pour Homme,850,1850,con y sin caja,Primavera / Verano,si,100,,,
-40031,Versace,Versace pour Homme Dylan Blue,1300,2000,con y sin caja,Primavera / Verano,si,100,3000,"68,8462","45,8462"
-214,Dior,Pure Poison,950,1950,no disponible,Primavera / Verano,no,100,,,
-698,Dolce & Gabbana,The One,1500,2300,no disponible,Primavera / Otoño,no,100,3550,"67,1538","44,1538"
-456,Lolita Lempicka,Lolita Lempicka,750,1750,no disponible,Otoño / Invierno,no,100,,,
-31623,Maison Margiela,By The Fireplace,1500,2400,no disponible,Otoño / Invierno,no,100,3590,"67,0308","44,0308"
-507,Davidoff,Cool Water,900,1400,no disponible,Primavera / Verano,no,125,2000,"71,9231","48,9231"
-12426,Prada,Prada Candy,1600,2600,no disponible,Otoño / Invierno,no,80,3950,"65,9231","42,9231"
-50757,Yves Saint Laurent,Y Eau de Parfum,950,1950,no disponible,Primavera / Otoño,no,100,,,
-498,Donna Karan,DKNY Be Delicious,1100,1600,con y sin caja,Primavera / Verano,si,100,2400,"70,6923","47,6923"
-218,Dior,Poison,1400,2200,no disponible,Primavera / Otoño,no,100,3340,"67,8","44,8"
-8442,Giorgio Armani,Acqua di Gioia,1700,2600,no disponible,Primavera / Verano,no,100,3990,"65,8","42,8"
-215,Dior,Dior Addict,950,1950,no disponible,Primavera / Otoño / Invierno,no,100,,,
-56077,Yves Saint Laurent,Libre,1500,2200,no disponible,Primavera / Verano,no,90,3360,"67,7385","44,7385"
-721,Issey Miyake,L'Eau d'Issey pour Homme,850,1850,con y sin caja,Primavera / Verano,si,100,,,
-170,Lancôme,Hypnose,850,1850,no disponible,Primavera / Otoño,no,100,,,
-29727,Giorgio Armani,Acqua di Giò Profumo,950,1950,no disponible,Primavera / Verano,no,100,,,
-1483,Chanel,Chance Eau Fraîche,950,1950,no disponible,Primavera / Verano,no,100,,,
-147,Nina Ricci,Nina,850,1850,con y sin caja,Primavera / Verano,si,100,,,
-72,Kenzo,Flower by Kenzo,1100,1700,con y sin caja,Primavera / Otoño,si,100,2510,"70,3538","47,3538"
-600,Britney Spears,Fantasy,400,700,con y sin caja,Primavera / Verano,si,100,950,75,52
-413,Giorgio Armani,Armani Code For Women,950,1950,no disponible,Primavera / Otoño,no,100,,,
-43297,Guerlain,Mon Guerlain,1700,2700,no disponible,Primavera / Otoño,no,100,4150,"65,3077","42,3077"
-25967,Chanel,Bleu de Chanel Eau de Parfum,1600,2400,no disponible,Primavera / Otoño,no,100,3650,"66,8462","43,8462"
-61856,Jean Paul Gaultier,Le Mâle Le Parfum,1400,2200,no disponible,Otoño / Invierno,no,125,3305,"67,9077","44,9077"
-975,Aquolina,Pink Sugar,750,1750,no disponible,Otoño / Invierno,no,100,,,
-184,Lancôme,Miracle,1400,2200,con y sin caja,Primavera / Verano,si,100,3300,"67,9231","44,9231"
-28711,Chanel,Chanel No 5 Parfum,950,1950,no disponible,Primavera / Otoño,no,100,,,
-644,Versace,Versace Man Eau Fraîche,1300,2000,con y sin caja,Primavera / Verano,si,100,3000,"68,8462","45,8462"
-238,Cacharel,Amor Amor,750,1750,con y sin caja,Primavera / Verano,si,100,,,
-9045,Paco Rabanne,Lady Million,1400,2100,con y sin caja,Primavera / Otoño,si,80,3200,"68,2308","45,2308"
-83,Elizabeth Arden,Green Tea,500,700,no disponible,Primavera / Verano,no,100,999,75,52
-50384,Ariana Grande,Cloud,1100,1600,no disponible,Otoño / Invierno,no,100,2400,"70,6923","47,6923"
-18,Hermès,Un Jardin sur le Nil,1600,2400,no disponible,Primavera / Verano,no,100,3700,"66,6923","43,6923"
-30947,Jean Paul Gaultier,Ultra Mâle,1300,2000,no disponible,Otoño / Invierno,no,125,2995,"68,8615","45,8615"
-70,Kenzo,Kenzo Jungle l'Éléphant,850,1850,no disponible,Otoño / Invierno,no,100,,,
-2056,Dolce & Gabbana,The One For Men,1200,1900,no disponible,Otoño / Invierno,no,100,2750,"69,6154","46,6154"
-607,Chanel,Allure Homme Sport,950,1950,no disponible,Primavera / Verano,no,100,,,
-609,Chanel,Coco Eau de Parfum,1600,2600,no disponible,Otoño / Invierno,no,100,3950,"65,9231","42,9231"
-913,Nautica,Nautica Voyage,400,700,con y sin caja,Primavera / Verano,si,100,950,75,52
-31666,Paco Rabanne,Olympea,1500,2300,no disponible,Primavera / Otoño,no,80,3520,"67,2462","44,2462"
-221,Dior,Dune,950,1950,no disponible,Otoño / Invierno,no,100,,,
-62615,By Kilian,Angels' Share,950,2500,no disponible,Otoño / Invierno,no,100,,,
-172,Lancôme,Trésor,1600,2500,no disponible,Primavera / Otoño,no,100,3790,"66,4154","43,4154"
-701,Givenchy,Ange ou Démon,1600,2500,no disponible,Otoño / Invierno,no,100,3880,"66,1385","43,1385"
-6458,Byredo,Bal d'Afrique,950,2500,no disponible,Primavera / Verano,no,100,,,
-728,Moschino,Cheap & Chic I Love Love,750,1750,con y sin caja,Primavera / Verano,si,100,,,
-610,Chanel,Chance Eau de Toilette,950,1950,no disponible,Otoño / Invierno,no,100,,,
-242,Cacharel,Noa,800,1100,no disponible,Primavera / Verano,no,100,1629,"73,0646","50,0646"
-171,Lancôme,Poème,850,1850,no disponible,Primavera / Otoño,no,100,,,
-1361,Marc Jacobs,Daisy,1400,2100,no disponible,Primavera / Verano,no,100,3150,"68,3846","45,3846"
-14319,Narciso Rodriguez,Narciso Rodriguez For Her Eau de Parfum,850,1850,no disponible,Primavera / Otoño,no,100,,,
-20541,Maison Margiela,Jazz Club,1500,2400,no disponible,Otoño / Invierno,no,100,3590,"67,0308","44,0308"
-13857,Viktor&Rolf,Spicebomb,1700,2600,no disponible,Otoño / Invierno,no,90,3999,"65,7723","42,7723"
-39314,Parfums de Marly,Layton,4800,8200,no disponible,Otoño / Invierno,no,125,15000,55,32
-427,Jean Paul Gaultier,Classique,1400,2200,con y sin caja,Primavera / Otoño,si,100,3300,"67,9231","44,9231"
-51411,Tom Ford,Lost Cherry,3800,6600,no disponible,Otoño / Invierno,no,100,12100,55,32
-31909,Dolce & Gabbana,The One For Men Eau de Parfum,1500,2300,no disponible,Otoño / Invierno,no,100,3450,"67,4615","44,4615"
-4410,Juicy Couture,Viva La Juicy,700,1100,no disponible,Primavera / Otoño / Invierno,no,150,1510,"73,4308","50,4308"
-50239,Tom Ford,Ombre Leather 2018,950,2500,no disponible,Otoño / Invierno,no,100,,,
-68415,Dior,Sauvage Élixir,950,1950,no disponible,Primavera / Otoño,no,100,,,
-29157,Lancôme,La Nuit Trésor,1600,2500,no disponible,Otoño / Invierno,no,100,3850,"66,2308","43,2308"
-39029,Prada,Prada l'Homme,950,1950,no disponible,Primavera / Otoño,no,100,,,
-55,Guerlain,Samsara Eau de Parfum,950,1950,no disponible,Primavera / Otoño,no,100,,,
-52002,Montblanc,Explorer,1300,2000,con y sin caja,Primavera / Otoño,si,100,2920,"69,0923","46,0923"
-51488,Givenchy,L'Interdit Eau de Parfum,1700,2600,no disponible,Primavera / Otoño,no,80,4020,"65,7077","42,7077"
-4,Givenchy,Organza,950,1950,no disponible,Primavera / Otoño,no,100,,,
-15963,Chanel,Coco Noir,1600,2600,no disponible,Primavera / Otoño,no,100,3950,"65,9231","42,9231"
-383,Hugo Boss,Boss Bottled,1600,2400,con y sin caja,Otoño / Invierno,si,100,3700,"66,6923","43,6923"
-18471,Paco Rabanne,Invictus,1300,1900,no disponible,Primavera / Verano,no,100,2850,"69,3077","46,3077"
-14681,Guerlain,La Petite Robe Noire,1400,2200,con y sin caja,Otoño / Invierno,si,100,3270,"68,0154","45,0154"
-802,Britney Spears,Midnight Fantasy,500,700,no disponible,Otoño / Invierno,no,100,1050,"74,8462","51,8462"
-804,Burberry,London For Men,850,1850,no disponible,Otoño / Invierno,no,100,,,
-81642,Jean Paul Gaultier,Le Mâle Élixir,1500,2400,no disponible,Otoño / Invierno,no,125,3590,"67,0308","44,0308"
-412,Giorgio Armani,Armani Code,1500,2300,no disponible,Primavera / Otoño,no,125,3450,"67,4615","44,4615"
-92,Yves Saint Laurent,Cinéma,950,1950,no disponible,Primavera / Otoño / Invierno,no,100,,,
-5752,Versace,Versense,850,1850,no disponible,Primavera / Verano,no,100,,,
-51694,Burberry,Burberry Her,850,1850,no disponible,Primavera / Otoño,no,100,,,
-222,Dior,Dolce Vita,950,1950,no disponible,Otoño / Invierno,no,100,,,
-1795,Prada,Infusion d'Iris,950,1950,no disponible,Primavera / Otoño,no,100,,,
-614,Chanel,Égoïste Platinum,950,1950,no disponible,Primavera / Verano,no,100,,,
-1251,Joop!,Joop Homme,750,1750,no disponible,Primavera / Otoño / Invierno,no,100,,,
-11721,Lancôme,Trésor Midnight Rose,850,1850,no disponible,Primavera / Otoño,no,100,,,
-664,Kenzo,Kenzo Amour,1400,2100,no disponible,Primavera / Otoño / Invierno,no,100,3100,"68,5385","45,5385"
-705,Mugler,A*Men,850,1850,no disponible,Otoño / Invierno,no,100,,,
-734,Yves Saint Laurent,L'Homme,950,1950,no disponible,Primavera / Otoño,no,100,,,
-30529,Xerjoff,XJ 1861 Naxos,950,2500,no disponible,Otoño / Invierno,no,100,,,
-15211,Mancera,Cedrat Boisé,950,1950,no disponible,Primavera / Verano,no,100,,,
-14669,Chanel,Allure Homme Sport Eau Extrême,950,1950,no disponible,Primavera / Verano,no,100,,,
-1276,Cacharel,Loulou,750,1750,no disponible,Otoño / Invierno,no,100,,,
-720,Issey Miyake,L'Eau d'Issey,850,1850,no disponible,Primavera / Verano,no,100,,,
-52180,Versace,Eros Flame,1500,2300,no disponible,Primavera / Verano,no,100,3500,"67,3077","44,3077"
-52802,Giorgio Armani,Emporio Armani Stronger With You Intensely,950,1950,no disponible,Otoño / Invierno,no,100,,,
-45639,Mugler,Aura Mugler,850,1850,no disponible,Primavera / Otoño,no,100,,,
-686,Gucci,Gucci Rush,850,1850,no disponible,Primavera / Otoño,no,100,,,
-55795,Lancôme,Idole,1400,2100,no disponible,Primavera / Otoño,no,100,3200,"68,2308","45,2308"
-669,Lacoste,Lacoste pour Femme,750,1750,no disponible,Primavera / Otoño,no,100,,,
-1282,Dior,Midnight Poison,950,1950,no disponible,Primavera / Otoño,no,100,,,
-9677,Gucci,Gucci Guilty,1700,2700,no disponible,Primavera / Otoño,no,60,4140,"65,3385","42,3385"
-152,Bvlgari,Omnia Crystalline,1400,2100,no disponible,Primavera / Verano,no,100,3100,"68,5385","45,5385"
-23280,Dior,Miss Dior Blooming Bouquet,950,1950,no disponible,Primavera / Verano,no,100,,,
-75805,Lattafa,Khamrah,900,1300,no disponible,Otoño / Invierno,no,100,1900,"72,2308","49,2308"
-62036,Giorgio Armani,My Way,1400,2100,no disponible,Primavera / Otoño,no,100,3070,"68,6308","45,6308"
-48100,Dior,Sauvage Eau de Parfum,1600,2500,no disponible,Primavera / Verano,no,100,3760,"66,5077","43,5077"
-474,Creed,Green Irish Tweed,5300,9100,no disponible,Primavera / Verano,no,100,16590,55,32
-81,Elizabeth Arden,5th Avenue,600,900,con y sin caja,Primavera / Verano,si,125,1345,"73,9385","50,9385"
-29675,Tom Ford,Noir Extrême,1900,2900,no disponible,Otoño / Invierno,no,100,4700,"63,6154","40,6154"
-248,Calvin Klein,Obsession,1300,1900,no disponible,Otoño / Invierno,no,100,2850,"69,3077","46,3077"
-11360,Guerlain,Shalimar Parfum Initial,950,1950,no disponible,Primavera / Otoño,no,100,,,
-1138,Paco Rabanne,Black XS For Her,850,1850,no disponible,Otoño / Invierno,no,100,,,
-6472,Nasomatto,Black Afgano,950,2500,no disponible,Otoño / Invierno,no,100,,,
-55858,Moschino,Toy Boy,1300,1900,no disponible,Primavera / Otoño,no,100,2800,"69,4615","46,4615"
-43871,Parfums de Marly,Delina,3200,5500,no disponible,Primavera / Verano,no,100,10000,55,32
-536,Estée Lauder,Pleasures,1100,1600,no disponible,Primavera / Verano,no,100,2300,71,48
-46663,Mancera,Red Tobacco,1600,2500,no disponible,Otoño / Invierno,no,120,3900,"66,0769","43,0769"
-508,Davidoff,Cool Water,1000,1500,con y sin caja,Primavera / Verano,si,100,2099,"71,6185","48,6185"
-12258,Elie Saab,Le Parfum,850,1850,no disponible,Primavera / Otoño,no,100,,,
-40069,Chanel,Chanel No 5 Eau de Parfum,950,1950,no disponible,Primavera / Otoño,no,100,,,
-236,Cacharel,Anais Anais,800,1100,con y sin caja,Primavera / Verano,si,100,1610,"73,1231","50,1231"
-10573,Jimmy Choo,Jimmy Choo,850,1850,no disponible,Otoño / Invierno,no,100,,,
-4322,By Kilian,"Love, Don't Be Shy",950,2500,no disponible,Primavera / Otoño,no,100,,,
-35561,Dior,Poison Girl,1400,2200,no disponible,Otoño / Invierno,no,100,3340,"67,8","44,8"
-1849,Tom Ford,Tuscan Leather,2800,4900,no disponible,Otoño / Invierno,no,100,9000,55,32
-18021,Montale,Intense Café,1300,2000,no disponible,Primavera / Otoño / Invierno,no,100,2900,"69,1538","46,1538"
-3865,Diptyque,Philosykos Eau de Parfum,950,2500,no disponible,Primavera / Verano,no,100,,,
-17666,Bentley,Bentley For Men Intense,1200,1700,no disponible,Otoño / Invierno,no,100,2550,"70,2308","47,2308"
-819,Burberry,Burberry Brit,850,1850,no disponible,Otoño / Invierno,no,100,,,
-3,Givenchy,Amarige,1400,2100,no disponible,Primavera / Otoño,no,100,3200,"68,2308","45,2308"
-93,Yves Saint Laurent,Opium 1977,950,1950,no disponible,Otoño / Invierno,no,100,,,
-78,Kenzo,L'Eau par Kenzo,850,1850,no disponible,Primavera / Verano,no,100,,,
-10464,Frédéric Malle,Portrait of a Lady,950,2500,no disponible,Primavera / Otoño / Invierno,no,100,,,
-26358,Bvlgari,Bvlgari Man in Black,850,1850,no disponible,Otoño / Invierno,no,100,,,
-257,Calvin Klein,Eternity,1500,2300,con y sin caja,Primavera / Verano,si,100,3499,"67,3108","44,3108"
-16939,Parfums de Marly,Herod,2600,4500,no disponible,Otoño / Invierno,no,125,8195,55,32
-327,Cerruti,1881,850,1850,no disponible,Primavera / Verano,no,100,,,
-48434,Chloé,Nomade,850,1850,no disponible,Primavera / Otoño,no,100,,,
-36679,Narciso Rodriguez,Narciso Poudrée,1500,2300,no disponible,Primavera / Otoño,no,90,3450,"67,4615","44,4615"
-38914,Yves Saint Laurent,Mon Paris,1400,2100,no disponible,Primavera / Verano,no,90,3100,"68,5385","45,5385"
-51,Guerlain,L'Instant de Guerlain,950,1950,no disponible,Primavera / Otoño / Invierno,no,100,,,
-36416,Mugler,Angel Muse,850,1850,no disponible,Otoño / Invierno,no,100,,,
-993,Sarah Jessica Parker,Lovely,750,1750,no disponible,Primavera / Otoño,no,100,,,
-44894,Gucci,Gucci Bloom,1400,2200,no disponible,Primavera / Otoño,no,100,3350,"67,7692","44,7692"
-44035,Dolce & Gabbana,Light Blue Eau Intense pour Homme,850,1850,con y sin caja,Primavera / Verano,si,100,,,
-59532,Giorgio Armani,Acqua di Giò Profondo,1600,2500,no disponible,Primavera / Verano,no,100,3810,"66,3538","43,3538"
-39358,Zadig & Voltaire,This Is Her,1500,2200,no disponible,Otoño / Invierno,no,100,3365,"67,7231","44,7231"
-667,Guerlain,Insolence,950,1950,no disponible,Primavera / Otoño,no,100,,,
-13014,Burberry,Body,850,1850,no disponible,Primavera / Otoño,no,100,,,
-637,Versace,Blue Jeans,850,1850,no disponible,Primavera / Verano,no,100,,,
-813,Burberry,London,850,1850,no disponible,Primavera / Verano,no,100,,,
-6529,Givenchy,Ange ou Démon Le Secret,1600,2500,no disponible,Primavera / Verano,no,100,3880,"66,1385","43,1385"
-1000,Burberry,Weekend For Women,850,1850,no disponible,Primavera / Otoño,no,100,,,
-244,Cacharel,Eden,750,1750,no disponible,Primavera / Otoño,no,100,,,
-46066,Maison Francis Kurkdjian,Baccarat Rouge 540 Extrait de Parfum,950,2500,no disponible,Otoño / Invierno,no,100,,,
-22963,Tom Ford,Velvet Orchid,1900,2900,no disponible,Primavera / Otoño,no,100,4700,"63,6154","40,6154"
-39,Givenchy,Pi,950,1950,no disponible,Otoño / Invierno,no,100,,,
-27417,Dior,Dior Homme Parfum,950,1950,no disponible,Primavera / Otoño / Invierno,no,100,,,
-72158,Jean Paul Gaultier,Le Beau Le Parfum,1500,2300,con y sin caja,Otoño / Invierno,si,125,3510,"67,2769","44,2769"
-472,Creed,Silver Mountain Water,3600,6300,no disponible,Primavera / Verano,no,100,11500,55,32
-1822,Tom Ford,Noir de Noir,1900,2900,no disponible,Primavera / Otoño / Invierno,no,100,4700,"63,6154","40,6154"
-4193,Montblanc,Individuel,850,1850,no disponible,Primavera / Otoño,no,100,,,
-213,Dior,Miss Dior Chérie,950,1950,no disponible,Otoño / Invierno,no,100,,,
-9,Hermès,Eau des Merveilles,1600,2500,no disponible,Primavera / Verano,no,100,3880,"66,1385","43,1385"
-3750,Bvlgari,Jasmin Noir,850,1850,no disponible,Primavera / Otoño / Invierno,no,100,,,
-735,Yves Saint Laurent,Kouros,950,1950,no disponible,Primavera / Otoño,no,100,,,
-1801,Frédéric Malle,Musc Ravageur,950,2500,no disponible,Otoño / Invierno,no,100,,,
-153,Bvlgari,Aqva pour Homme,850,1850,no disponible,Primavera / Verano,no,100,,,
-15540,Yves Saint Laurent,Manifesto,950,1950,no disponible,Otoño / Invierno,no,100,,,
-3575,Byredo,Gypsy Water,950,2500,no disponible,Primavera / Verano,no,100,,,
-45651,Jean Paul Gaultier,Scandal,1600,2400,no disponible,Primavera / Otoño / Invierno,no,80,3730,"66,6","43,6"
-455,Lolita Lempicka,L de Lolita Lempicka,750,1750,no disponible,Otoño / Invierno,no,100,,,
-297,Carolina Herrera,212 Men,1200,1900,con y sin caja,Primavera / Verano,si,100,2750,"69,6154","46,6154"
-372,Clinique,Clinique Happy,800,1100,no disponible,Primavera / Verano,no,100,1599,"73,1569","50,1569"
-934,Calvin Klein,CK IN2U For Her,750,1750,con y sin caja,Primavera / Verano,si,100,,,
-11444,Mugler,A*Men Pure Havane,850,1850,no disponible,Otoño / Invierno,no,100,,,
-9370,Chloé,Love,850,1850,no disponible,Primavera / Otoño,no,100,,,
-62318,Yves Saint Laurent,Libre Intense,950,1950,no disponible,Primavera / Otoño,no,100,,,
-11801,Xerjoff,Lira,950,2500,no disponible,Primavera / Otoño,no,100,,,
-565,Hugo Boss,Deep Red,850,1850,no disponible,Primavera / Verano,no,100,,,
-19,Hermès,Un Jardin en Méditerranée,1600,2400,no disponible,Primavera / Verano,no,100,3700,"66,6923","43,6923"
-37735,Guerlain,L'Homme Idéal Eau de Parfum,1500,2400,no disponible,Otoño / Invierno,no,100,3590,"67,0308","44,0308"
-45258,Giorgio Armani,Emporio Armani Stronger With You,1500,2300,con y sin caja,Otoño / Invierno,si,100,3500,"67,3077","44,3077"
-43718,Chanel,Gabrielle,1600,2500,no disponible,Primavera / Verano,no,100,3850,"66,2308","43,2308"
-66,Guerlain,Champs Élysées Eau de Toilette,950,1950,no disponible,Primavera / Verano,no,100,,,
-15294,Amouage,Interlude Man,950,2500,no disponible,Otoño / Invierno,no,100,,,
-2060,Guerlain,Aqua Allegoria Mandarine Basilic,950,1950,no disponible,Primavera / Verano,no,100,,,
-6697,Tom Ford,Grey Vetiver,1600,2500,no disponible,Primavera / Otoño,no,100,3900,"66,0769","43,0769"
-818,Burberry,Burberry Women,850,1850,no disponible,Primavera / Otoño,no,100,,,
-17796,Dior,Miss Dior 2012,950,1950,no disponible,Primavera / Otoño,no,100,,,
-899,Creed,Virgin Island Water,950,2500,no disponible,Primavera / Otoño,no,100,,,
-26127,Narciso Rodriguez,Narciso,850,1850,no disponible,Primavera / Otoño,no,100,,,
-4573,Tauer Perfumes,02 L'Air du Désert Marocain,950,2500,no disponible,Primavera / Otoño,no,100,,,
-920,Amouage,Reflection Man,950,2500,no disponible,Primavera / Otoño,no,100,,,
-65414,Afnan,9PM,750,1750,no disponible,Otoño / Invierno,no,100,,,
-348,Chopard,Casmir,850,1850,no disponible,Otoño / Invierno,no,100,,,
-1215,Moschino,Moschino Funny,1000,1500,no disponible,Primavera / Verano,no,100,2100,"71,6154","48,6154"
-12192,Tom Ford,Neroli Portofino,2800,4900,no disponible,Primavera / Verano,no,100,9000,55,32
-15335,Dolce & Gabbana,Dolce Gabbana pour Femme,850,1850,no disponible,Otoño / Invierno,no,100,,,
-7399,Yves Saint Laurent,Opium Eau de Parfum 2009,950,1950,no disponible,Otoño / Invierno,no,100,,,
-3016,Tommy Hilfiger,Tommy Girl,800,1200,con y sin caja,Primavera / Verano,si,100,1660,"72,9692","49,9692"
-44174,Nishane,Hacivat,950,2500,no disponible,Primavera / Otoño,no,100,,,
-606,Chanel,Allure Sensuelle,1400,2200,no disponible,Otoño / Invierno,no,100,3290,"67,9538","44,9538"
-43632,By Kilian,Black Phantom,950,2500,no disponible,Otoño / Invierno,no,100,,,
-12863,Bottega Veneta,Bottega Veneta,850,1850,no disponible,Otoño / Invierno,no,100,,,
-53441,Narciso Rodriguez,Pure Musc For Her,1600,2400,no disponible,Primavera / Otoño,no,100,3690,"66,7231","43,7231"
-6341,Guerlain,Idylle,950,1950,no disponible,Primavera / Verano,no,100,,,
-55785,Jean Paul Gaultier,Le Beau,1300,2000,con y sin caja,Primavera / Otoño,si,125,3050,"68,6923","45,6923"
-46513,Tom Ford,Fucking Fabulous,3800,6600,no disponible,Otoño / Invierno,no,100,12100,55,32
-8282,Hermès,Terre d'Hermès Parfum,950,1950,no disponible,Primavera / Otoño,no,100,,,
-6103,Mugler,A*Men Pure Malt,850,1850,no disponible,Otoño / Invierno,no,100,,,
-31226,Marc Jacobs,Decadence,850,1850,no disponible,Primavera / Otoño,no,100,,,
-49912,Chanel,Bleu de Chanel Parfum,950,1950,no disponible,Primavera / Verano,no,100,,,
-32172,Tiziana Terenzi,Kirke,950,2500,no disponible,Primavera / Otoño,no,100,,,
-788,Azzaro,Chrome,500,700,no disponible,Primavera / Verano,no,100,1007,"74,9785","51,9785"
-613,Chanel,Égoïste,950,1950,no disponible,Otoño / Invierno,no,100,,,
-10314,Jo Malone London,English Pear Freesia,950,1950,no disponible,Primavera / Verano,no,100,,,
-10858,Marc Jacobs,Daisy Eau So Fresh,850,1850,no disponible,Primavera / Verano,no,100,,,
-1009,Paloma Picasso,Paloma Picasso,850,1850,no disponible,Primavera / Otoño,no,100,,,
-12520,Calvin Klein,CK One Shock For Him,750,1750,no disponible,Otoño / Invierno,no,100,,,
-1835,Lalique,Amethyst,750,1750,no disponible,Primavera / Otoño,no,100,,,
-13015,Dior,Dior Homme,950,1950,no disponible,Primavera / Otoño / Invierno,no,100,,,
-55157,Xerjoff,Erba Pura,2400,4200,con y sin caja,Primavera / Verano,si,100,7800,55,32
-1068,Dolce & Gabbana,Light Blue pour Homme,1300,2000,no disponible,Primavera / Verano,no,100,2990,"68,8769","45,8769"
-15512,Balenciaga,Florabotanica,850,1850,no disponible,Primavera / Verano,no,100,,,
-306,Carolina Herrera,212 Sexy,1400,2100,no disponible,Otoño / Invierno,no,100,3080,"68,6","45,6"
-205,Agent Provocateur,Agent Provocateur,850,1850,no disponible,Primavera / Otoño,no,100,,,
-55786,Jean Paul Gaultier,La Belle,1600,2400,no disponible,Primavera / Otoño,no,100,3700,"66,6923","43,6923"
-58714,Dior,Dior Homme 2020,950,1950,no disponible,Primavera / Otoño,no,100,,,
-56096,Gucci,Mémoire d'Une Odeur,850,1850,no disponible,Primavera / Otoño,no,100,,,
-1014,Nina Ricci,L'Air du Temps,1400,2200,no disponible,Primavera / Otoño / Invierno,no,100,3300,"67,9231","44,9231"
-768,Salvador Dalí,Laguna,750,1750,no disponible,Primavera / Otoño,no,100,,,
-54785,Nishane,Ani,950,2500,no disponible,Otoño / Invierno,no,100,,,
-55805,Valentino,Valentino Donna Born in Roma,1700,2600,no disponible,Otoño / Invierno,no,100,4100,"65,4615","42,4615"
-11784,Montblanc,Legend,1200,1900,con y sin caja,Primavera / Verano,si,100,2750,"69,6154","46,6154"
-1833,Lalique,Perles de Lalique,750,1750,no disponible,Otoño / Invierno,no,100,,,
-6493,Yves Saint Laurent,Parisienne,1500,2200,no disponible,Primavera / Verano,no,90,3370,"67,7077","44,7077"
-1687,Acqua di Parma,Acqua di Parma Blu Mediterraneo Fico di Amalfi,950,2500,no disponible,Primavera / Verano,no,100,,,
-33,Givenchy,Very Irresistible,1300,1900,no disponible,Primavera / Verano,no,80,2840,"69,3385","46,3385"
-523,Chanel,Allure Homme,950,1950,no disponible,Primavera / Otoño,no,100,,,
-15452,Mugler,Alien Essence Absolue,850,1850,no disponible,Primavera / Otoño / Invierno,no,100,,,
-13064,Versace,Yellow Diamond,850,1850,con y sin caja,Primavera / Verano,si,100,,,
-1360,Chanel,Chanel N05 Eau Première,950,1950,no disponible,Primavera / Otoño,no,100,,,
-23295,Cartier,La Panthère,1500,2200,no disponible,Primavera / Otoño,no,100,3400,"67,6154","44,6154"
-1596,Vera Wang,Princess,750,1750,no disponible,Otoño / Invierno,no,100,,,
-371,Clinique,Aromatics Élixir,750,1750,no disponible,Primavera / Otoño,no,100,,,
-12345,Chanel,Chanel No 19 Eau de Parfum,950,1950,no disponible,Primavera / Otoño,no,100,,,
-1840,Lalique,Lalique Le Parfum,750,1750,no disponible,Primavera / Otoño,no,100,,,
-49144,Azzaro,Wanted by Night,1400,2100,no disponible,Otoño / Invierno,no,100,3070,"68,6308","45,6308"
-1574,Yves Saint Laurent,Elle,950,1950,no disponible,Primavera / Otoño,no,100,,,
-520,Nina Ricci,Premier Jour,850,1850,no disponible,Primavera / Otoño,no,100,,,
-27040,Byredo,Mojave Ghost,950,2500,no disponible,Primavera / Otoño,no,100,,,
-43402,Prada,Luna Rossa Carbon,1600,2500,no disponible,Primavera / Otoño,no,100,3760,"66,5077","43,5077"
-2069,Guy Laroche,Drakkar Noir,850,1850,con y sin caja,Primavera / Verano,si,100,,,
-34893,Tom Ford,Soleil Blanc,1600,2500,no disponible,Primavera / Otoño,no,100,3900,"66,0769","43,0769"
-6382,Nina Ricci,Ricci Ricci,850,1850,no disponible,Primavera / Verano,no,100,,,
-32356,Lalique,Encre Noire à l'Extrême,750,1750,no disponible,Otoño / Invierno,no,100,,,
-46145,Hermès,Twilly d'Hermès,1500,2300,no disponible,Primavera / Otoño,no,85,3540,"67,1846","44,1846"
-15924,By Kilian,Good Girl Gone Bad,950,2500,no disponible,Primavera / Verano,no,100,,,
-38543,Chanel,Chanel No 5 L'Eau,950,1950,no disponible,Primavera / Verano,no,100,,,
-8019,Lancôme,Trésor in Love,850,1850,con y sin caja,Primavera / Verano,si,100,,,
-829,Azzaro,Azzaro pour Homme,850,1850,con y sin caja,Primavera / Otoño,si,100,,,
-154,Bvlgari,Black,850,1850,no disponible,Otoño / Invierno,no,100,,,
-4908,Avon,Far Away,750,1750,no disponible,Otoño / Invierno,no,100,,,
-15261,Maison Margiela,Beach Walk,1500,2400,no disponible,Primavera / Otoño,no,100,3590,"67,0308","44,0308"
-1106,Guerlain,L'Instant Magic,950,1950,no disponible,Primavera / Otoño,no,100,,,
-54885,Mancera,Instant Crush,950,1950,no disponible,Otoño / Invierno,no,100,,,
-502,Chanel,Allure,1600,2600,no disponible,Primavera / Verano,no,100,3950,"65,9231","42,9231"
-56062,Sol de Janeiro,Brazilian Crush Cheirosa 62,750,1750,no disponible,Otoño / Invierno,no,100,,,
-13066,Trussardi,Trussardi Donna 2011,850,1850,no disponible,Primavera / Verano,no,100,,,
-612,Chanel,Coco Mademoiselle Eau de Toilette,1400,2200,con y sin caja,Primavera / Otoño,si,100,3290,"67,9538","44,9538"
-17256,Dior,Dior Homme Cologne 2013,950,1950,no disponible,Primavera / Verano,no,100,,,
-12770,Valentino,Valentina,1400,2200,no disponible,Primavera / Otoño,no,80,3300,"67,9231","44,9231"
-48002,Giorgio Armani,Sì Passione,1600,2500,no disponible,Primavera / Otoño,no,100,3830,"66,2923","43,2923"
-2366,Amouage,Jubilation XXV Man,950,2500,no disponible,Otoño / Invierno,no,100,,,
-68354,Mugler,Alien Goddess,1200,1800,no disponible,Primavera / Otoño,no,100,2700,"69,7692","46,7692"
-2938,Estée Lauder,Sensuous,850,1850,no disponible,Otoño / Invierno,no,100,,,
-68404,Givenchy,L'Interdit Eau de Parfum Rouge,950,1950,con y sin caja,Primavera / Otoño,si,100,,,
-69,Guerlain,Vetiver,1300,2000,con y sin caja,Primavera / Verano,si,100,3050,"68,6923","45,6923"
-33443,Montblanc,Legend Spirit,850,1850,no disponible,Primavera / Verano,no,100,,,
-6686,Byredo,Blanche,950,2500,no disponible,Primavera / Verano,no,100,,,
-13675,Roberto Cavalli,Roberto Cavalli Eau de Parfum,850,1850,no disponible,Primavera / Otoño / Invierno,no,100,,,
-30957,Tom Ford,Noir pour Femme,950,2500,no disponible,Otoño / Invierno,no,100,,,
-60,Guerlain,Aqua Allegoria Herba Fresca,950,1950,no disponible,Primavera / Verano,no,100,,,
-685,Gucci,Gucci Eau de Parfum II,850,1850,no disponible,Primavera / Verano,no,100,,,
-514,Paco Rabanne,Black XS,850,1850,no disponible,Otoño / Invierno,no,100,,,
-466,Creed,Millésime Imperial,3600,6300,no disponible,Primavera / Verano,no,100,11500,55,32
-46890,Rasasi,Hawas For Him,1700,2600,no disponible,Primavera / Verano,no,100,3999,"65,7723","42,7723"
-12878,Cartier,Baiser Volé,1700,2700,no disponible,Primavera / Verano,no,100,4200,"65,1538","42,1538"
-307,Cartier,Declaration,1300,2000,no disponible,Primavera / Verano,no,100,2900,"69,1538","46,1538"
-24785,Guerlain,Terracotta Le Parfum,950,1950,no disponible,Primavera / Otoño,no,100,,,
-141,Britney Spears,Curious,300,500,no disponible,Primavera / Verano,no,100,684,75,52
-890,Ralph Lauren,Polo,1400,2100,no disponible,Primavera / Otoño,no,125,3190,"68,2615","45,2615"
-10856,Chanel,Chanel No 5 Eau de Toilette,950,1950,no disponible,Primavera / Otoño,no,100,,,
-43040,Gucci,Gucci Guilty Absolute,850,1850,no disponible,Otoño / Invierno,no,100,,,
-94,Yves Saint Laurent,Paris,1400,2100,no disponible,Primavera / Verano,no,125,3200,"68,2308","45,2308"
-6759,Carolina Herrera,CH Men,1300,1900,no disponible,Otoño / Invierno,no,100,2850,"69,3077","46,3077"
-605,Sisley,Soir de Lune,2400,4200,no disponible,Otoño / Invierno,no,100,7700,55,32
-21369,Lalique,Encre Noire Sport,750,1750,no disponible,Primavera / Verano,no,100,,,
-61519,Mugler,Angel Nova,850,1850,no disponible,Primavera / Otoño,no,100,,,
-52616,Kayali,Vanilla 28,2300,3800,no disponible,Otoño / Invierno,no,100,6750,"57,3077","34,3077"
-8840,Calvin Klein,Beauty,750,1750,no disponible,Primavera / Otoño,no,100,,,
-31351,Chanel,Chance Eau de Parfum,1900,3000,no disponible,Primavera / Otoño,no,150,4750,"63,4615","40,4615"
-12424,Chanel,Chanel No 19 Poudre,950,1950,no disponible,Primavera / Verano,no,100,,,
-519,Paco Rabanne,Ultraviolet,850,1850,no disponible,Primavera / Otoño,no,100,,,
-48903,Paco Rabanne,1 Million Lucky,1300,1900,no disponible,Otoño / Invierno,no,100,2850,"69,3077","46,3077"
-353,Chopard,Wish,850,1850,no disponible,Otoño / Invierno,no,100,,,
-231,Dior,Eau Sauvage,1400,2100,no disponible,Primavera / Verano,no,100,3130,"68,4462","45,4462"
-258,Calvin Klein,Eternity For Men,1200,1800,con y sin caja,Primavera / Verano,si,100,2600,"70,0769","47,0769"
-23317,Viktor&Rolf,Bonbon,2200,3600,no disponible,Primavera / Otoño,no,90,6209,"58,9723","35,9723"
-1198,Ralph Lauren,Polo Blue,1400,2100,no disponible,Primavera / Verano,no,150,3090,"68,5692","45,5692"
-296,Carolina Herrera,212,1400,2100,con y sin caja,Primavera / Verano,si,100,3200,"68,2308","45,2308"
-5749,Serge Lutens,Féminité du Bois,950,2500,no disponible,Otoño / Invierno,no,100,,,
-45686,Elie Saab,Girl of Now,850,1850,no disponible,Otoño / Invierno,no,100,,,
-51249,Dolce & Gabbana,The Only One,850,1850,no disponible,Otoño / Invierno,no,100,,,
-72821,Lattafa,Asad,300,500,no disponible,Otoño / Invierno,no,200,669,75,52
-53641,Initio Parfums Privés,Oud For Greatness,950,2500,no disponible,Otoño / Invierno,no,100,,,
-71272,Givenchy,Gentleman Eau de Parfum Réserve Privée,1400,2100,no disponible,Primavera / Otoño / Invierno,no,100,3190,"68,2615","45,2615"
-19558,Valentino,Valentino Uomo,1300,2000,no disponible,Otoño / Invierno,no,100,2980,"68,9077","45,9077"
-275,Calvin Klein,CK Be,750,1750,no disponible,Primavera / Verano,no,100,,,
-208,Guerlain,L'Heure Bleue Eau de Parfum,1700,2600,no disponible,Primavera / Otoño / Invierno,no,100,3990,"65,8","42,8"
-869,Jennifer Lopez,Glow,750,1750,no disponible,Primavera / Verano,no,100,,,
-10126,Carolina Herrera,212 VIP,850,1850,no disponible,Otoño / Invierno,no,100,,,
-555,Estée Lauder,Youth Dew,850,1850,no disponible,Otoño / Invierno,no,100,,,
-17076,Hermès,Jour d'Hermès,1800,2900,no disponible,Primavera / Verano,no,85,4520,"64,1692","41,1692"
-27571,Ex Nihilo,Fleur Narcotique,950,2500,no disponible,Primavera / Verano,no,100,,,
-616,Chanel,Antaeus,950,1950,no disponible,Otoño / Invierno,no,100,,,
-174,Lancôme,Magie Noire,850,1850,no disponible,Primavera / Otoño,no,100,,,
-28182,Amouage,Sunshine Woman,950,2500,no disponible,Primavera / Otoño,no,100,,,
-15210,Mancera,Roses Vanille,950,1950,no disponible,Primavera / Otoño,no,100,,,
-25780,Guerlain,L'Homme Idéal,1300,2000,no disponible,Primavera / Otoño,no,100,3050,"68,6923","45,6923"
-1701,Elizabeth Arden,Sunflowers,500,700,no disponible,Primavera / Verano,no,100,1039,"74,88","51,88"
-207,Guerlain,Mitsouko Eau de Toilette,950,1950,no disponible,Otoño / Invierno,no,100,,,
-5226,Gucci,Flora by Gucci Eau de Toilette,850,1850,no disponible,Primavera / Verano,no,100,,,
-825,Ralph Lauren,Romance,1500,2400,no disponible,Primavera / Otoño,no,100,3630,"66,9077","43,9077"
-11,Chanel,Chanel N019,950,1950,no disponible,Primavera / Otoño,no,100,,,
-20542,Maison Margiela,Lazy Sunday Morning,1500,2400,no disponible,Primavera / Verano,no,100,3590,"67,0308","44,0308"
-826,Ralph Lauren,Ralph,850,1850,con y sin caja,Primavera / Verano,si,100,,,
-128,Armand Basi,In Red,850,1850,no disponible,Primavera / Otoño,no,100,,,
-642,Versace,Dreamer The Original Edition,850,1850,con y sin caja,Primavera / Otoño,si,100,,,
-3797,Tom Ford,White Patchouli,950,2500,no disponible,Primavera / Otoño / Invierno,no,100,,,
-1002,Sisley,Eau du Soir,2400,4200,no disponible,Primavera / Otoño,no,100,7700,55,32
-48682,Prada,Luna Rossa Black,950,1950,no disponible,Otoño / Invierno,no,100,,,
-2167,Yves Rocher,Comme Une Évidence,750,1750,no disponible,Primavera / Verano,no,100,,,
-65560,Carolina Herrera,Very Good Girl,1700,2600,no disponible,Primavera / Verano,no,80,4020,"65,7077","42,7077"
-1499,Shiseido,Zen,1300,2100,no disponible,Primavera / Verano,no,100,3065,"68,6462","45,6462"
-9394,Yves Saint Laurent,Belle d'Opium,950,1950,no disponible,Primavera / Otoño,no,100,,,
-780,Bvlgari,Omnia Améthyste,1400,2100,no disponible,Primavera / Otoño / Invierno,no,100,3100,"68,5385","45,5385"
-249,Calvin Klein,Obsession For Men,1200,1800,no disponible,Otoño / Invierno,no,125,2600,"70,0769","47,0769"
-1119,Gucci,Gucci pour Homme II,850,1850,no disponible,Primavera / Otoño,no,100,,,
-35,Givenchy,Hot Couture,950,1950,no disponible,Primavera / Verano,no,100,,,
-11588,Dior,Miss Dior Chérie Eau de Parfum,950,1950,no disponible,Primavera / Otoño,no,100,,,
-5909,Chanel,Cristalle Eau Verte,950,1950,no disponible,Primavera / Verano,no,100,,,
-14297,Bvlgari,Omnia Coral,1400,2100,no disponible,Primavera / Verano,no,100,3100,"68,5385","45,5385"
-1044,Prada,Prada Amber pour Homme Prada Man,950,1950,no disponible,Otoño / Invierno,no,100,,,
-27,Hermès,24 Faubourg,1800,2800,no disponible,Primavera / Verano,no,100,4410,"64,5077","41,5077"
-31661,Ariana Grande,Ari,900,1300,no disponible,Primavera / Otoño,no,100,1900,"72,2308","49,2308"
-31508,Carolina Herrera,CH Men Privé,850,1850,no disponible,Otoño / Invierno,no,100,,,
-17162,Serge Lutens,La Fille de Berlin,950,2500,no disponible,Primavera / Verano,no,100,,,
-62707,Tom Ford,Bitter Peach,2800,4800,no disponible,Otoño / Invierno,no,50,8900,55,32
-12762,Amouage,Honour Woman,950,2500,no disponible,Primavera / Verano,no,100,,,
-50370,Parfums de Marly,Delina Exclusif,4200,7300,no disponible,Primavera / Otoño,no,75,13320,55,32
-75668,Prada,Prada Paradoxe,1400,2100,con y sin caja,Primavera / Otoño,si,100,3200,"68,2308","45,2308"
-66826,Azzaro,The Most Wanted,1500,2300,no disponible,Otoño / Invierno,no,150,3550,"67,1538","44,1538"
-34761,Giorgio Armani,Armani Code Profumo,950,1950,no disponible,Otoño / Invierno,no,100,,,
-8441,Byredo,La Tulipe,950,2500,no disponible,Primavera / Verano,no,100,,,
-808,Avon,Today,750,1750,no disponible,Primavera / Otoño,no,100,,,
-765,Salvador Dalí,Dali Parfum de Toilette,750,1750,no disponible,Primavera / Otoño / Invierno,no,100,,,
-1061,Grès,Cabotine,600,800,no disponible,Primavera / Otoño,no,100,1199,"74,3877","51,3877"
-1036,Escada,Escada Magnetism,750,1750,no disponible,Primavera / Verano,no,100,,,
-22955,Dolce & Gabbana,Dolce,850,1850,no disponible,Primavera / Verano,no,100,,,
-727,Moschino,Cheap Chic,750,1750,no disponible,Primavera / Verano,no,100,,,
-2378,Avon,Pur Blanca,750,1750,no disponible,Primavera / Verano,no,100,,,
-1715,Juliette Has a Gun,Lady Vengeance,850,1850,no disponible,Primavera / Otoño,no,100,,,
-47459,Versace,Versace pour Femme Dylan Blue,850,1850,con y sin caja,Primavera / Verano,si,100,,,
-708,Mugler,Mugler Cologne,850,1850,no disponible,Primavera / Verano,no,100,,,
-22675,Bvlgari,Aqva Amara,850,1850,no disponible,Primavera / Verano,no,100,,,
-48310,Chanel,Coco Mademoiselle Intense,950,1950,con y sin caja,Primavera / Otoño,si,100,,,
-42027,Jo Malone London,Myrrh Tonka,950,1950,no disponible,Otoño / Invierno,no,100,,,
-562,Yves Saint Laurent,Opium pour Homme,1300,2000,no disponible,Primavera / Otoño,no,100,2910,"69,1231","46,1231"
-25753,Juicy Couture,Viva La Juicy Gold Couture,750,1750,no disponible,Otoño / Invierno,no,100,,,
-11043,Lacoste,Eau de Lacoste L.12.12 White,750,1750,con y sin caja,Primavera / Verano,si,100,,,
-16938,Parfums de Marly,Pegasus,3200,5500,no disponible,Otoño / Invierno,no,125,10000,55,32
-62762,Versace,Eros Eau de Parfum,1700,2600,no disponible,Primavera / Verano,no,100,4100,"65,4615","42,4615"
-955,Gloria Vanderbilt,Vanderbilt,750,1750,no disponible,Primavera / Otoño / Invierno,no,100,,,
-28201,Dior,Dior Addict Eau de Parfum 2014,950,1950,no disponible,Primavera / Otoño,no,100,,,
-484,Dolce & Gabbana,Dolce Gabbana,850,1850,no disponible,Primavera / Verano,no,100,,,
-57038,BDK Parfums,Gris Charnel,950,2500,no disponible,Primavera / Otoño,no,100,,,
-9685,Van Cleef & Arpels,Midnight in Paris,850,1850,no disponible,Otoño / Invierno,no,100,,,
-18767,Jo Malone London,Peony Blush Suede,950,1950,no disponible,Primavera / Verano,no,100,,,
-570,Hugo Boss,Hugo,850,1850,no disponible,Primavera / Verano,no,100,,,
-224,Dior,Diorissimo,950,1950,no disponible,Primavera / Verano,no,100,,,
-84951,Dolce & Gabbana,Devotion,1600,2400,no disponible,Primavera / Otoño / Invierno,no,100,3690,"66,7231","43,7231"
-548,Estée Lauder,Knowing,1300,1900,no disponible,Otoño / Invierno,no,75,2850,"69,3077","46,3077"
-411,Giorgio Armani,Acqua di Giò,1400,2100,no disponible,Primavera / Verano,no,100,3100,"68,5385","45,5385"
-68226,Paco Rabanne,Phantom,1300,1900,con y sin caja,Primavera / Verano,si,100,2850,"69,3077","46,3077"
-373,Clinique,Clinique Happy,700,1100,con y sin caja,Primavera / Verano,si,100,1499,"73,4646","50,4646"
-25836,Burberry,My Burberry,850,1850,no disponible,Primavera / Verano,no,100,,,
-48476,Givenchy,Gentleman Eau de Parfum,1400,2100,con y sin caja,Otoño / Invierno,si,100,3190,"68,2615","45,2615"
-39070,Dior,Miss Dior Absolutely Blooming,950,1950,no disponible,Primavera / Otoño,no,100,,,
-2092,Burberry,The Beat,850,1850,no disponible,Primavera / Verano,no,100,,,
-10190,Victoria's Secret,Bombshell,750,1750,no disponible,Primavera / Verano,no,100,,,
-10146,Amouage,Memoir Woman,950,2500,no disponible,Otoño / Invierno,no,100,,,
-12865,Carolina Herrera,212 VIP Men,1200,1900,no disponible,Primavera / Otoño,no,100,2750,"69,6154","46,6154"
-2271,Lanvin,Rumeur 2 Rose,750,1750,no disponible,Primavera / Verano,no,100,,,
-38254,Valentino,Valentino Uomo Intense,950,1950,no disponible,Primavera / Otoño / Invierno,no,100,,,
-54878,Juliette Has a Gun,Vanilla Vibes,850,1850,no disponible,Otoño / Invierno,no,100,,,
-1426,Rochas,Rochas Man,850,1850,no disponible,Otoño / Invierno,no,100,,,
-10131,Le Labo,Another 13,950,2500,no disponible,Otoño / Invierno,no,100,,,
-83483,Burberry,Goddess,1700,2600,no disponible,Otoño / Invierno,no,100,4070,"65,5538","42,5538"
-7145,Chanel,Les Exclusifs de Chanel Coromandel,950,1950,no disponible,Otoño / Invierno,no,100,,,
-12317,Creed,Royal Oud,4100,7100,no disponible,Primavera / Otoño,no,100,13000,55,32
-9405,Lanvin,Marry Me,750,1750,no disponible,Primavera / Verano,no,100,,,
-42580,Narciso Rodriguez,Fleur Musc For Her,850,1850,no disponible,Primavera / Verano,no,100,,,
-4566,Guerlain,Insolence Eau de Parfum,950,1950,no disponible,Primavera / Otoño,no,100,,,
-590,Davidoff,Zino Davidoff,750,1750,no disponible,Otoño / Invierno,no,100,,,
-44034,Dolce & Gabbana,Light Blue Eau Intense,850,1850,no disponible,Primavera / Verano,no,100,,,
-60962,Montblanc,Signature,1200,1800,no disponible,Primavera / Otoño,no,90,2690,"69,8","46,8"
-64501,Giorgio Armani,Emporio Armani Stronger With You Absolutely,950,1950,no disponible,Otoño / Invierno,no,100,,,
-4023,Montblanc,Starwalker,850,1850,con y sin caja,Primavera / Otoño,si,100,,,
-1045,Prada,Prada,950,1950,no disponible,Otoño / Invierno,no,100,,,
-51285,Dior,Joy by Dior,950,1950,no disponible,Primavera / Verano,no,100,,,
-310,Cartier,Le Baiser du Dragon,950,1950,no disponible,Otoño / Invierno,no,100,,,
-39970,Ariana Grande,Sweet Like Candy,900,1300,no disponible,Otoño / Invierno,no,100,1900,"72,2308","49,2308"
-26372,Calvin Klein,Reveal,750,1750,no disponible,Primavera / Otoño,no,100,,,
-45396,Prada,Prada l'Homme Intense,950,1950,no disponible,Primavera / Otoño / Invierno,no,100,,,
-64948,Lattafa,Bade'e Al Oud Oud for Glory,750,1750,con y sin caja,Otoño / Invierno,si,100,,,
-76880,Lattafa,Yara,1100,1600,no disponible,Otoño / Invierno,no,100,2400,"70,6923","47,6923"
-64105,Armaf,Club de Nuit Sillage,900,1300,con y sin caja,Primavera / Verano,si,105,1900,"72,2308","49,2308"
-19668,Rasasi,La Yuqawam Homme,1000,1400,no disponible,Otoño / Invierno,no,75,2080,"71,6769","48,6769"
-64104,Armaf,Club de Nuit Milestone,700,1100,no disponible,Primavera / Verano,no,105,1508,"73,4369","50,4369"
-50582,Swiss Arabian,Shaghaf Oud,1100,1600,no disponible,Otoño / Invierno,no,75,2320,"70,9385","47,9385"
-64947,Lattafa,Ameer Al Oudh Intense Oud,750,1750,no disponible,Otoño / Invierno,no,100,,,
-51816,Al Haramain,Amber Oud Gold Edition,750,1750,no disponible,Primavera / Verano,no,100,,,
-67996,Lattafa,Qaed Al Fursan,600,800,no disponible,Primavera / Verano,no,90,1200,"74,3846","51,3846"
-27656,Armaf,Club de Nuit Intense,800,1200,no disponible,Primavera / Otoño,no,100,1710,"72,8154","49,8154"
-70748,Al Haramain,Detour Noir,800,1200,no disponible,Otoño / Invierno,no,100,1700,"72,8462","49,8462"
-27711,Armaf,Très Nuit,700,1100,no disponible,Primavera / Verano,no,100,1508,"73,4369","50,4369"
-70839,Afnan,Turathi Blue,800,1100,no disponible,Primavera / Verano,no,90,1599,"73,1569","50,1569"
-70465,Lattafa,Fakhar Black,700,1000,con y sin caja,Primavera / Verano,si,100,1489,"73,4954","50,4954"
-19688,Rasasi,Daarej pour Homme,750,1750,no disponible,Otoño / Invierno,no,100,,,
-68271,Afnan,Supremacy Not Only Intense,900,1300,no disponible,Primavera / Otoño,no,100,1879,"72,2954","49,2954"
-40405,Al Haramain,L'Aventure,800,1200,no disponible,Primavera / Verano,no,100,1788,"72,5754","49,5754"
-72842,Armaf,Club de Nuit Intense Man Parfum,750,1750,no disponible,Primavera / Otoño,no,100,,,
-55791,Al Haramain,Amber Oud Tobacco Edition,750,1750,no disponible,Otoño / Invierno,no,100,,,
-78560,Lattafa,Nebras,1000,1500,no disponible,Otoño / Invierno,no,100,2200,"71,3077","48,3077"
-68214,Lattafa,Bade'e Al Oud Amethyst,700,1100,no disponible,Primavera / Otoño / Invierno,no,100,1590,"73,1846","50,1846"
-27655,Armaf,Club de Nuit Woman,700,1100,no disponible,Primavera / Verano,no,100,1542,"73,3323","50,3323"
-53578,Rasasi,Shuhrah pour Homme,750,1750,no disponible,Primavera / Otoño,no,100,,,
-63062,Lattafa,Ana Abiyedh Rouge,750,1750,no disponible,Primavera / Verano,no,100,,,
-27352,Afnan,Supremacy Silver,2300,4000,no disponible,Otoño / Invierno,no,150,7179,"55,9877","32,9877"
-88175,Lattafa,Khamrah Qahwa,800,1300,no disponible,Otoño / Invierno,no,100,1804,"72,5262","49,5262"
-64949,Lattafa,Qaa'ed,750,1750,no disponible,Otoño / Invierno,no,100,,,
-84302,Lattafa,Bade'e Al Oud Honor & Glory,750,1750,no disponible,Otoño / Invierno,no,100,,,
-77861,Armaf,Club de Nuit Intense Man Limited Edition Parfum,750,1750,no disponible,Primavera / Otoño,no,100,,,
-47790,Armaf,Craze,900,1400,no disponible,Otoño / Invierno,no,100,1999,"71,9262","48,9262"
-46814,Lattafa,Oud Mood,700,1100,no disponible,Otoño / Invierno,no,100,1500,"73,4615","50,4615"
-59149,Lattafa,Ana Abiyedh,900,1300,no disponible,Primavera / Otoño,no,60,1875,"72,3077","49,3077"
-28713,Lattafa,Raghba Wood Intense,750,1750,no disponible,Otoño / Invierno,no,100,,,
-78476,Armaf,Club de Nuit Untold,1000,1500,no disponible,Otoño / Invierno,no,105,2130,"71,5231","48,5231"
-42181,Swiss Arabian,Casablanca,750,1750,no disponible,Otoño / Invierno,no,100,,,
-70466,Lattafa,Fakhar Rose,700,1000,no disponible,Primavera / Otoño,no,100,1489,"73,4954","50,4954"
-78475,Armaf,Club de Nuit Blue Iconic,750,1750,no disponible,Primavera / Otoño,no,100,,,
-79015,Maison Alhambra,Kismet Angel,750,1750,no disponible,Otoño / Invierno,no,100,,,
-42090,Ard Al Zaafaran,Oud 24 Hours,750,1750,no disponible,Otoño / Invierno,no,100,,,
-82727,Lattafa,Maahir Legacy,900,1300,no disponible,Primavera / Verano,no,100,1822,"72,4708","49,4708"
-33567,Juicy Couture,Viva La Juicy Rose,750,1750,con y sin caja,Primavera / Verano,si,100,,,
-658,Salvatore Ferragamo,Salvatore Ferragamo pour Femme,850,1850,con y sin caja,Primavera / Verano,si,100,,,
-68664,Ariana Grande,God Is a Woman,1000,1500,con y sin caja,Primavera / Otoño,si,100,2200,"71,3077","48,3077"
-47800,Oscar de La Renta,Bella Blanca,850,1850,con y sin caja,Primavera / Verano,si,100,,,
-1719,Jennifer Lopez,Deseo,750,1750,con y sin caja,Primavera / Verano,si,100,,,
-56741,Ariana Grande,Thank U Next,900,1400,con y sin caja,Primavera / Otoño,si,100,2000,"71,9231","48,9231"
-52788,Lancôme,La Nuit Trésor Musc Diamant,850,1850,con y sin caja,Primavera / Otoño,si,100,,,
-69679,Tous,Loveme The Onyx Parfum,850,1850,con y sin caja,Otoño / Invierno,si,100,,,
-28958,Versace,Eros pour Femme,1400,2200,con y sin caja,Primavera / Verano,si,100,3250,"68,0769","45,0769"
-46832,Salvatore Ferragamo,Amo Ferragamo,1400,2100,con y sin caja,Primavera / Otoño,si,100,3150,"68,3846","45,3846"
-53575,Nina Ricci,Les Sorbets de Nina,850,1850,con y sin caja,Primavera / Verano,si,100,,,
-942,Coach,Coach,850,1850,con y sin caja,Primavera / Otoño,si,100,,,
-1508,Hugo Boss,Hugo Xx,850,1850,con y sin caja,Primavera / Verano,si,100,,,
-48115,Coach,Coach Floral Eau The Parfum,850,1850,con y sin caja,Primavera / Verano,si,100,,,
-72450,Tous,Your Powers,850,1850,con y sin caja,Primavera / Otoño,si,100,,,
-5609,Donna Karan,DKNY Be Delicious Fresh Blossom,850,1850,con y sin caja,Primavera / Verano,si,100,,,
-62386,Tous,Loveme,1300,2000,con y sin caja,Primavera / Verano,si,90,2900,"69,1538","46,1538"
-50507,Michael Kors,Wonderlust Eau Fresh,850,1850,con y sin caja,Primavera / Verano,si,100,,,
-25298,Hugo Boss,Boss Ma Vie pour Femme,850,1850,con y sin caja,Primavera / Verano,si,100,,,
-1734,Carolina Herrera,CH,850,1850,con y sin caja,Primavera / Otoño,si,100,,,
-66336,Paco Rabanne,Lady Million Fabulous,850,1850,con y sin caja,Primavera / Otoño / Invierno,si,100,,,
-4791,Halloween,Halloween Kiss,850,1850,con y sin caja,Otoño / Invierno,si,100,,,
-43675,Guess,Guess 1981,600,800,con y sin caja,Primavera / Otoño,si,100,1200,"74,3846","51,3846"
-79160,Paco Rabanne,Lady Million Royal,850,1850,con y sin caja,Primavera / Otoño,si,100,,,
-54020,Azzaro,Wanted Girl,850,1850,con y sin caja,Primavera / Otoño / Invierno,si,100,,,
-1336,Versace,Versace pour Femme,850,1850,con y sin caja,Primavera / Verano,si,100,,,
-32686,Lacoste,Eau de Lacoste l'12 12 pour Elle Sparkling,750,1750,con y sin caja,Otoño / Invierno,si,100,,,
-16100,Tous,Gold,1000,1500,con y sin caja,Primavera / Verano,si,90,2100,"71,6154","48,6154"
-72051,Coach,Coach Wild Rose,1200,1800,con y sin caja,Primavera / Otoño,si,90,2650,"69,9231","46,9231"
-70090,Versace,Eros Parfum,1700,2600,con y sin caja,Primavera / Otoño,si,100,4100,"65,4615","42,4615"
-58872,Paco Rabanne,Invictus Onyx Collector Edition,850,1850,con y sin caja,Primavera / Verano,si,100,,,
-92647,Versace,Eros Energy,1500,2300,con y sin caja,Primavera / Otoño,si,100,3500,"67,3077","44,3077"
-4033,Dior,Dior Homme Sport,1500,2300,con y sin caja,Primavera / Verano,si,125,3440,"67,4923","44,4923"
-88836,Jean Paul Gaultier,Le Beau Paradise Garden,1500,2200,con y sin caja,Primavera / Verano,si,125,3355,"67,7538","44,7538"
-71654,Paco Rabanne,Phantom Legion,850,1850,con y sin caja,Primavera / Otoño,si,100,,,
-45343,Coach,Coach For Men,850,1850,con y sin caja,Primavera / Verano,si,100,,,
-83134,Armaf,Odyssey Aqua Edition,750,1750,con y sin caja,Primavera / Verano,si,100,,,
-73210,Al Haramain,Amber Oud White Edition,750,1750,con y sin caja,Primavera / Verano,si,100,,,
-62966,Versace,Versace pour Femme Dylan Turquoise,850,1850,con y sin caja,Primavera / Verano,si,100,,,
-64606,Hugo Boss,Hugo Man,850,1850,con y sin caja,Primavera / Verano,si,100,,,
-30321,Loewe,Solo Loewe Cedro,850,1850,con y sin caja,Primavera / Verano,si,100,,,
-417,Giorgio Armani,Emporio Armani Lei,950,1950,con y sin caja,Otoño / Invierno,si,100,,,
-46093,Carolina Herrera,212 VIP Black,1300,1900,con y sin caja,Primavera / Otoño,si,100,2890,"69,1846","46,1846"
-3189,Lacoste,Red,750,1750,con y sin caja,Primavera / Verano,si,100,,,
-38686,Azzaro,Wanted,1200,1800,con y sin caja,Primavera / Otoño,si,100,2590,"70,1077","47,1077"
-787,Lacoste,Essential,750,1750,con y sin caja,Primavera / Verano,si,100,,,
-6274,Loewe,Agua de Loewe Ella,850,1850,con y sin caja,Primavera / Verano,si,100,,,
-8825,Hugo Boss,Boss Bottled Night,850,1850,con y sin caja,Primavera / Otoño,si,100,,,
-75126,Giorgio Armani,Armani Code Parfum,1800,2900,con y sin caja,Primavera / Verano,si,125,4550,"64,0769","41,0769"
-25694,Bentley,Bentley For Men Absolute,750,1750,con y sin caja,Otoño / Invierno,si,100,,,
-15148,Halloween,Halloween Man,850,1850,con y sin caja,Primavera / Otoño,si,100,,,
-23711,Montblanc,Emblem,850,1850,con y sin caja,Primavera / Otoño,si,100,,,
-3508,Abercrombie Fitch,Fierce,1000,1500,con y sin caja,Primavera / Verano,si,100,2200,"71,3077","48,3077"
-62578,Ariana Grande,R E M,600,900,con y sin caja,Primavera / Otoño,si,30,1250,"74,2308","51,2308"
-83296,Yves Saint Laurent,Libre l'Absolu Platine,1700,2600,con y sin caja,Primavera / Verano,si,90,4100,"65,4615","42,4615"
-78873,Dolce & Gabbana,Q by Dolce Gabbana,1600,2400,con y sin caja,Primavera / Verano,si,100,3700,"66,6923","43,6923"
-71708,Paco Rabanne,1 Million Élixir,850,1850,con y sin caja,Primavera / Otoño,si,100,,,
-69818,Moncler,Moncler pour Homme,850,1850,con y sin caja,Primavera / Verano,si,100,,,
-638,Versace,Red Jeans,850,1850,con y sin caja,Primavera / Otoño,si,100,,,
-47511,Moschino,Gold Fresh Couture,750,1750,con y sin caja,Primavera / Otoño,si,100,,,
-81927,Paco Rabanne,Phantom Parfum,1400,2100,con y sin caja,Primavera / Otoño,si,100,3200,"68,2308","45,2308"
-67370,Louis Vuitton,Imagination,950,2500,con y sin caja,Primavera / Verano,si,100,,,
-657,Salvatore Ferragamo,Subtil pour Homme,850,1850,con y sin caja,Primavera / Verano,si,100,,,
-14448,Ralph Lauren,Big Pony 4 For Women,850,1850,con y sin caja,Otoño / Invierno,si,100,,,
-79161,Ralph Lauren,Polo Red Parfum,1700,2600,con y sin caja,Primavera / Verano,si,150,3990,"65,8","42,8"
-564,Hugo Boss,Hugo Dark Blue,850,1850,con y sin caja,Primavera / Verano,si,100,,,
-79335,Bvlgari,Bvlgari Man Rain Essence,850,1850,con y sin caja,Primavera / Verano,si,100,,,
-16416,Carolina Herrera,CH Pink Limited Edition Love,850,1850,con y sin caja,Primavera / Otoño,si,100,,,
-50797,Salvatore Ferragamo,Uomo Salvatore Ferragamo Signature,850,1850,con y sin caja,Otoño / Invierno,si,100,,,
-25061,Ferrari,Scuderia Ferrari Red,850,1850,con y sin caja,Primavera / Verano,si,100,,,
-76274,Versace,Versace pour Femme Dylan Purple,1600,2500,con y sin caja,Primavera / Verano,si,100,3800,"66,3846","43,3846"
-65936,Yves Saint Laurent,Libre Eau de Toilette,1500,2200,con y sin caja,Primavera / Verano,si,90,3360,"67,7385","44,7385"
-17373,Bvlgari,Bvlgari Man Extrême,850,1850,con y sin caja,Primavera / Verano,si,100,,,
-901,Emanuel Ungaro,Diva,700,1000,con y sin caja,Primavera / Otoño,si,100,1440,"73,6462","50,6462"
-39466,Salvatore Ferragamo,Uomo Salvatore Ferragamo,1100,1600,con y sin caja,Otoño / Invierno,si,100,2400,"70,6923","47,6923"
-26279,Estée Lauder,Modern Muse Chic,850,1850,con y sin caja,Primavera / Otoño,si,100,,,
-44863,Salvatore Ferragamo,Uomo Salvatore Ferragamo Casual Life,850,1850,con y sin caja,Primavera / Otoño,si,100,,,
-3906,Givenchy,Givenchy Play Eau de Toilette,950,1950,con y sin caja,Primavera / Verano,si,100,,,
-38258,Anna Sui,Lucky Wish,850,1850,con y sin caja,Primavera / Verano,si,100,,,
-286,Carolina Herrera,Carolina Herrera by Carolina Herrera,850,1850,con y sin caja,Primavera / Otoño,si,100,,,
-416,Giorgio Armani,Emporio Armani Lui,950,1950,con y sin caja,Primavera / Verano,si,100,,,
-18963,Azzaro,Chrome United,850,1850,con y sin caja,Primavera / Verano,si,100,,,
-31445,Hugo Boss,Boss The Scent,1400,2200,con y sin caja,Primavera / Otoño,si,100,3320,"67,8615","44,8615"
-75684,Ralph Lauren,Ralph s'Club Parfum,1500,2300,con y sin caja,Primavera / Verano,si,100,3550,"67,1538","44,1538"
-49593,Halloween,Halloween Magic,800,1200,con y sin caja,Primavera / Otoño,si,100,1700,"72,8462","49,8462"
-2643,Tous,Tous,850,1850,con y sin caja,Primavera / Verano,si,100,,,
-38990,Estée Lauder,Modern Muse Le Rouge Gloss,850,1850,con y sin caja,Otoño / Invierno,si,100,,,
-414,Giorgio Armani,Armani Mania,950,1950,con y sin caja,Primavera / Otoño,si,100,,,
-56358,Dolce & Gabbana,K by Dolce Gabbana,1300,1900,con y sin caja,Primavera / Verano,si,100,2850,"69,3077","46,3077"
-22528,Hugo Boss,Boss Bottled Unlimited,850,1850,con y sin caja,Primavera / Verano,si,100,,,
-31352,Chanel,Cristalle Eau de Parfum,1600,2600,con y sin caja,Primavera / Otoño,si,100,3950,"65,9231","42,9231"
-31294,Givenchy,Live Irresistible,950,1950,con y sin caja,Primavera / Verano,si,100,,,
-66266,Montblanc,Explorer Ultra Blue,850,1850,con y sin caja,Primavera / Verano,si,100,,,
-88937,Carolina Herrera,Good Girl Blush Élixir Eau de Parfum,1700,2700,con y sin caja,Primavera / Otoño / Invierno,si,80,4245,"65,0154","42,0154"
-78576,Carolina Herrera,Good Girl Blush,1700,2600,con y sin caja,Primavera / Otoño,si,80,4020,"65,7077","42,7077"
-61769,Carolina Herrera,Good Girl Supreme,850,1850,con y sin caja,Primavera / Otoño,si,100,,,
-89717,Paco Rabanne,Phantom Intense,1400,2100,con y sin caja,Primavera / Verano,si,100,3080,"68,6","45,6"
-74914,Jean Paul Gaultier,Scandal Le Parfum,1600,2400,con y sin caja,Primavera / Otoño / Invierno,si,80,3730,"66,6","43,6"
-71760,Valentino,Valentino Donna Born in Roma Coral Fantasy,1700,2600,con y sin caja,Primavera / Verano,si,100,4100,"65,4615","42,4615"
-55963,Valentino,Valentino Uomo Born in Roma,1500,2300,con y sin caja,Primavera / Verano,si,100,3450,"67,4615","44,4615"
-18274,Lacoste,Eau de Lacoste l'12 12 Noir,750,1750,con y sin caja,Primavera / Verano,si,100,,,
-22857,Carolina Herrera,212 VIP Rose,1500,2200,con y sin caja,Primavera / Otoño,si,80,3360,"67,7385","44,7385"
-88988,Valentino,Valentino Donna Born in Roma Green Stravaganza,950,1950,con y sin caja,Primavera / Otoño,si,100,,,
-93272,Armaf,Club de Nuit Precieux,1000,1500,con y sin caja,Primavera / Otoño,si,50,2206,"71,2892","48,2892"
-71765,Lacoste,L'12 12 Eau de Toilette Rose Eau Fraîche For Her,750,1750,con y sin caja,Primavera / Verano,si,100,,,
-48103,Carolina Herrera,Good Girl Legere,850,1850,con y sin caja,Primavera / Otoño,si,100,,,
-64466,Armaf,Odyssey Homme White Edition,750,1750,con y sin caja,Primavera / Otoño,si,100,,,
-115132,Armaf,Odyssey Marshmallow,900,1300,con y sin caja,Otoño / Invierno,si,100,1900,"72,2308","49,2308"
-115130,Armaf,Odyssey Go Mango,800,1200,con y sin caja,Primavera / Verano,si,100,1650,73,50
-98695,Armaf,Odyssey Limoni Fresh,750,1750,con y sin caja,Primavera / Verano,si,100,,,
-95752,Lattafa,Yara Candy,500,700,con y sin caja,Primavera / Otoño,si,100,999,75,52
-12201,Le Labo,Santal 33,950,2500,con y sin caja,Primavera / Otoño,si,100,,,
-132745,Bharara,King Soleil,1300,1900,con y sin caja,Primavera / Verano,si,100,2870,"69,2462","46,2462"
-92687,Carolina Herrera,CH Birds Of Paradise For Her,850,1850,con y sin caja,Primavera / Otoño,si,100,,,
-9007,Ralph Lauren,Big Pony 3,850,1850,con y sin caja,Primavera / Verano,si,100,,,
-1197,Ralph Lauren,Polo Black,850,1850,con y sin caja,Primavera / Verano,si,100,,,
-10543,Katy Perry,Purr,500,800,con y sin caja,Primavera / Otoño,si,100,1100,"74,6923","51,6923"
-13710,Katy Perry,Meow!,700,1000,con y sin caja,Primavera / Otoño,si,100,1399,"73,7723","50,7723"
-31468,Miu Miu,Miu Miu,850,1850,con y sin caja,Primavera / Verano,si,100,,,
-53351,Mugler,Angel Eau Croisière,850,1850,con y sin caja,Primavera / Otoño,si,100,,,
-60035,Paco Rabanne,1 Million Parfum,1400,2200,con y sin caja,Otoño / Invierno,si,100,3280,"67,9846","44,9846"
-120953,Paco Rabanne,Phantom in Red,1300,1900,con y sin caja,Primavera / Verano,si,100,2850,"69,3077","46,3077"
-110661,Prada,Paradigme,1600,2500,con y sin caja,Primavera / Otoño / Invierno,si,100,3890,"66,1077","43,1077"
-101155,Carolina Herrera,Very Good Girl Elixir,850,1850,con y sin caja,Primavera / Otoño / Invierno,si,100,,,
+id,marca,nombre,sin caja,con caja,disponible,temporadas,visible,ml,precio promedio,porcentaje con caja,porcentaje sin caja,precio liverpool,precio amazon
+707,Mugler,Alien,900,1500,con y sin caja,Primavera / Otoño,si,100,2289,"66,7973","38,555",2289,
+704,Mugler,Angel,1050,1850,no disponible,Otoño / Invierno,no,100,2947,"62,6125","35,267",3690,1566
+485,Dolce & Gabbana,Light Blue,1100,1950,no disponible,Primavera / Verano,no,100,3250,"60,6818","33,75",3250,
+611,Chanel,Coco Mademoiselle,1100,2000,no disponible,Primavera / Otoño,no,100,3346,"60,0731","33,2717",3290,3449
+14982,Lancôme,La Vie Est Belle,1200,2200,con y sin caja,Otoño / Invierno,si,100,3900,"56,5455","30,5",3900,
+1018,Tom Ford,Black Orchid,1200,2250,no disponible,Otoño / Invierno,no,100,4036,"55,6768","29,8175",3900,4290
+25324,Yves Saint Laurent,Black Opium,1100,1950,con y sin caja,Otoño / Invierno,si,90,3163,"61,2377","34,1868",3800,1979
+219,Dior,Hypnotic Poison,1050,1900,no disponible,Otoño / Invierno,no,100,3040,"62,0156","34,798",3340,2484
+210,Dior,J'adore,950,1700,con y sin caja,Primavera / Verano,si,100,2591,"64,8732","37,0433",3340,1201
+31861,Dior,Sauvage,1000,1750,no disponible,Primavera / Verano,no,100,2765,"63,7707","36,177",3130,2086
+1825,Tom Ford,Tobacco Vanille,1600,3150,no disponible,Otoño / Invierno,no,100,7950,40,20,9000,5999
+17,Hermès,Terre d'Hermès,1200,2300,no disponible,Primavera / Verano,no,200,4167,"54,8492","29,1672",4890,2823
+631,Versace,Crystal Noir,1100,1950,no disponible,Primavera / Otoño,no,90,3173,"61,1721","34,1352",4000,1637
+16657,Versace,Eros,900,1550,no disponible,Primavera / Otoño,no,100,2293,"66,774","38,5367",3000,979
+253,Calvin Klein,Euphoria,1000,1750,no disponible,Primavera / Otoño / Invierno,no,100,2700,"64,1818","36,5",2700,
+33519,Maison Francis Kurkdjian,Baccarat Rouge 540,2700,5400,no disponible,Otoño / Invierno,no,70,13549,40,20,13549,
+632,Versace,Bright Crystal,1050,1900,con y sin caja,Primavera / Verano,si,90,3056,"61,9138","34,718",4000,1304
+1733,Chloé,Chloé Eau de Parfum,850,1850,no disponible,Primavera / Verano,no,100,,,,,
+9828,Creed,Aventus,2050,4100,no disponible,Otoño / Invierno,no,100,10274,40,20,12000,7068
+5521,Yves Saint Laurent,La Nuit de l'Homme,1150,2100,no disponible,Primavera / Otoño,no,100,3600,"58,4545",32,3600,
+1834,Lalique,Encre Noire,300,550,no disponible,Primavera / Otoño,no,100,729,75,45,,729
+3747,Paco Rabanne,1 Million,900,1550,no disponible,Otoño / Invierno,no,100,2338,"66,488","38,312",2850,1386
+410,Giorgio Armani,Acqua di Giò,950,1650,no disponible,Primavera / Verano,no,100,2541,"65,1927","37,2942",3070,1559
+430,Jean Paul Gaultier,Le Mâle,1050,1900,con y sin caja,Primavera / Otoño,si,125,3100,"61,6364","34,5",3100,
+228,Dior,Fahrenheit,1050,1900,con y sin caja,Primavera / Otoño,si,100,3130,"61,4455","34,35",3130,
+13016,Dior,Dior Homme Intense 2011,950,1950,no disponible,Primavera / Otoño,no,100,,,,,
+1460,Viktor&Rolf,Flowerbomb,1200,2250,no disponible,Primavera / Otoño,no,100,4053,"55,5715","29,7347",5179,1962
+209,Narciso Rodriguez,Narciso Rodriguez For Her,850,1850,no disponible,Primavera / Verano,no,100,,,,,
+9099,Chanel,Bleu de Chanel,1050,1850,no disponible,Primavera / Otoño,no,100,3000,"62,2727",35,3000,
+39681,Carolina Herrera,Good Girl,1200,2250,con y sin caja,Primavera / Otoño / Invierno,si,100,3985,"56,0045","30,075",3985,
+6086,Dolce & Gabbana,D&G Anthology l'Impératrice 3,850,1850,con y sin caja,Primavera / Verano,si,100,,,,,
+18453,Giorgio Armani,Sì,1100,2000,no disponible,Primavera / Otoño,no,100,3382,"59,8431","33,091",4100,2048
+8069,Chanel,Chance Eau Tendre,950,1950,con y sin caja,Primavera / Verano,si,100,,,,,
+276,Calvin Klein,CK One,750,1250,no disponible,Primavera / Verano,no,200,1800,"69,9091",41,1800,
+34696,Armaf,Club de Nuit Intense Man,650,1100,con y sin caja,Primavera / Otoño,si,105,1508,"71,7673","42,46",1508,
+53,Guerlain,Shalimar Eau de Parfum,1050,1850,no disponible,Primavera / Otoño,no,90,3001,"62,2683","34,9965",3980,1182
+2318,Versace,Versace pour Homme,850,1850,con y sin caja,Primavera / Verano,si,100,,,,,
+40031,Versace,Versace pour Homme Dylan Blue,850,1500,con y sin caja,Primavera / Verano,si,100,2258,"66,9923","38,7082",3000,881
+214,Dior,Pure Poison,950,1650,no disponible,Primavera / Verano,no,100,2520,"65,3273","37,4",,2520
+698,Dolce & Gabbana,The One,1150,2100,no disponible,Primavera / Otoño,no,100,3550,"58,7727","32,25",3550,
+456,Lolita Lempicka,Lolita Lempicka,750,1750,no disponible,Otoño / Invierno,no,100,,,,,
+31623,Maison Margiela,By The Fireplace,1150,2100,no disponible,Otoño / Invierno,no,100,3590,"58,5182","32,05",3590,
+507,Davidoff,Cool Water,650,1150,no disponible,Primavera / Verano,no,125,1587,"71,2623","42,0632",2000,821
+12426,Prada,Prada Candy,1100,2000,no disponible,Otoño / Invierno,no,80,3320,"60,2386","33,4017",3950,2149
+50757,Yves Saint Laurent,Y Eau de Parfum,950,1950,no disponible,Primavera / Otoño,no,100,,,,,
+498,Donna Karan,DKNY Be Delicious,900,1600,con y sin caja,Primavera / Verano,si,100,2400,"66,0909",38,2400,
+218,Dior,Poison,1100,1950,no disponible,Primavera / Otoño,no,100,3159,"61,2584","34,203",3340,2824
+8442,Giorgio Armani,Acqua di Gioia,1200,2250,no disponible,Primavera / Verano,no,100,3990,"55,9727","30,05",3990,
+215,Dior,Dior Addict,1000,1800,no disponible,Primavera / Otoño / Invierno,no,100,2868,"63,1127","35,66",,2868
+56077,Yves Saint Laurent,Libre,1100,1950,no disponible,Primavera / Verano,no,90,3163,"61,2358","34,1853",3360,2797
+721,Issey Miyake,L'Eau d'Issey pour Homme,850,1850,con y sin caja,Primavera / Verano,si,100,,,,,
+170,Lancôme,Hypnose,850,1850,no disponible,Primavera / Otoño,no,100,,,,,
+29727,Giorgio Armani,Acqua di Giò Profumo,950,1950,no disponible,Primavera / Verano,no,100,,,,,
+1483,Chanel,Chance Eau Fraîche,1150,2050,no disponible,Primavera / Verano,no,100,3499,"59,0973","32,505",,3499
+147,Nina Ricci,Nina,850,1850,con y sin caja,Primavera / Verano,si,100,,,,,
+72,Kenzo,Flower by Kenzo,750,1300,con y sin caja,Primavera / Otoño,si,100,1892,"69,3243","40,5405",2510,744
+600,Britney Spears,Fantasy,350,650,con y sin caja,Primavera / Verano,si,100,843,75,45,950,643
+413,Giorgio Armani,Armani Code For Women,950,1950,no disponible,Primavera / Otoño,no,100,,,,,
+43297,Guerlain,Mon Guerlain,1200,2300,no disponible,Primavera / Otoño,no,100,4150,"54,9545","29,25",4150,
+25967,Chanel,Bleu de Chanel Eau de Parfum,1150,2100,no disponible,Primavera / Otoño,no,100,3650,"58,1364","31,75",3650,
+61856,Jean Paul Gaultier,Le Mâle Le Parfum,1100,2000,no disponible,Otoño / Invierno,no,125,3305,"60,3318","33,475",3305,
+975,Aquolina,Pink Sugar,350,600,no disponible,Otoño / Invierno,no,100,786,75,45,,786
+184,Lancôme,Miracle,1100,2000,con y sin caja,Primavera / Verano,si,100,3300,"60,3636","33,5",3300,
+28711,Chanel,Chanel No 5 Parfum,950,1950,no disponible,Primavera / Otoño,no,100,,,,,
+644,Versace,Versace Man Eau Fraîche,1050,1850,con y sin caja,Primavera / Verano,si,100,3000,"62,2727",35,3000,
+238,Cacharel,Amor Amor,750,1750,con y sin caja,Primavera / Verano,si,100,,,,,
+9045,Paco Rabanne,Lady Million,1100,1950,con y sin caja,Primavera / Otoño,si,80,3200,61,34,3200,
+83,Elizabeth Arden,Green Tea,450,750,no disponible,Primavera / Verano,no,100,999,75,45,999,
+50384,Ariana Grande,Cloud,750,1300,no disponible,Otoño / Invierno,no,100,1900,"69,2715","40,499",2400,972
+18,Hermès,Un Jardin sur le Nil,1050,1850,no disponible,Primavera / Verano,no,100,2963,"62,5066","35,1838",3700,1595
+30947,Jean Paul Gaultier,Ultra Mâle,1050,1850,no disponible,Otoño / Invierno,no,125,2995,"62,3045","35,025",2995,
+70,Kenzo,Kenzo Jungle l'Éléphant,350,600,no disponible,Otoño / Invierno,no,100,792,75,45,,792
+2056,Dolce & Gabbana,The One For Men,1000,1750,no disponible,Otoño / Invierno,no,100,2750,"63,8636","36,25",2750,
+607,Chanel,Allure Homme Sport,950,1950,no disponible,Primavera / Verano,no,100,,,,,
+609,Chanel,Coco Eau de Parfum,1200,2200,no disponible,Otoño / Invierno,no,100,3950,"56,2273","30,25",3950,
+913,Nautica,Nautica Voyage,350,600,con y sin caja,Primavera / Verano,si,100,776,75,45,950,453
+31666,Paco Rabanne,Olympea,1000,1800,no disponible,Primavera / Otoño,no,80,2836,"63,3135","35,8177",3520,1567
+221,Dior,Dune,950,1950,no disponible,Otoño / Invierno,no,100,,,,,
+62615,By Kilian,Angels' Share,950,2500,no disponible,Otoño / Invierno,no,100,,,,,
+172,Lancôme,Trésor,1150,2150,no disponible,Primavera / Otoño,no,100,3790,"57,2455","31,05",3790,
+701,Givenchy,Ange ou Démon,1200,2200,no disponible,Otoño / Invierno,no,100,3880,"56,6727","30,6",3880,
+6458,Byredo,Bal d'Afrique,950,2500,no disponible,Primavera / Verano,no,100,,,,,
+728,Moschino,Cheap & Chic I Love Love,750,1750,con y sin caja,Primavera / Verano,si,100,,,,,
+610,Chanel,Chance Eau de Toilette,950,1950,no disponible,Otoño / Invierno,no,100,,,,,
+242,Cacharel,Noa,700,1150,no disponible,Primavera / Verano,no,100,1629,"70,9973","41,855",1629,
+171,Lancôme,Poème,850,1850,no disponible,Primavera / Otoño,no,100,,,,,
+1361,Marc Jacobs,Daisy,950,1650,no disponible,Primavera / Verano,no,100,2493,"65,4988","37,5348",3150,1273
+14319,Narciso Rodriguez,Narciso Rodriguez For Her Eau de Parfum,850,1850,no disponible,Primavera / Otoño,no,100,,,,,
+20541,Maison Margiela,Jazz Club,1100,2000,no disponible,Otoño / Invierno,no,100,3380,"59,8545","33,1",3590,2990
+13857,Viktor&Rolf,Spicebomb,1050,1900,no disponible,Otoño / Invierno,no,90,3125,"61,4747","34,373",3999,1503
+39314,Parfums de Marly,Layton,3000,6000,no disponible,Otoño / Invierno,no,125,15000,40,20,15000,
+427,Jean Paul Gaultier,Classique,950,1700,con y sin caja,Primavera / Otoño,si,100,2671,"64,3638","36,643",3300,1504
+51411,Tom Ford,Lost Cherry,2150,4350,no disponible,Otoño / Invierno,no,100,10896,40,20,12100,8661
+31909,Dolce & Gabbana,The One For Men Eau de Parfum,1100,2050,no disponible,Otoño / Invierno,no,100,3450,"59,4091","32,75",3450,
+4410,Juicy Couture,Viva La Juicy,550,900,no disponible,Primavera / Otoño / Invierno,no,150,1263,"73,327","43,6855",1510,804
+50239,Tom Ford,Ombre Leather 2018,950,2500,no disponible,Otoño / Invierno,no,100,,,,,
+68415,Dior,Sauvage Élixir,1250,2500,no disponible,Primavera / Otoño,no,100,5169,"48,47","24,155",,5169
+29157,Lancôme,La Nuit Trésor,1200,2200,no disponible,Otoño / Invierno,no,100,3850,"56,8636","30,75",3850,
+39029,Prada,Prada l'Homme,950,1950,no disponible,Primavera / Otoño,no,100,,,,,
+55,Guerlain,Samsara Eau de Parfum,950,1950,no disponible,Primavera / Otoño,no,100,,,,,
+52002,Montblanc,Explorer,1050,1850,con y sin caja,Primavera / Otoño,si,100,2920,"62,7818","35,4",2920,
+51488,Givenchy,L'Interdit Eau de Parfum,1200,2250,no disponible,Primavera / Otoño,no,80,4020,"55,7818","29,9",4020,
+4,Givenchy,Organza,550,950,no disponible,Primavera / Otoño,no,100,1270,"73,2818","43,65",,1270
+15963,Chanel,Coco Noir,1200,2200,no disponible,Primavera / Otoño,no,100,3950,"56,2273","30,25",3950,
+383,Hugo Boss,Boss Bottled,1100,1950,con y sin caja,Otoño / Invierno,si,100,3210,"60,9364","33,95",3700,2300
+18471,Paco Rabanne,Invictus,900,1550,no disponible,Primavera / Verano,no,100,2314,"66,6372","38,4293",2850,1319
+14681,Guerlain,La Petite Robe Noire,950,1650,con y sin caja,Otoño / Invierno,si,100,2521,"65,3231","37,3967",3270,1129
+802,Britney Spears,Midnight Fantasy,450,800,no disponible,Otoño / Invierno,no,100,1050,"74,6818","44,75",1050,
+804,Burberry,London For Men,300,500,no disponible,Otoño / Invierno,no,100,682,75,45,,682
+81642,Jean Paul Gaultier,Le Mâle Élixir,1150,2100,no disponible,Otoño / Invierno,no,125,3590,"58,5182","32,05",3590,
+412,Giorgio Armani,Armani Code,1050,1850,no disponible,Primavera / Otoño,no,125,2974,"62,4382","35,13",3450,2090
+92,Yves Saint Laurent,Cinéma,950,1950,no disponible,Primavera / Otoño / Invierno,no,100,,,,,
+5752,Versace,Versense,850,1850,no disponible,Primavera / Verano,no,100,,,,,
+51694,Burberry,Burberry Her,850,1850,no disponible,Primavera / Otoño,no,100,,,,,
+222,Dior,Dolce Vita,850,1450,no disponible,Otoño / Invierno,no,100,2130,"67,8091","39,35",,2130
+1795,Prada,Infusion d'Iris,950,1950,no disponible,Primavera / Otoño,no,100,,,,,
+614,Chanel,Égoïste Platinum,950,1950,no disponible,Primavera / Verano,no,100,,,,,
+1251,Joop!,Joop Homme,750,1750,no disponible,Primavera / Otoño / Invierno,no,100,,,,,
+11721,Lancôme,Trésor Midnight Rose,850,1850,no disponible,Primavera / Otoño,no,100,,,,,
+664,Kenzo,Kenzo Amour,950,1650,no disponible,Primavera / Otoño / Invierno,no,100,2538,"65,2156","37,3122",3100,1493
+705,Mugler,A*Men,850,1850,no disponible,Otoño / Invierno,no,100,,,,,
+734,Yves Saint Laurent,L'Homme,950,1950,no disponible,Primavera / Otoño,no,100,,,,,
+30529,Xerjoff,XJ 1861 Naxos,1150,2100,no disponible,Otoño / Invierno,no,100,3659,"58,0791","31,705",,3659
+15211,Mancera,Cedrat Boisé,950,1950,no disponible,Primavera / Verano,no,100,,,,,
+14669,Chanel,Allure Homme Sport Eau Extrême,950,1950,no disponible,Primavera / Verano,no,100,,,,,
+1276,Cacharel,Loulou,750,1750,no disponible,Otoño / Invierno,no,100,,,,,
+720,Issey Miyake,L'Eau d'Issey,850,1850,no disponible,Primavera / Verano,no,100,,,,,
+52180,Versace,Eros Flame,1150,2050,no disponible,Primavera / Verano,no,100,3500,"59,0909","32,5",3500,
+52802,Giorgio Armani,Emporio Armani Stronger With You Intensely,850,1500,no disponible,Otoño / Invierno,no,100,2278,"66,8673","38,61",,2278
+45639,Mugler,Aura Mugler,850,1850,no disponible,Primavera / Otoño,no,100,,,,,
+686,Gucci,Gucci Rush,850,1850,no disponible,Primavera / Otoño,no,100,,,,,
+55795,Lancôme,Idole,1100,1950,no disponible,Primavera / Otoño,no,100,3200,61,34,3200,
+669,Lacoste,Lacoste pour Femme,750,1750,no disponible,Primavera / Otoño,no,100,,,,,
+1282,Dior,Midnight Poison,950,1950,no disponible,Primavera / Otoño,no,100,,,,,
+9677,Gucci,Gucci Guilty,1200,2250,no disponible,Primavera / Otoño,no,60,4140,"55,0182","29,3",4140,
+152,Bvlgari,Omnia Crystalline,1000,1750,no disponible,Primavera / Verano,no,100,2728,"64,0017","36,3585",3100,2038
+23280,Dior,Miss Dior Blooming Bouquet,950,1950,no disponible,Primavera / Verano,no,100,,,,,
+75805,Lattafa,Khamrah,750,1300,no disponible,Otoño / Invierno,no,100,1900,"69,2727","40,5",1900,
+62036,Giorgio Armani,My Way,1050,1900,no disponible,Primavera / Otoño,no,100,3070,"61,8273","34,65",3070,
+48100,Dior,Sauvage Eau de Parfum,1100,1950,no disponible,Primavera / Verano,no,100,3166,"61,2138","34,168",3760,2064
+474,Creed,Green Irish Tweed,2600,5200,no disponible,Primavera / Verano,no,100,13052,40,20,16590,6482
+81,Elizabeth Arden,5th Avenue,450,800,con y sin caja,Primavera / Verano,si,125,1071,"74,5463","44,6435",1345,563
+29675,Tom Ford,Noir Extrême,1200,2300,no disponible,Otoño / Invierno,no,100,4188,"54,7108","29,0585",4700,3238
+248,Calvin Klein,Obsession,1000,1800,no disponible,Otoño / Invierno,no,100,2850,"63,2273","35,75",2850,
+11360,Guerlain,Shalimar Parfum Initial,950,1950,no disponible,Primavera / Otoño,no,100,,,,,
+1138,Paco Rabanne,Black XS For Her,450,750,no disponible,Otoño / Invierno,no,100,999,75,45,,999
+6472,Nasomatto,Black Afgano,950,2500,no disponible,Otoño / Invierno,no,100,,,,,
+55858,Moschino,Toy Boy,850,1450,no disponible,Primavera / Otoño,no,100,2159,"67,6236","39,2043",2800,969
+43871,Parfums de Marly,Delina,2000,4000,no disponible,Primavera / Verano,no,100,10000,40,20,10000,
+536,Estée Lauder,Pleasures,900,1550,no disponible,Primavera / Verano,no,100,2300,"66,7273","38,5",2300,
+46663,Mancera,Red Tobacco,1150,2050,no disponible,Otoño / Invierno,no,120,3508,"59,0378","32,4582",3900,2781
+508,Davidoff,Cool Water,700,1200,con y sin caja,Primavera / Verano,si,100,1671,"70,7281","41,6435",2099,877
+12258,Elie Saab,Le Parfum,850,1850,no disponible,Primavera / Otoño,no,100,,,,,
+40069,Chanel,Chanel No 5 Eau de Parfum,50,100,no disponible,Primavera / Otoño,no,100,128,75,45,,128
+236,Cacharel,Anais Anais,650,1150,con y sin caja,Primavera / Verano,si,100,1610,"71,1182","41,95",1610,
+10573,Jimmy Choo,Jimmy Choo,850,1850,no disponible,Otoño / Invierno,no,100,,,,,
+4322,By Kilian,"Love, Don't Be Shy",950,2500,no disponible,Primavera / Otoño,no,100,,,,,
+35561,Dior,Poison Girl,1050,1850,no disponible,Otoño / Invierno,no,100,2932,"62,7083","35,3422",3340,2173
+1849,Tom Ford,Tuscan Leather,1600,3250,no disponible,Otoño / Invierno,no,100,8091,40,20,9000,6404
+18021,Montale,Intense Café,1000,1800,no disponible,Primavera / Otoño / Invierno,no,100,2828,"63,3657","35,8588",2900,2695
+3865,Diptyque,Philosykos Eau de Parfum,1100,1950,no disponible,Primavera / Verano,no,100,3239,"60,7518","33,805",,3239
+17666,Bentley,Bentley For Men Intense,750,1300,no disponible,Otoño / Invierno,no,100,1886,"69,3593","40,568",2550,654
+819,Burberry,Burberry Brit,300,500,no disponible,Otoño / Invierno,no,100,694,75,45,,694
+3,Givenchy,Amarige,1100,1950,no disponible,Primavera / Otoño,no,100,3200,61,34,3200,
+93,Yves Saint Laurent,Opium 1977,950,1950,no disponible,Otoño / Invierno,no,100,,,,,
+78,Kenzo,L'Eau par Kenzo,800,1350,no disponible,Primavera / Verano,no,100,1980,"68,7636","40,1",,1980
+10464,Frédéric Malle,Portrait of a Lady,1400,2750,no disponible,Primavera / Otoño / Invierno,no,100,6906,40,20,,6906
+26358,Bvlgari,Bvlgari Man in Black,850,1450,no disponible,Otoño / Invierno,no,100,2189,"67,4336","39,055",,2189
+257,Calvin Klein,Eternity,1150,2050,con y sin caja,Primavera / Verano,si,100,3499,"59,0973","32,505",3499,
+16939,Parfums de Marly,Herod,1650,3250,no disponible,Otoño / Invierno,no,125,8195,40,20,8195,
+327,Cerruti,1881,700,1200,no disponible,Primavera / Verano,no,100,1682,"70,66","41,59",,1682
+48434,Chloé,Nomade,850,1850,no disponible,Primavera / Otoño,no,100,,,,,
+36679,Narciso Rodriguez,Narciso Poudrée,1100,2050,no disponible,Primavera / Otoño,no,90,3450,"59,4091","32,75",3450,
+38914,Yves Saint Laurent,Mon Paris,1050,1850,no disponible,Primavera / Verano,no,90,2977,"62,4181","35,1142",3100,2749
+51,Guerlain,L'Instant de Guerlain,950,1950,no disponible,Primavera / Otoño / Invierno,no,100,,,,,
+36416,Mugler,Angel Muse,850,1850,no disponible,Otoño / Invierno,no,100,,,,,
+993,Sarah Jessica Parker,Lovely,750,1750,no disponible,Primavera / Otoño,no,100,,,,,
+44894,Gucci,Gucci Bloom,950,1700,no disponible,Primavera / Otoño,no,100,2669,"64,382","36,6572",3350,1403
+44035,Dolce & Gabbana,Light Blue Eau Intense pour Homme,850,1850,con y sin caja,Primavera / Verano,si,100,,,,,
+59532,Giorgio Armani,Acqua di Giò Profondo,1150,2150,no disponible,Primavera / Verano,no,100,3810,"57,1182","30,95",3810,
+39358,Zadig & Voltaire,This Is Her,1100,1950,no disponible,Otoño / Invierno,no,100,3198,"61,0102","34,008",3365,2889
+667,Guerlain,Insolence,950,1950,no disponible,Primavera / Otoño,no,100,,,,,
+13014,Burberry,Body,850,1850,no disponible,Primavera / Otoño,no,100,,,,,
+637,Versace,Blue Jeans,850,1850,no disponible,Primavera / Verano,no,100,,,,,
+813,Burberry,London,800,1350,no disponible,Primavera / Verano,no,100,1994,"68,6745","40,03",,1994
+6529,Givenchy,Ange ou Démon Le Secret,1000,1800,no disponible,Primavera / Verano,no,100,2892,"62,9625","35,542",3880,1056
+1000,Burberry,Weekend For Women,400,650,no disponible,Primavera / Otoño,no,100,876,75,45,,876
+244,Cacharel,Eden,750,1750,no disponible,Primavera / Otoño,no,100,,,,,
+46066,Maison Francis Kurkdjian,Baccarat Rouge 540 Extrait de Parfum,950,2500,no disponible,Otoño / Invierno,no,100,,,,,
+22963,Tom Ford,Velvet Orchid,1250,2400,no disponible,Primavera / Otoño,no,100,4617,"51,9802","26,913",4700,4464
+39,Givenchy,Pi,450,700,no disponible,Otoño / Invierno,no,100,967,75,45,,967
+27417,Dior,Dior Homme Parfum,950,1950,no disponible,Primavera / Otoño / Invierno,no,100,,,,,
+72158,Jean Paul Gaultier,Le Beau Le Parfum,1150,2050,con y sin caja,Otoño / Invierno,si,125,3510,"59,0273","32,45",3510,
+472,Creed,Silver Mountain Water,2300,4600,no disponible,Primavera / Verano,no,100,11500,40,20,11500,
+1822,Tom Ford,Noir de Noir,1250,2500,no disponible,Primavera / Otoño / Invierno,no,100,5320,"47,51","23,4007",4700,6471
+4193,Montblanc,Individuel,850,1850,no disponible,Primavera / Otoño,no,100,,,,,
+213,Dior,Miss Dior Chérie,950,1950,no disponible,Otoño / Invierno,no,100,,,,,
+9,Hermès,Eau des Merveilles,1100,2000,no disponible,Primavera / Verano,no,100,3277,"60,5125","33,617",3880,2156
+3750,Bvlgari,Jasmin Noir,850,1850,no disponible,Primavera / Otoño / Invierno,no,100,,,,,
+735,Yves Saint Laurent,Kouros,950,1950,no disponible,Primavera / Otoño,no,100,,,,,
+1801,Frédéric Malle,Musc Ravageur,1600,3150,no disponible,Otoño / Invierno,no,100,7936,40,20,,7936
+153,Bvlgari,Aqva pour Homme,850,1850,no disponible,Primavera / Verano,no,100,,,,,
+15540,Yves Saint Laurent,Manifesto,950,1950,no disponible,Otoño / Invierno,no,100,,,,,
+3575,Byredo,Gypsy Water,1200,2600,no disponible,Primavera / Verano,no,100,6029,"42,9973",20,,6029
+45651,Jean Paul Gaultier,Scandal,1050,1850,no disponible,Primavera / Otoño / Invierno,no,80,3017,"62,1665","34,9165",3730,1692
+455,Lolita Lempicka,L de Lolita Lempicka,750,1750,no disponible,Otoño / Invierno,no,100,,,,,
+297,Carolina Herrera,212 Men,850,1500,con y sin caja,Primavera / Verano,si,100,2275,"66,8838","38,623",2750,1394
+372,Clinique,Clinique Happy,600,1000,no disponible,Primavera / Verano,no,100,1393,"72,4978","43,034",1599,1011
+934,Calvin Klein,CK IN2U For Her,200,350,con y sin caja,Primavera / Verano,si,100,495,75,45,,495
+11444,Mugler,A*Men Pure Havane,850,1850,no disponible,Otoño / Invierno,no,100,,,,,
+9370,Chloé,Love,850,1850,no disponible,Primavera / Otoño,no,100,,,,,
+62318,Yves Saint Laurent,Libre Intense,950,1950,no disponible,Primavera / Otoño,no,100,,,,,
+11801,Xerjoff,Lira,1200,2250,no disponible,Primavera / Otoño,no,100,4058,"55,54","29,71",,4058
+565,Hugo Boss,Deep Red,850,1850,no disponible,Primavera / Verano,no,100,,,,,
+19,Hermès,Un Jardin en Méditerranée,1050,1850,no disponible,Primavera / Verano,no,100,2964,"62,4999","35,1785",3700,1598
+37735,Guerlain,L'Homme Idéal Eau de Parfum,1000,1750,no disponible,Otoño / Invierno,no,100,2734,"63,9639","36,3287",3590,1145
+45258,Giorgio Armani,Emporio Armani Stronger With You,1000,1800,con y sin caja,Otoño / Invierno,si,100,2887,"62,9909","35,5643",3500,1749
+43718,Chanel,Gabrielle,1200,2200,no disponible,Primavera / Verano,no,100,3850,"56,8636","30,75",3850,
+66,Guerlain,Champs Élysées Eau de Toilette,950,1950,no disponible,Primavera / Verano,no,100,,,,,
+15294,Amouage,Interlude Man,1500,2950,no disponible,Otoño / Invierno,no,100,7421,40,20,,7421
+2060,Guerlain,Aqua Allegoria Mandarine Basilic,950,1950,no disponible,Primavera / Verano,no,100,,,,,
+6697,Tom Ford,Grey Vetiver,1200,2250,no disponible,Primavera / Otoño,no,100,4138,"55,0309","29,31",3900,4580
+818,Burberry,Burberry Women,850,1850,no disponible,Primavera / Otoño,no,100,,,,,
+17796,Dior,Miss Dior 2012,950,1950,no disponible,Primavera / Otoño,no,100,,,,,
+899,Creed,Virgin Island Water,950,2500,no disponible,Primavera / Otoño,no,100,,,,,
+26127,Narciso Rodriguez,Narciso,850,1850,no disponible,Primavera / Otoño,no,100,,,,,
+4573,Tauer Perfumes,02 L'Air du Désert Marocain,950,2500,no disponible,Primavera / Otoño,no,100,,,,,
+920,Amouage,Reflection Man,1200,2600,no disponible,Primavera / Otoño,no,100,6149,"42,2336",20,,6149
+65414,Afnan,9PM,750,1750,no disponible,Otoño / Invierno,no,100,,,,,
+348,Chopard,Casmir,250,400,no disponible,Otoño / Invierno,no,100,559,75,45,,559
+1215,Moschino,Moschino Funny,800,1400,no disponible,Primavera / Verano,no,100,2100,68,"39,5",2100,
+12192,Tom Ford,Neroli Portofino,1700,3400,no disponible,Primavera / Verano,no,100,8545,40,20,9000,7699
+15335,Dolce & Gabbana,Dolce Gabbana pour Femme,850,1850,no disponible,Otoño / Invierno,no,100,,,,,
+7399,Yves Saint Laurent,Opium Eau de Parfum 2009,950,1950,no disponible,Otoño / Invierno,no,100,,,,,
+3016,Tommy Hilfiger,Tommy Girl,600,1000,con y sin caja,Primavera / Verano,si,100,1381,"72,5774","43,0965",1660,862
+44174,Nishane,Hacivat,1250,2450,no disponible,Primavera / Otoño,no,100,4877,"50,3282","25,615",,4877
+606,Chanel,Allure Sensuelle,1100,2000,no disponible,Otoño / Invierno,no,100,3290,"60,4273","33,55",3290,
+43632,By Kilian,Black Phantom,950,2500,no disponible,Otoño / Invierno,no,100,,,,,
+12863,Bottega Veneta,Bottega Veneta,850,1850,no disponible,Otoño / Invierno,no,100,,,,,
+53441,Narciso Rodriguez,Pure Musc For Her,1050,1900,no disponible,Primavera / Otoño,no,100,3084,"61,7372","34,5793",3690,1959
+6341,Guerlain,Idylle,950,1950,no disponible,Primavera / Verano,no,100,,,,,
+55785,Jean Paul Gaultier,Le Beau,1050,1900,con y sin caja,Primavera / Otoño,si,125,3050,"61,9545","34,75",3050,
+46513,Tom Ford,Fucking Fabulous,2200,4450,no disponible,Otoño / Invierno,no,100,11079,40,20,12100,9184
+8282,Hermès,Terre d'Hermès Parfum,650,1050,no disponible,Primavera / Otoño,no,100,1499,"71,8245","42,505",,1499
+6103,Mugler,A*Men Pure Malt,850,1850,no disponible,Otoño / Invierno,no,100,,,,,
+31226,Marc Jacobs,Decadence,850,1850,no disponible,Primavera / Otoño,no,100,,,,,
+49912,Chanel,Bleu de Chanel Parfum,950,1950,no disponible,Primavera / Verano,no,100,,,,,
+32172,Tiziana Terenzi,Kirke,950,2500,no disponible,Primavera / Otoño,no,100,,,,,
+788,Azzaro,Chrome,350,600,no disponible,Primavera / Verano,no,100,818,75,45,1007,466
+613,Chanel,Égoïste,950,1950,no disponible,Otoño / Invierno,no,100,,,,,
+10314,Jo Malone London,English Pear Freesia,950,1950,no disponible,Primavera / Verano,no,100,,,,,
+10858,Marc Jacobs,Daisy Eau So Fresh,850,1850,no disponible,Primavera / Verano,no,100,,,,,
+1009,Paloma Picasso,Paloma Picasso,850,1850,no disponible,Primavera / Otoño,no,100,,,,,
+12520,Calvin Klein,CK One Shock For Him,750,1750,no disponible,Otoño / Invierno,no,100,,,,,
+1835,Lalique,Amethyst,300,450,no disponible,Primavera / Otoño,no,100,631,75,45,,631
+13015,Dior,Dior Homme,950,1950,no disponible,Primavera / Otoño / Invierno,no,100,,,,,
+55157,Xerjoff,Erba Pura,1300,2600,con y sin caja,Primavera / Verano,si,100,6435,"40,4159",20,7800,3899
+1068,Dolce & Gabbana,Light Blue pour Homme,1050,1850,no disponible,Primavera / Verano,no,100,2990,"62,3364","35,05",2990,
+15512,Balenciaga,Florabotanica,850,1850,no disponible,Primavera / Verano,no,100,,,,,
+306,Carolina Herrera,212 Sexy,950,1700,no disponible,Otoño / Invierno,no,100,2611,"64,7482","36,945",3080,1740
+205,Agent Provocateur,Agent Provocateur,850,1850,no disponible,Primavera / Otoño,no,100,,,,,
+55786,Jean Paul Gaultier,La Belle,1050,1850,no disponible,Primavera / Otoño,no,100,3003,"62,2549","34,986",3700,1708
+58714,Dior,Dior Homme 2020,950,1950,no disponible,Primavera / Otoño,no,100,,,,,
+56096,Gucci,Mémoire d'Une Odeur,850,1850,no disponible,Primavera / Otoño,no,100,,,,,
+1014,Nina Ricci,L'Air du Temps,950,1700,no disponible,Primavera / Otoño / Invierno,no,100,2632,"64,6155","36,8407",3300,1391
+768,Salvador Dalí,Laguna,750,1750,no disponible,Primavera / Otoño,no,100,,,,,
+54785,Nishane,Ani,1250,2550,no disponible,Otoño / Invierno,no,100,5426,"46,8345","22,87",,5426
+55805,Valentino,Valentino Donna Born in Roma,1100,2050,no disponible,Otoño / Invierno,no,100,3412,"59,6515","32,9405",4100,2134
+11784,Montblanc,Legend,1000,1750,con y sin caja,Primavera / Verano,si,100,2750,"63,8636","36,25",2750,
+1833,Lalique,Perles de Lalique,250,450,no disponible,Otoño / Invierno,no,100,588,75,45,,588
+6493,Yves Saint Laurent,Parisienne,1100,2000,no disponible,Primavera / Verano,no,90,3370,"59,9182","33,15",3370,
+1687,Acqua di Parma,Acqua di Parma Blu Mediterraneo Fico di Amalfi,950,2500,no disponible,Primavera / Verano,no,100,,,,,
+33,Givenchy,Very Irresistible,1000,1800,no disponible,Primavera / Verano,no,80,2840,"63,2909","35,8",2840,
+523,Chanel,Allure Homme,950,1950,no disponible,Primavera / Otoño,no,100,,,,,
+15452,Mugler,Alien Essence Absolue,850,1850,no disponible,Primavera / Otoño / Invierno,no,100,,,,,
+13064,Versace,Yellow Diamond,850,1850,con y sin caja,Primavera / Verano,si,100,,,,,
+1360,Chanel,Chanel N05 Eau Première,950,1950,no disponible,Primavera / Otoño,no,100,,,,,
+23295,Cartier,La Panthère,1100,2050,no disponible,Primavera / Otoño,no,100,3400,"59,7273",33,3400,
+1596,Vera Wang,Princess,350,550,no disponible,Otoño / Invierno,no,100,748,75,45,,748
+371,Clinique,Aromatics Élixir,750,1750,no disponible,Primavera / Otoño,no,100,,,,,
+12345,Chanel,Chanel No 19 Eau de Parfum,950,1950,no disponible,Primavera / Otoño,no,100,,,,,
+1840,Lalique,Lalique Le Parfum,750,1750,no disponible,Primavera / Otoño,no,100,,,,,
+49144,Azzaro,Wanted by Night,1050,1900,no disponible,Otoño / Invierno,no,100,3070,"61,8273","34,65",3070,
+1574,Yves Saint Laurent,Elle,950,1950,no disponible,Primavera / Otoño,no,100,,,,,
+520,Nina Ricci,Premier Jour,600,1000,no disponible,Primavera / Otoño,no,100,1369,"72,6518","43,155",,1369
+27040,Byredo,Mojave Ghost,1200,2600,no disponible,Primavera / Otoño,no,100,5960,"43,4364","20,2",,5960
+43402,Prada,Luna Rossa Carbon,1150,2150,no disponible,Primavera / Otoño,no,100,3760,"57,4364","31,2",3760,
+2069,Guy Laroche,Drakkar Noir,200,300,con y sin caja,Primavera / Verano,si,100,409,75,45,,409
+34893,Tom Ford,Soleil Blanc,1200,2250,no disponible,Primavera / Otoño,no,100,4140,"55,0198","29,3012",3900,4585
+6382,Nina Ricci,Ricci Ricci,850,1850,no disponible,Primavera / Verano,no,100,,,,,
+32356,Lalique,Encre Noire à l'Extrême,750,1750,no disponible,Otoño / Invierno,no,100,,,,,
+46145,Hermès,Twilly d'Hermès,1050,1900,no disponible,Primavera / Otoño,no,85,3033,"62,0615","34,834",3540,2092
+15924,By Kilian,Good Girl Gone Bad,950,2500,no disponible,Primavera / Verano,no,100,,,,,
+38543,Chanel,Chanel No 5 L'Eau,200,350,no disponible,Primavera / Verano,no,100,459,75,45,,459
+8019,Lancôme,Trésor in Love,850,1850,con y sin caja,Primavera / Verano,si,100,,,,,
+829,Azzaro,Azzaro pour Homme,850,1850,con y sin caja,Primavera / Otoño,si,100,,,,,
+154,Bvlgari,Black,850,1850,no disponible,Otoño / Invierno,no,100,,,,,
+4908,Avon,Far Away,750,1750,no disponible,Otoño / Invierno,no,100,,,,,
+15261,Maison Margiela,Beach Walk,1150,2100,no disponible,Primavera / Otoño,no,100,3590,"58,5182","32,05",3590,
+1106,Guerlain,L'Instant Magic,950,1950,no disponible,Primavera / Otoño,no,100,,,,,
+54885,Mancera,Instant Crush,950,1950,no disponible,Otoño / Invierno,no,100,,,,,
+502,Chanel,Allure,1200,2200,no disponible,Primavera / Verano,no,100,3950,"56,2273","30,25",3950,
+56062,Sol de Janeiro,Brazilian Crush Cheirosa 62,750,1750,no disponible,Otoño / Invierno,no,100,,,,,
+13066,Trussardi,Trussardi Donna 2011,850,1850,no disponible,Primavera / Verano,no,100,,,,,
+612,Chanel,Coco Mademoiselle Eau de Toilette,1100,2000,con y sin caja,Primavera / Otoño,si,100,3346,"60,0731","33,2717",3290,3449
+17256,Dior,Dior Homme Cologne 2013,950,1950,no disponible,Primavera / Verano,no,100,,,,,
+12770,Valentino,Valentina,1000,1750,no disponible,Primavera / Otoño,no,80,2740,"63,9295","36,3017",3300,1699
+48002,Giorgio Armani,Sì Passione,1100,2000,no disponible,Primavera / Otoño,no,100,3273,"60,5367","33,636",3830,2238
+2366,Amouage,Jubilation XXV Man,950,2500,no disponible,Otoño / Invierno,no,100,,,,,
+68354,Mugler,Alien Goddess,1000,1750,no disponible,Primavera / Otoño,no,100,2700,"64,1818","36,5",2700,
+2938,Estée Lauder,Sensuous,7250,14450,no disponible,Otoño / Invierno,no,100,36150,40,20,,36150
+68404,Givenchy,L'Interdit Eau de Parfum Rouge,950,1950,con y sin caja,Primavera / Otoño,si,100,,,,,
+69,Guerlain,Vetiver,950,1650,con y sin caja,Primavera / Verano,si,100,2559,"65,0772","37,2035",3050,1648
+33443,Montblanc,Legend Spirit,850,1850,no disponible,Primavera / Verano,no,100,,,,,
+6686,Byredo,Blanche,1250,2550,no disponible,Primavera / Verano,no,100,5392,"47,0509","23,04",,5392
+13675,Roberto Cavalli,Roberto Cavalli Eau de Parfum,850,1850,no disponible,Primavera / Otoño / Invierno,no,100,,,,,
+30957,Tom Ford,Noir pour Femme,1800,3600,no disponible,Otoño / Invierno,no,100,9000,40,20,,9000
+60,Guerlain,Aqua Allegoria Herba Fresca,950,1950,no disponible,Primavera / Verano,no,100,,,,,
+685,Gucci,Gucci Eau de Parfum II,850,1850,no disponible,Primavera / Verano,no,100,,,,,
+514,Paco Rabanne,Black XS,500,850,no disponible,Otoño / Invierno,no,100,1127,"74,1918","44,365",,1127
+466,Creed,Millésime Imperial,2300,4600,no disponible,Primavera / Verano,no,100,11500,40,20,11500,
+46890,Rasasi,Hawas For Him,1050,1850,no disponible,Primavera / Verano,no,100,3003,"62,2565","34,9873",3999,1152
+12878,Cartier,Baiser Volé,1150,2150,no disponible,Primavera / Verano,no,100,3772,"57,3603","31,1403",4200,2977
+307,Cartier,Declaration,1000,1800,no disponible,Primavera / Verano,no,100,2814,"63,457","35,9305",2900,2654
+24785,Guerlain,Terracotta Le Parfum,950,1950,no disponible,Primavera / Otoño,no,100,,,,,
+141,Britney Spears,Curious,300,500,no disponible,Primavera / Verano,no,100,684,75,45,684,
+890,Ralph Lauren,Polo,1100,1950,no disponible,Primavera / Otoño,no,125,3190,"61,0636","34,05",3190,
+10856,Chanel,Chanel No 5 Eau de Toilette,950,1950,no disponible,Primavera / Otoño,no,100,,,,,
+43040,Gucci,Gucci Guilty Absolute,850,1850,no disponible,Otoño / Invierno,no,100,,,,,
+94,Yves Saint Laurent,Paris,1100,1950,no disponible,Primavera / Verano,no,125,3200,61,34,3200,
+6759,Carolina Herrera,CH Men,1000,1800,no disponible,Otoño / Invierno,no,100,2850,"63,2273","35,75",2850,
+605,Sisley,Soir de Lune,1550,3100,no disponible,Otoño / Invierno,no,100,7700,40,20,7700,
+21369,Lalique,Encre Noire Sport,250,400,no disponible,Primavera / Verano,no,100,528,75,45,,528
+61519,Mugler,Angel Nova,1050,1900,no disponible,Primavera / Otoño,no,100,3049,"61,9609","34,755",,3049
+52616,Kayali,Vanilla 28,1350,2700,no disponible,Otoño / Invierno,no,100,6750,40,20,6750,
+8840,Calvin Klein,Beauty,350,550,no disponible,Primavera / Otoño,no,100,766,75,45,,766
+31351,Chanel,Chance Eau de Parfum,1250,2400,no disponible,Primavera / Otoño,no,150,4750,"51,1364","26,25",4750,
+12424,Chanel,Chanel No 19 Poudre,950,1950,no disponible,Primavera / Verano,no,100,,,,,
+519,Paco Rabanne,Ultraviolet,850,1850,no disponible,Primavera / Otoño,no,100,,,,,
+48903,Paco Rabanne,1 Million Lucky,1000,1750,no disponible,Otoño / Invierno,no,100,2697,"64,2028","36,5165",2850,2412
+353,Chopard,Wish,850,1850,no disponible,Otoño / Invierno,no,100,,,,,
+231,Dior,Eau Sauvage,1000,1750,no disponible,Primavera / Verano,no,100,2753,"63,842","36,233",3130,2054
+258,Calvin Klein,Eternity For Men,950,1700,con y sin caja,Primavera / Verano,si,100,2600,"64,8182",37,2600,
+23317,Viktor&Rolf,Bonbon,1250,2450,no disponible,Primavera / Otoño,no,90,4909,"50,1239","25,4545",6209,2495
+1198,Ralph Lauren,Polo Blue,1050,1900,no disponible,Primavera / Verano,no,150,3090,"61,7","34,55",3090,
+296,Carolina Herrera,212,950,1700,con y sin caja,Primavera / Verano,si,100,2665,"64,4033","36,674",3200,1672
+5749,Serge Lutens,Féminité du Bois,950,2500,no disponible,Otoño / Invierno,no,100,,,,,
+45686,Elie Saab,Girl of Now,850,1850,no disponible,Otoño / Invierno,no,100,,,,,
+51249,Dolce & Gabbana,The Only One,850,1850,no disponible,Otoño / Invierno,no,100,,,,,
+72821,Lattafa,Asad,300,500,no disponible,Otoño / Invierno,no,200,669,75,45,669,
+53641,Initio Parfums Privés,Oud For Greatness,950,2500,no disponible,Otoño / Invierno,no,100,,,,,
+71272,Givenchy,Gentleman Eau de Parfum Réserve Privée,1100,1950,no disponible,Primavera / Otoño / Invierno,no,100,3190,"61,0636","34,05",3190,
+19558,Valentino,Valentino Uomo,1000,1750,no disponible,Otoño / Invierno,no,100,2712,"64,1083","36,4423",2980,2213
+275,Calvin Klein,CK Be,100,200,no disponible,Primavera / Verano,no,100,279,75,45,,279
+208,Guerlain,L'Heure Bleue Eau de Parfum,1200,2250,no disponible,Primavera / Otoño / Invierno,no,100,3990,"55,9727","30,05",3990,
+869,Jennifer Lopez,Glow,250,400,no disponible,Primavera / Verano,no,100,532,75,45,,532
+10126,Carolina Herrera,212 VIP,650,1100,no disponible,Otoño / Invierno,no,100,1507,"71,7736","42,465",,1507
+555,Estée Lauder,Youth Dew,850,1850,no disponible,Otoño / Invierno,no,100,,,,,
+17076,Hermès,Jour d'Hermès,1250,2350,no disponible,Primavera / Verano,no,85,4520,"52,6","27,4",4520,
+27571,Ex Nihilo,Fleur Narcotique,950,2500,no disponible,Primavera / Verano,no,100,,,,,
+616,Chanel,Antaeus,950,1950,no disponible,Otoño / Invierno,no,100,,,,,
+174,Lancôme,Magie Noire,850,1850,no disponible,Primavera / Otoño,no,100,,,,,
+28182,Amouage,Sunshine Woman,950,2500,no disponible,Primavera / Otoño,no,100,,,,,
+15210,Mancera,Roses Vanille,950,1950,no disponible,Primavera / Otoño,no,100,,,,,
+25780,Guerlain,L'Homme Idéal,1050,1900,no disponible,Primavera / Otoño,no,100,3050,"61,9545","34,75",3050,
+1701,Elizabeth Arden,Sunflowers,400,700,no disponible,Primavera / Verano,no,100,929,75,45,1039,726
+207,Guerlain,Mitsouko Eau de Toilette,950,1950,no disponible,Otoño / Invierno,no,100,,,,,
+5226,Gucci,Flora by Gucci Eau de Toilette,850,1850,no disponible,Primavera / Verano,no,100,,,,,
+825,Ralph Lauren,Romance,1100,2050,no disponible,Primavera / Otoño,no,100,3399,"59,7336","33,005",3630,2970
+11,Chanel,Chanel N019,950,1950,no disponible,Primavera / Otoño,no,100,,,,,
+20542,Maison Margiela,Lazy Sunday Morning,1150,2100,no disponible,Primavera / Verano,no,100,3590,"58,5182","32,05",3590,
+826,Ralph Lauren,Ralph,850,1850,con y sin caja,Primavera / Verano,si,100,,,,,
+128,Armand Basi,In Red,850,1850,no disponible,Primavera / Otoño,no,100,,,,,
+642,Versace,Dreamer The Original Edition,850,1850,con y sin caja,Primavera / Otoño,si,100,,,,,
+3797,Tom Ford,White Patchouli,1200,2250,no disponible,Primavera / Otoño / Invierno,no,100,3990,"55,9727","30,05",,3990
+1002,Sisley,Eau du Soir,1500,3050,no disponible,Primavera / Otoño,no,100,7636,40,20,7700,7518
+48682,Prada,Luna Rossa Black,950,1950,no disponible,Otoño / Invierno,no,100,,,,,
+2167,Yves Rocher,Comme Une Évidence,750,1750,no disponible,Primavera / Verano,no,100,,,,,
+65560,Carolina Herrera,Very Good Girl,1200,2250,no disponible,Primavera / Verano,no,80,4020,"55,7818","29,9",4020,
+1499,Shiseido,Zen,1050,1900,no disponible,Primavera / Verano,no,100,3065,"61,8591","34,675",3065,
+9394,Yves Saint Laurent,Belle d'Opium,950,1950,no disponible,Primavera / Otoño,no,100,,,,,
+780,Bvlgari,Omnia Améthyste,1000,1750,no disponible,Primavera / Otoño / Invierno,no,100,2738,"63,9371","36,3077",3100,2067
+249,Calvin Klein,Obsession For Men,950,1700,no disponible,Otoño / Invierno,no,125,2600,"64,8182",37,2600,
+1119,Gucci,Gucci pour Homme II,850,1850,no disponible,Primavera / Otoño,no,100,,,,,
+35,Givenchy,Hot Couture,450,750,no disponible,Primavera / Verano,no,100,1016,"74,8982","44,92",,1016
+11588,Dior,Miss Dior Chérie Eau de Parfum,950,1950,no disponible,Primavera / Otoño,no,100,,,,,
+5909,Chanel,Cristalle Eau Verte,950,1950,no disponible,Primavera / Verano,no,100,,,,,
+14297,Bvlgari,Omnia Coral,1000,1750,no disponible,Primavera / Verano,no,100,2727,"64,0084","36,3638",3100,2035
+1044,Prada,Prada Amber pour Homme Prada Man,850,1500,no disponible,Otoño / Invierno,no,100,2214,"67,2745","38,93",,2214
+27,Hermès,24 Faubourg,1150,2100,no disponible,Primavera / Verano,no,100,3590,"58,5163","32,0485",4410,2068
+31661,Ariana Grande,Ari,600,1050,no disponible,Primavera / Otoño,no,100,1448,"72,1481","42,7593",1900,609
+31508,Carolina Herrera,CH Men Privé,850,1850,no disponible,Otoño / Invierno,no,100,,,,,
+17162,Serge Lutens,La Fille de Berlin,950,2500,no disponible,Primavera / Verano,no,100,,,,,
+62707,Tom Ford,Bitter Peach,1650,3350,no disponible,Otoño / Invierno,no,50,8361,40,20,8900,7361
+12762,Amouage,Honour Woman,1500,3050,no disponible,Primavera / Verano,no,100,7578,40,20,,7578
+50370,Parfums de Marly,Delina Exclusif,2650,5300,no disponible,Primavera / Otoño,no,75,13320,40,20,13320,
+75668,Prada,Prada Paradoxe,1100,1950,con y sin caja,Primavera / Otoño,si,100,3200,61,34,3200,
+66826,Azzaro,The Most Wanted,1150,2100,no disponible,Otoño / Invierno,no,150,3550,"58,7727","32,25",3550,
+34761,Giorgio Armani,Armani Code Profumo,950,1950,no disponible,Otoño / Invierno,no,100,,,,,
+8441,Byredo,La Tulipe,1250,2400,no disponible,Primavera / Verano,no,100,4732,"51,2509","26,34",,4732
+808,Avon,Today,750,1750,no disponible,Primavera / Otoño,no,100,,,,,
+765,Salvador Dalí,Dali Parfum de Toilette,750,1750,no disponible,Primavera / Otoño / Invierno,no,100,,,,,
+1061,Grès,Cabotine,450,750,no disponible,Primavera / Otoño,no,100,990,75,45,1199,603
+1036,Escada,Escada Magnetism,750,1750,no disponible,Primavera / Verano,no,100,,,,,
+22955,Dolce & Gabbana,Dolce,850,1850,no disponible,Primavera / Verano,no,100,,,,,
+727,Moschino,Cheap Chic,400,700,no disponible,Primavera / Verano,no,100,935,75,45,,935
+2378,Avon,Pur Blanca,750,1750,no disponible,Primavera / Verano,no,100,,,,,
+1715,Juliette Has a Gun,Lady Vengeance,850,1850,no disponible,Primavera / Otoño,no,100,,,,,
+47459,Versace,Versace pour Femme Dylan Blue,850,1850,con y sin caja,Primavera / Verano,si,100,,,,,
+708,Mugler,Mugler Cologne,850,1850,no disponible,Primavera / Verano,no,100,,,,,
+22675,Bvlgari,Aqva Amara,850,1850,no disponible,Primavera / Verano,no,100,,,,,
+48310,Chanel,Coco Mademoiselle Intense,950,1950,con y sin caja,Primavera / Otoño,si,100,,,,,
+42027,Jo Malone London,Myrrh Tonka,950,1950,no disponible,Otoño / Invierno,no,100,,,,,
+562,Yves Saint Laurent,Opium pour Homme,1050,1800,no disponible,Primavera / Otoño,no,100,2910,"62,8455","35,45",2910,
+25753,Juicy Couture,Viva La Juicy Gold Couture,750,1750,no disponible,Otoño / Invierno,no,100,,,,,
+11043,Lacoste,Eau de Lacoste L.12.12 White,750,1750,con y sin caja,Primavera / Verano,si,100,,,,,
+16938,Parfums de Marly,Pegasus,2000,4000,no disponible,Otoño / Invierno,no,125,10000,40,20,10000,
+62762,Versace,Eros Eau de Parfum,1200,2250,no disponible,Primavera / Verano,no,100,4100,"55,2727","29,5",4100,
+955,Gloria Vanderbilt,Vanderbilt,750,1750,no disponible,Primavera / Otoño / Invierno,no,100,,,,,
+28201,Dior,Dior Addict Eau de Parfum 2014,950,1950,no disponible,Primavera / Otoño,no,100,,,,,
+484,Dolce & Gabbana,Dolce Gabbana,850,1850,no disponible,Primavera / Verano,no,100,,,,,
+57038,BDK Parfums,Gris Charnel,1200,2600,no disponible,Primavera / Otoño,no,100,5900,"43,8182","20,5",,5900
+9685,Van Cleef & Arpels,Midnight in Paris,850,1850,no disponible,Otoño / Invierno,no,100,,,,,
+18767,Jo Malone London,Peony Blush Suede,950,1950,no disponible,Primavera / Verano,no,100,,,,,
+570,Hugo Boss,Hugo,850,1850,no disponible,Primavera / Verano,no,100,,,,,
+224,Dior,Diorissimo,1100,1950,no disponible,Primavera / Verano,no,100,3168,"61,2036","34,16",,3168
+84951,Dolce & Gabbana,Devotion,1150,2150,no disponible,Primavera / Otoño / Invierno,no,100,3690,"57,8818","31,55",3690,
+548,Estée Lauder,Knowing,1000,1800,no disponible,Otoño / Invierno,no,75,2850,"63,2273","35,75",2850,
+411,Giorgio Armani,Acqua di Giò,950,1650,no disponible,Primavera / Verano,no,100,2556,"65,0975","37,2195",3100,1546
+68226,Paco Rabanne,Phantom,1000,1800,con y sin caja,Primavera / Verano,si,100,2850,"63,2273","35,75",2850,
+373,Clinique,Clinique Happy,600,1000,con y sin caja,Primavera / Verano,si,100,1398,"72,4682","43,0108",1499,1210
+25836,Burberry,My Burberry,850,1850,no disponible,Primavera / Verano,no,100,,,,,
+48476,Givenchy,Gentleman Eau de Parfum,1000,1800,con y sin caja,Otoño / Invierno,si,100,2809,"63,4891","35,9558",3190,2101
+39070,Dior,Miss Dior Absolutely Blooming,950,1950,no disponible,Primavera / Otoño,no,100,,,,,
+2092,Burberry,The Beat,850,1850,no disponible,Primavera / Verano,no,100,,,,,
+10190,Victoria's Secret,Bombshell,900,1550,no disponible,Primavera / Verano,no,100,2386,"66,18","38,07",,2386
+10146,Amouage,Memoir Woman,950,2500,no disponible,Otoño / Invierno,no,100,,,,,
+12865,Carolina Herrera,212 VIP Men,850,1500,no disponible,Primavera / Otoño,no,100,2201,"67,3582","38,9958",2750,1181
+2271,Lanvin,Rumeur 2 Rose,750,1750,no disponible,Primavera / Verano,no,100,,,,,
+38254,Valentino,Valentino Uomo Intense,950,1950,no disponible,Primavera / Otoño / Invierno,no,100,,,,,
+54878,Juliette Has a Gun,Vanilla Vibes,900,1550,no disponible,Otoño / Invierno,no,100,2298,"66,74","38,51",,2298
+1426,Rochas,Rochas Man,850,1850,no disponible,Otoño / Invierno,no,100,,,,,
+10131,Le Labo,Another 13,950,2500,no disponible,Otoño / Invierno,no,100,,,,,
+83483,Burberry,Goddess,1100,2050,no disponible,Otoño / Invierno,no,100,3447,"59,4282","32,765",4070,2290
+7145,Chanel,Les Exclusifs de Chanel Coromandel,950,1950,no disponible,Otoño / Invierno,no,100,,,,,
+12317,Creed,Royal Oud,2600,5200,no disponible,Primavera / Otoño,no,100,13000,40,20,13000,
+9405,Lanvin,Marry Me,750,1750,no disponible,Primavera / Verano,no,100,,,,,
+42580,Narciso Rodriguez,Fleur Musc For Her,850,1850,no disponible,Primavera / Verano,no,100,,,,,
+4566,Guerlain,Insolence Eau de Parfum,950,1950,no disponible,Primavera / Otoño,no,100,,,,,
+590,Davidoff,Zino Davidoff,750,1750,no disponible,Otoño / Invierno,no,100,,,,,
+44034,Dolce & Gabbana,Light Blue Eau Intense,850,1850,no disponible,Primavera / Verano,no,100,,,,,
+60962,Montblanc,Signature,1000,1700,no disponible,Primavera / Otoño,no,90,2690,"64,2455","36,55",2690,
+64501,Giorgio Armani,Emporio Armani Stronger With You Absolutely,1000,1800,no disponible,Otoño / Invierno,no,100,2852,"63,2145","35,74",,2852
+4023,Montblanc,Starwalker,850,1850,con y sin caja,Primavera / Otoño,si,100,,,,,
+1045,Prada,Prada,950,1950,no disponible,Otoño / Invierno,no,100,,,,,
+51285,Dior,Joy by Dior,950,1950,no disponible,Primavera / Verano,no,100,,,,,
+310,Cartier,Le Baiser du Dragon,950,1950,no disponible,Otoño / Invierno,no,100,,,,,
+39970,Ariana Grande,Sweet Like Candy,600,1050,no disponible,Otoño / Invierno,no,100,1449,"72,1437","42,7557",1900,611
+26372,Calvin Klein,Reveal,750,1750,no disponible,Primavera / Otoño,no,100,,,,,
+45396,Prada,Prada l'Homme Intense,950,1950,no disponible,Primavera / Otoño / Invierno,no,100,,,,,
+64948,Lattafa,Bade'e Al Oud Oud for Glory,150,250,con y sin caja,Otoño / Invierno,si,100,327,75,45,,327
+76880,Lattafa,Yara,900,1600,no disponible,Otoño / Invierno,no,100,2400,"66,0909",38,2400,
+64105,Armaf,Club de Nuit Sillage,750,1300,con y sin caja,Primavera / Verano,si,105,1900,"69,2727","40,5",1900,
+19668,Rasasi,La Yuqawam Homme,650,1150,no disponible,Otoño / Invierno,no,75,1611,"71,1118","41,945",2080,740
+64104,Armaf,Club de Nuit Milestone,500,850,no disponible,Primavera / Verano,no,105,1140,"74,1081","44,2993",1508,457
+50582,Swiss Arabian,Shaghaf Oud,750,1250,no disponible,Otoño / Invierno,no,75,1832,"69,707","40,8413",2320,925
+64947,Lattafa,Ameer Al Oudh Intense Oud,150,250,no disponible,Otoño / Invierno,no,100,358,75,45,,358
+51816,Al Haramain,Amber Oud Gold Edition,350,550,no disponible,Primavera / Verano,no,100,773,75,45,,773
+67996,Lattafa,Qaed Al Fursan,450,700,no disponible,Primavera / Verano,no,90,963,75,45,1200,524
+27656,Armaf,Club de Nuit Intense,700,1200,no disponible,Primavera / Otoño,no,100,1710,"70,4818","41,45",1710,
+70748,Al Haramain,Detour Noir,600,1000,no disponible,Otoño / Invierno,no,100,1352,"72,7571","43,2377",1700,707
+27711,Armaf,Très Nuit,650,1100,no disponible,Primavera / Verano,no,100,1508,"71,7673","42,46",1508,
+70839,Afnan,Turathi Blue,650,1150,no disponible,Primavera / Verano,no,90,1599,"71,1882","42,005",1599,
+70465,Lattafa,Fakhar Black,650,1050,con y sin caja,Primavera / Verano,si,100,1489,"71,8882","42,555",1489,
+19688,Rasasi,Daarej pour Homme,150,250,no disponible,Otoño / Invierno,no,100,326,75,45,,326
+68271,Afnan,Supremacy Not Only Intense,750,1300,no disponible,Primavera / Otoño,no,100,1879,"69,4064","40,605",1879,
+40405,Al Haramain,L'Aventure,750,1250,no disponible,Primavera / Verano,no,100,1788,"69,9855","41,06",1788,
+72842,Armaf,Club de Nuit Intense Man Parfum,750,1750,no disponible,Primavera / Otoño,no,100,,,,,
+55791,Al Haramain,Amber Oud Tobacco Edition,500,800,no disponible,Otoño / Invierno,no,100,1099,"74,37","44,505",,1099
+78560,Lattafa,Nebras,850,1500,no disponible,Otoño / Invierno,no,100,2200,"67,3636",39,2200,
+68214,Lattafa,Bade'e Al Oud Amethyst,650,1150,no disponible,Primavera / Otoño / Invierno,no,100,1590,"71,2455","42,05",1590,
+27655,Armaf,Club de Nuit Woman,650,1100,no disponible,Primavera / Verano,no,100,1542,"71,5509","42,29",1542,
+53578,Rasasi,Shuhrah pour Homme,750,1750,no disponible,Primavera / Otoño,no,100,,,,,
+63062,Lattafa,Ana Abiyedh Rouge,750,1750,no disponible,Primavera / Verano,no,100,,,,,
+27352,Afnan,Supremacy Silver,1200,2550,no disponible,Otoño / Invierno,no,150,5726,"44,9267","21,371",7179,3027
+88175,Lattafa,Khamrah Qahwa,600,1050,no disponible,Otoño / Invierno,no,100,1444,"72,1755","42,7807",1804,775
+64949,Lattafa,Qaa'ed,750,1750,no disponible,Otoño / Invierno,no,100,,,,,
+84302,Lattafa,Bade'e Al Oud Honor & Glory,150,300,no disponible,Otoño / Invierno,no,100,385,75,45,,385
+77861,Armaf,Club de Nuit Intense Man Limited Edition Parfum,750,1750,no disponible,Primavera / Otoño,no,100,,,,,
+47790,Armaf,Craze,800,1350,no disponible,Otoño / Invierno,no,100,1999,"68,6427","40,005",1999,
+46814,Lattafa,Oud Mood,650,1050,no disponible,Otoño / Invierno,no,100,1500,"71,8182","42,5",1500,
+59149,Lattafa,Ana Abiyedh,600,1000,no disponible,Primavera / Otoño,no,60,1396,"72,4832","43,0225",1875,505
+28713,Lattafa,Raghba Wood Intense,200,350,no disponible,Otoño / Invierno,no,100,456,75,45,,456
+78476,Armaf,Club de Nuit Untold,850,1450,no disponible,Otoño / Invierno,no,105,2130,"67,8091","39,35",2130,
+42181,Swiss Arabian,Casablanca,400,700,no disponible,Otoño / Invierno,no,100,936,75,45,,936
+70466,Lattafa,Fakhar Rose,650,1050,no disponible,Primavera / Otoño,no,100,1489,"71,8882","42,555",1489,
+78475,Armaf,Club de Nuit Blue Iconic,750,1750,no disponible,Primavera / Otoño,no,100,,,,,
+79015,Maison Alhambra,Kismet Angel,750,1750,no disponible,Otoño / Invierno,no,100,,,,,
+42090,Ard Al Zaafaran,Oud 24 Hours,750,1750,no disponible,Otoño / Invierno,no,100,,,,,
+82727,Lattafa,Maahir Legacy,600,1000,no disponible,Primavera / Verano,no,100,1352,"72,7581","43,2385",1822,480
+33567,Juicy Couture,Viva La Juicy Rose,450,700,con y sin caja,Primavera / Verano,si,100,971,75,45,,971
+658,Salvatore Ferragamo,Salvatore Ferragamo pour Femme,850,1850,con y sin caja,Primavera / Verano,si,100,,,,,
+68664,Ariana Grande,God Is a Woman,850,1500,con y sin caja,Primavera / Otoño,si,100,2200,"67,3636",39,2200,
+47800,Oscar de La Renta,Bella Blanca,350,600,con y sin caja,Primavera / Verano,si,100,829,75,45,,829
+1719,Jennifer Lopez,Deseo,750,1750,con y sin caja,Primavera / Verano,si,100,,,,,
+56741,Ariana Grande,Thank U Next,800,1350,con y sin caja,Primavera / Otoño,si,100,2000,"68,6364",40,2000,
+52788,Lancôme,La Nuit Trésor Musc Diamant,850,1850,con y sin caja,Primavera / Otoño,si,100,,,,,
+69679,Tous,Loveme The Onyx Parfum,850,1850,con y sin caja,Otoño / Invierno,si,100,,,,,
+28958,Versace,Eros pour Femme,900,1600,con y sin caja,Primavera / Verano,si,100,2450,"65,7711","37,7488",3250,965
+46832,Salvatore Ferragamo,Amo Ferragamo,1050,1950,con y sin caja,Primavera / Otoño,si,100,3150,"61,3182","34,25",3150,
+53575,Nina Ricci,Les Sorbets de Nina,850,1850,con y sin caja,Primavera / Verano,si,100,,,,,
+942,Coach,Coach,850,1850,con y sin caja,Primavera / Otoño,si,100,,,,,
+1508,Hugo Boss,Hugo Xx,850,1850,con y sin caja,Primavera / Verano,si,100,,,,,
+48115,Coach,Coach Floral Eau The Parfum,850,1850,con y sin caja,Primavera / Verano,si,100,,,,,
+72450,Tous,Your Powers,850,1850,con y sin caja,Primavera / Otoño,si,100,,,,,
+5609,Donna Karan,DKNY Be Delicious Fresh Blossom,850,1850,con y sin caja,Primavera / Verano,si,100,,,,,
+62386,Tous,Loveme,1000,1800,con y sin caja,Primavera / Verano,si,90,2900,"62,9091","35,5",2900,
+50507,Michael Kors,Wonderlust Eau Fresh,850,1850,con y sin caja,Primavera / Verano,si,100,,,,,
+25298,Hugo Boss,Boss Ma Vie pour Femme,850,1850,con y sin caja,Primavera / Verano,si,100,,,,,
+1734,Carolina Herrera,CH,700,1150,con y sin caja,Primavera / Otoño,si,100,1658,"70,8127","41,71",,1658
+66336,Paco Rabanne,Lady Million Fabulous,850,1850,con y sin caja,Primavera / Otoño / Invierno,si,100,,,,,
+4791,Halloween,Halloween Kiss,200,350,con y sin caja,Otoño / Invierno,si,100,486,75,45,,486
+43675,Guess,Guess 1981,400,700,con y sin caja,Primavera / Otoño,si,100,930,75,45,1200,429
+79160,Paco Rabanne,Lady Million Royal,850,1850,con y sin caja,Primavera / Otoño,si,100,,,,,
+54020,Azzaro,Wanted Girl,850,1850,con y sin caja,Primavera / Otoño / Invierno,si,100,,,,,
+1336,Versace,Versace pour Femme,850,1850,con y sin caja,Primavera / Verano,si,100,,,,,
+32686,Lacoste,Eau de Lacoste l'12 12 pour Elle Sparkling,750,1750,con y sin caja,Otoño / Invierno,si,100,,,,,
+16100,Tous,Gold,800,1400,con y sin caja,Primavera / Verano,si,90,2100,68,"39,5",2100,
+72051,Coach,Coach Wild Rose,950,1700,con y sin caja,Primavera / Otoño,si,90,2650,"64,5","36,75",2650,
+70090,Versace,Eros Parfum,1100,1950,con y sin caja,Primavera / Otoño,si,100,3189,"61,0681","34,0535",4100,1498
+58872,Paco Rabanne,Invictus Onyx Collector Edition,850,1850,con y sin caja,Primavera / Verano,si,100,,,,,
+92647,Versace,Eros Energy,1000,1750,con y sin caja,Primavera / Otoño,si,100,2723,"64,0377","36,3867",3500,1279
+4033,Dior,Dior Homme Sport,1100,2000,con y sin caja,Primavera / Verano,si,125,3302,"60,348","33,4877",3440,3047
+88836,Jean Paul Gaultier,Le Beau Paradise Garden,950,1700,con y sin caja,Primavera / Verano,si,125,2604,"64,7934","36,9805",3355,1209
+71654,Paco Rabanne,Phantom Legion,850,1850,con y sin caja,Primavera / Otoño,si,100,,,,,
+45343,Coach,Coach For Men,850,1850,con y sin caja,Primavera / Verano,si,100,,,,,
+83134,Armaf,Odyssey Aqua Edition,350,550,con y sin caja,Primavera / Verano,si,100,759,75,45,,759
+73210,Al Haramain,Amber Oud White Edition,750,1750,con y sin caja,Primavera / Verano,si,100,,,,,
+62966,Versace,Versace pour Femme Dylan Turquoise,850,1850,con y sin caja,Primavera / Verano,si,100,,,,,
+64606,Hugo Boss,Hugo Man,850,1850,con y sin caja,Primavera / Verano,si,100,,,,,
+30321,Loewe,Solo Loewe Cedro,800,1350,con y sin caja,Primavera / Verano,si,100,1999,"68,6427","40,005",,1999
+417,Giorgio Armani,Emporio Armani Lei,950,1950,con y sin caja,Otoño / Invierno,si,100,,,,,
+46093,Carolina Herrera,212 VIP Black,900,1550,con y sin caja,Primavera / Otoño,si,100,2335,"66,503","38,3237",2890,1305
+3189,Lacoste,Red,750,1750,con y sin caja,Primavera / Verano,si,100,,,,,
+38686,Azzaro,Wanted,950,1700,con y sin caja,Primavera / Otoño,si,100,2590,"64,8818","37,05",2590,
+787,Lacoste,Essential,750,1750,con y sin caja,Primavera / Verano,si,100,,,,,
+6274,Loewe,Agua de Loewe Ella,850,1850,con y sin caja,Primavera / Verano,si,100,,,,,
+8825,Hugo Boss,Boss Bottled Night,250,400,con y sin caja,Primavera / Otoño,si,100,527,75,45,,527
+75126,Giorgio Armani,Armani Code Parfum,1250,2400,con y sin caja,Primavera / Verano,si,125,4550,"52,4091","27,25",4550,
+25694,Bentley,Bentley For Men Absolute,450,800,con y sin caja,Otoño / Invierno,si,100,1052,"74,6691","44,74",,1052
+15148,Halloween,Halloween Man,850,1850,con y sin caja,Primavera / Otoño,si,100,,,,,
+23711,Montblanc,Emblem,850,1850,con y sin caja,Primavera / Otoño,si,100,,,,,
+3508,Abercrombie Fitch,Fierce,850,1500,con y sin caja,Primavera / Verano,si,100,2200,"67,3636",39,2200,
+62578,Ariana Grande,R E M,650,1150,con y sin caja,Primavera / Otoño,si,30,1610,"71,1172","41,9492",1250,2279
+83296,Yves Saint Laurent,Libre l'Absolu Platine,1200,2250,con y sin caja,Primavera / Verano,si,90,4100,"55,2727","29,5",4100,
+78873,Dolce & Gabbana,Q by Dolce Gabbana,1150,2150,con y sin caja,Primavera / Verano,si,100,3700,"57,8182","31,5",3700,
+71708,Paco Rabanne,1 Million Élixir,850,1850,con y sin caja,Primavera / Otoño,si,100,,,,,
+69818,Moncler,Moncler pour Homme,850,1850,con y sin caja,Primavera / Verano,si,100,,,,,
+638,Versace,Red Jeans,850,1850,con y sin caja,Primavera / Otoño,si,100,,,,,
+47511,Moschino,Gold Fresh Couture,750,1750,con y sin caja,Primavera / Otoño,si,100,,,,,
+81927,Paco Rabanne,Phantom Parfum,1100,1950,con y sin caja,Primavera / Otoño,si,100,3200,61,34,3200,
+67370,Louis Vuitton,Imagination,950,2500,con y sin caja,Primavera / Verano,si,100,,,,,
+657,Salvatore Ferragamo,Subtil pour Homme,850,1850,con y sin caja,Primavera / Verano,si,100,,,,,
+14448,Ralph Lauren,Big Pony 4 For Women,850,1850,con y sin caja,Otoño / Invierno,si,100,,,,,
+79161,Ralph Lauren,Polo Red Parfum,1200,2250,con y sin caja,Primavera / Verano,si,150,3990,"55,9727","30,05",3990,
+564,Hugo Boss,Hugo Dark Blue,850,1850,con y sin caja,Primavera / Verano,si,100,,,,,
+79335,Bvlgari,Bvlgari Man Rain Essence,750,1300,con y sin caja,Primavera / Verano,si,100,1896,"69,2982","40,52",,1896
+16416,Carolina Herrera,CH Pink Limited Edition Love,850,1850,con y sin caja,Primavera / Otoño,si,100,,,,,
+50797,Salvatore Ferragamo,Uomo Salvatore Ferragamo Signature,850,1850,con y sin caja,Otoño / Invierno,si,100,,,,,
+25061,Ferrari,Scuderia Ferrari Red,850,1850,con y sin caja,Primavera / Verano,si,100,,,,,
+76274,Versace,Versace pour Femme Dylan Purple,1100,1950,con y sin caja,Primavera / Verano,si,100,3158,"61,2644","34,2077",3800,1967
+65936,Yves Saint Laurent,Libre Eau de Toilette,1100,1950,con y sin caja,Primavera / Verano,si,90,3163,"61,2358","34,1853",3360,2797
+17373,Bvlgari,Bvlgari Man Extrême,850,1850,con y sin caja,Primavera / Verano,si,100,,,,,
+901,Emanuel Ungaro,Diva,550,900,con y sin caja,Primavera / Otoño,si,100,1265,"73,3136","43,675",1440,940
+39466,Salvatore Ferragamo,Uomo Salvatore Ferragamo,900,1600,con y sin caja,Otoño / Invierno,si,100,2400,"66,0909",38,2400,
+26279,Estée Lauder,Modern Muse Chic,850,1850,con y sin caja,Primavera / Otoño,si,100,,,,,
+44863,Salvatore Ferragamo,Uomo Salvatore Ferragamo Casual Life,300,550,con y sin caja,Primavera / Otoño,si,100,729,75,45,,729
+3906,Givenchy,Givenchy Play Eau de Toilette,950,1950,con y sin caja,Primavera / Verano,si,100,,,,,
+38258,Anna Sui,Lucky Wish,850,1850,con y sin caja,Primavera / Verano,si,100,,,,,
+286,Carolina Herrera,Carolina Herrera by Carolina Herrera,850,1850,con y sin caja,Primavera / Otoño,si,100,,,,,
+416,Giorgio Armani,Emporio Armani Lui,800,1350,con y sin caja,Primavera / Verano,si,100,1949,"68,9609","40,255",,1949
+18963,Azzaro,Chrome United,850,1850,con y sin caja,Primavera / Verano,si,100,,,,,
+31445,Hugo Boss,Boss The Scent,1100,2000,con y sin caja,Primavera / Otoño,si,100,3320,"60,2364","33,4",3320,
+75684,Ralph Lauren,Ralph s'Club Parfum,1150,2100,con y sin caja,Primavera / Verano,si,100,3550,"58,7727","32,25",3550,
+49593,Halloween,Halloween Magic,700,1200,con y sin caja,Primavera / Otoño,si,100,1700,"70,5455","41,5",1700,1700
+2643,Tous,Tous,850,1850,con y sin caja,Primavera / Verano,si,100,,,,,
+38990,Estée Lauder,Modern Muse Le Rouge Gloss,850,1850,con y sin caja,Otoño / Invierno,si,100,,,,,
+414,Giorgio Armani,Armani Mania,950,1950,con y sin caja,Primavera / Otoño,si,100,,,,,
+56358,Dolce & Gabbana,K by Dolce Gabbana,1000,1800,con y sin caja,Primavera / Verano,si,100,2850,"63,2273","35,75",2850,
+22528,Hugo Boss,Boss Bottled Unlimited,850,1850,con y sin caja,Primavera / Verano,si,100,,,,,
+31352,Chanel,Cristalle Eau de Parfum,1200,2200,con y sin caja,Primavera / Otoño,si,100,3950,"56,2273","30,25",3950,
+31294,Givenchy,Live Irresistible,950,1950,con y sin caja,Primavera / Verano,si,100,,,,,
+66266,Montblanc,Explorer Ultra Blue,850,1850,con y sin caja,Primavera / Verano,si,100,,,,,
+88937,Carolina Herrera,Good Girl Blush Élixir Eau de Parfum,1100,2050,con y sin caja,Primavera / Otoño / Invierno,si,80,3439,"59,4816","32,807",4245,1941
+78576,Carolina Herrera,Good Girl Blush,1100,2050,con y sin caja,Primavera / Otoño,si,80,3417,"59,6194","32,9153",4020,2297
+61769,Carolina Herrera,Good Girl Supreme,850,1850,con y sin caja,Primavera / Otoño,si,100,,,,,
+89717,Paco Rabanne,Phantom Intense,1050,1900,con y sin caja,Primavera / Verano,si,100,3080,"61,7636","34,6",3080,
+74914,Jean Paul Gaultier,Scandal Le Parfum,1150,2150,con y sin caja,Primavera / Otoño / Invierno,si,80,3730,"57,6273","31,35",3730,
+71760,Valentino,Valentino Donna Born in Roma Coral Fantasy,1150,2150,con y sin caja,Primavera / Verano,si,100,3737,"57,5802","31,313",4100,3064
+55963,Valentino,Valentino Uomo Born in Roma,1100,1950,con y sin caja,Primavera / Verano,si,100,3204,"60,9771","33,982",3450,2746
+18274,Lacoste,Eau de Lacoste l'12 12 Noir,750,1750,con y sin caja,Primavera / Verano,si,100,,,,,
+22857,Carolina Herrera,212 VIP Rose,950,1700,con y sin caja,Primavera / Otoño,si,80,2635,"64,5967","36,826",3360,1288
+88988,Valentino,Valentino Donna Born in Roma Green Stravaganza,950,1950,con y sin caja,Primavera / Otoño,si,100,,,,,
+93272,Armaf,Club de Nuit Precieux,850,1500,con y sin caja,Primavera / Otoño,si,50,2206,"67,3255","38,97",2206,
+71765,Lacoste,L'12 12 Eau de Toilette Rose Eau Fraîche For Her,750,1750,con y sin caja,Primavera / Verano,si,100,,,,,
+48103,Carolina Herrera,Good Girl Legere,850,1850,con y sin caja,Primavera / Otoño,si,100,,,,,
+64466,Armaf,Odyssey Homme White Edition,250,450,con y sin caja,Primavera / Otoño,si,100,585,75,45,,585
+115132,Armaf,Odyssey Marshmallow,750,1300,con y sin caja,Otoño / Invierno,si,100,1900,"69,2727","40,5",1900,
+115130,Armaf,Odyssey Go Mango,700,1150,con y sin caja,Primavera / Verano,si,100,1650,"70,8636","41,75",1650,
+98695,Armaf,Odyssey Limoni Fresh,750,1750,con y sin caja,Primavera / Verano,si,100,,,,,
+95752,Lattafa,Yara Candy,450,750,con y sin caja,Primavera / Otoño,si,100,999,75,45,999,
+12201,Le Labo,Santal 33,950,2500,con y sin caja,Primavera / Otoño,si,100,,,,,
+132745,Bharara,King Soleil,1000,1800,con y sin caja,Primavera / Verano,si,100,2870,"63,1","35,65",2870,
+92687,Carolina Herrera,CH Birds Of Paradise For Her,850,1850,con y sin caja,Primavera / Otoño,si,100,,,,,
+9007,Ralph Lauren,Big Pony 3,850,1850,con y sin caja,Primavera / Verano,si,100,,,,,
+1197,Ralph Lauren,Polo Black,850,1850,con y sin caja,Primavera / Verano,si,100,,,,,
+10543,Katy Perry,Purr,350,600,con y sin caja,Primavera / Otoño,si,100,816,75,45,1100,289
+13710,Katy Perry,Meow!,600,1000,con y sin caja,Primavera / Otoño,si,100,1399,"72,4609","43,005",1399,
+31468,Miu Miu,Miu Miu,850,1850,con y sin caja,Primavera / Verano,si,100,,,,,
+53351,Mugler,Angel Eau Croisière,850,1850,con y sin caja,Primavera / Otoño,si,100,,,,,
+60035,Paco Rabanne,1 Million Parfum,950,1700,con y sin caja,Otoño / Invierno,si,100,2639,"64,5713","36,806",3280,1448
+120953,Paco Rabanne,Phantom in Red,1000,1800,con y sin caja,Primavera / Verano,si,100,2850,"63,2273","35,75",2850,
+110661,Prada,Paradigme,1200,2200,con y sin caja,Primavera / Otoño / Invierno,si,100,3890,"56,6091","30,55",3890,
+101155,Carolina Herrera,Very Good Girl Elixir,850,1850,con y sin caja,Primavera / Otoño / Invierno,si,100,,,,,

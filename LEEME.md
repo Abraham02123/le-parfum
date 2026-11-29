@@ -103,18 +103,26 @@ como CSV → **Subir hoja corregida**. Antes de aplicar dice cuántos cambian y 
   si la tienda crece conviene reescribir las descripciones con texto propio.
 - **Fotos**: las del frasco que publican las marcas (las mismas que muestra Fragrantica), guardadas aquí en
   formato liviano (6,5 MB las 500). Es práctica común en tiendas de perfumes; el pie de página lo aclara.
-- **Precios** (29-nov, regla del dueño; reemplaza los escalones del 27-nov): porcentaje del precio de tienda
-  departamental (el «precio antes» más alto en Liverpool, tamaño más cercano a 100 ml, lo baja `datos/precio_tienda.py`).
-  Con caja del 55 % al 75 %, sin caja del 32 % al 52 %: el perfume de 7.500 pesos o más lleva 55 % / 32 %, el de
-  1.000 pesos o menos 75 % / 52 %, y en medio sube parejo conforme baja el precio. Redondeo de 100 en 100 hacia abajo
-  (29-nov 09:05; antes el extremo barato era el perfume más barato y se redondeaba de 50 en 50). Cuentas
+- **Precios** (29-nov, regla del dueño; reemplaza los escalones del 27-nov): porcentaje del precio al que la gente
+  lo compra en general. Ese precio de referencia (columna `precio promedio`) = 65 % Liverpool (`datos/precio_tienda.py`)
+  + 35 % Amazon México (`datos/precio_amazon.py`, la mediana de los anuncios del mismo perfume y tamaño; petición
+  simple de 1-3 s por búsqueda, ~30 min los 624). Si solo hay un lado, ese lado vale el 100 %. Solo se promedia el
+  MISMO tamaño (el de Liverpool; si no, 100 ml). No entran: Palacio de Hierro (descartado 29-nov 13:20, responde
+  «prohibido» a los programas; `precio_palacio.py` queda guardado), tienda oficial, Mercado Libre, Walmart, Sam's
+  (bloquean) y Google Shopping (exige JavaScript, no trae precios en la página).
+  Con caja del 75 % al 40 %, sin caja del 45 % al 20 % de ese precio (29-nov 14:05; antes 45-70 / 20-45 y 55-75 / 28-48):
+  1.000 pesos o menos lleva 75 % / 45 %; con caja llega a 40 % en 6.500 pesos y sin caja a 20 % en 6.000, y de ahí queda fijo;
+  en medio baja parejo conforme sube el precio. Redondeo de 50 en 50: si faltan
+  20 pesos o menos para el siguiente múltiplo se sube, si no se baja (1.680 → 1.700; 1.670 → 1.650). Cuentas
   exactas con fracciones en `datos/calcular_precios.py`, que escribe en `precios.csv` los dos precios, `ml`,
-  `precio tienda` y los dos porcentajes (no toca disponible, épocas ni visible). Para rehacerlo: `cd datos &&
-  python -I precio_tienda.py && python -I calcular_precios.py` (lo ya bajado no se vuelve a pedir: borrar
-  `datos/precio_tienda/<id>.json` para repetir uno). Los perfumes nuevos llevan el precio sugerido de `escalon()` hasta
+  `precio promedio`, los dos porcentajes y el precio de cada tienda (`precio liverpool`, `precio palacio`,
+  `precio amazon`); no toca disponible, épocas ni visible. Para rehacerlo: `cd datos && python -I precio_tienda.py &&
+  python -I precio_palacio.py && python -I precio_amazon.py && python -I calcular_precios.py` (lo ya bajado no se
+  vuelve a pedir; `precio_amazon.py --sin-bajar` rehace la elección solo con lo guardado). Amazon tarda ~25 s por
+  perfume (abre Edge sin ventana): ~4 h los 624. Los perfumes nuevos llevan el precio sugerido de `escalon()` hasta
   que se corra esto. Se siguen pudiendo cambiar uno por uno en `precios.html`.
 - **Mililitros** (29-nov): columna `ml` de `precios.csv`, editable en `precios.html`; por defecto 100 (el tamaño
-  estándar), o el tamaño de Liverpool con el que se calculó el precio.
+  estándar), o el tamaño de tienda con el que se calculó el precio.
 - **Disponibilidad**: todos en `no disponible` al empezar → la tienda dice «te lo conseguimos en 2 días a
   1 semana». Se cambia en `precios.html`.
 - **Carrito**: no se vacía al pulsar «Abrir WhatsApp» (el cliente puede volver y corregir); se vacía con

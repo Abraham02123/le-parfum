@@ -10,3 +10,5 @@ datos/precio_tienda_busq/
 datos/precio_tienda_fichas/
 datos/precio_palacio_busq/
 datos/*.log
+datos/precio_amazon_busq/
+datos/precio_amazon_edge/
