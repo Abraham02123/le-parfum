@@ -512,7 +512,7 @@ id,marca,nombre,sin caja,con caja,disponible,temporadas,visible,ml,precio promed
 53575,Nina Ricci,Les Sorbets de Nina,850,1850,con y sin caja,Primavera / Verano,si,100,,,,,
 942,Coach,Coach,850,1850,con y sin caja,Primavera / Otoño,si,100,,,,,
 1508,Hugo Boss,Hugo Xx,850,1850,con y sin caja,Primavera / Verano,si,100,,,,,
-48115,Coach,Coach Floral Eau The Parfum,850,1850,con y sin caja,Primavera / Verano,si,100,,,,,
+48115,Coach,Coach Floral Eau The Parfum,950,1700,con y sin caja,Primavera / Verano,si,100,2650,"64,5","36,75",2650,
 72450,Tous,Your Powers,850,1850,con y sin caja,Primavera / Otoño,si,100,,,,,
 5609,Donna Karan,DKNY Be Delicious Fresh Blossom,850,1850,con y sin caja,Primavera / Verano,si,100,,,,,
 62386,Tous,Loveme,1000,1800,con y sin caja,Primavera / Verano,si,90,2900,"62,9091","35,5",2900,
@@ -536,7 +536,7 @@ id,marca,nombre,sin caja,con caja,disponible,temporadas,visible,ml,precio promed
 71654,Paco Rabanne,Phantom Legion,850,1850,con y sin caja,Primavera / Otoño,si,100,,,,,
 45343,Coach,Coach For Men,850,1850,con y sin caja,Primavera / Verano,si,100,,,,,
 83134,Armaf,Odyssey Aqua Edition,350,550,con y sin caja,Primavera / Verano,si,100,759,75,45,,759
-73210,Al Haramain,Amber Oud White Edition,750,1750,con y sin caja,Primavera / Verano,si,100,,,,,
+73210,Al Haramain,Amber Oud White Edition,1000,1800,con y sin caja,Primavera / Verano,si,100,2833,"63,3355","35,835",2833,
 62966,Versace,Versace pour Femme Dylan Turquoise,850,1850,con y sin caja,Primavera / Verano,si,100,,,,,
 64606,Hugo Boss,Hugo Man,850,1850,con y sin caja,Primavera / Verano,si,100,,,,,
 30321,Loewe,Solo Loewe Cedro,800,1350,con y sin caja,Primavera / Verano,si,100,1999,"68,6427","40,005",,1999
@@ -561,7 +561,7 @@ id,marca,nombre,sin caja,con caja,disponible,temporadas,visible,ml,precio promed
 47511,Moschino,Gold Fresh Couture,750,1750,con y sin caja,Primavera / Otoño,si,100,,,,,
 81927,Paco Rabanne,Phantom Parfum,1100,1950,con y sin caja,Primavera / Otoño,si,100,3200,61,34,3200,
 67370,Louis Vuitton,Imagination,950,2500,con y sin caja,Primavera / Verano,si,100,,,,,
-657,Salvatore Ferragamo,Subtil pour Homme,850,1850,con y sin caja,Primavera / Verano,si,100,,,,,
+657,Salvatore Ferragamo,Subtil pour Homme,200,350,con y sin caja,Primavera / Verano,si,100,459,75,45,,459
 14448,Ralph Lauren,Big Pony 4 For Women,850,1850,con y sin caja,Otoño / Invierno,si,100,,,,,
 79161,Ralph Lauren,Polo Red Parfum,1200,2250,con y sin caja,Primavera / Verano,si,150,3990,"55,9727","30,05",3990,
 564,Hugo Boss,Hugo Dark Blue,850,1850,con y sin caja,Primavera / Verano,si,100,,,,,
@@ -608,7 +608,7 @@ id,marca,nombre,sin caja,con caja,disponible,temporadas,visible,ml,precio promed
 64466,Armaf,Odyssey Homme White Edition,250,450,con y sin caja,Primavera / Otoño,si,100,585,75,45,,585
 115132,Armaf,Odyssey Marshmallow,750,1300,con y sin caja,Otoño / Invierno,si,100,1900,"69,2727","40,5",1900,
 115130,Armaf,Odyssey Go Mango,700,1150,con y sin caja,Primavera / Verano,si,100,1650,"70,8636","41,75",1650,
-98695,Armaf,Odyssey Limoni Fresh,750,1750,con y sin caja,Primavera / Verano,si,100,,,,,
+98695,Armaf,Odyssey Limoni Fresh,600,1000,con y sin caja,Primavera / Verano,si,100,1370,"72,6455","43,15",1370,
 95752,Lattafa,Yara Candy,450,750,con y sin caja,Primavera / Otoño,si,100,999,75,45,999,
 12201,Le Labo,Santal 33,950,2500,con y sin caja,Primavera / Otoño,si,100,,,,,
 132745,Bharara,King Soleil,1000,1800,con y sin caja,Primavera / Verano,si,100,2870,"63,1","35,65",2870,

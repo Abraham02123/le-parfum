@@ -223,6 +223,12 @@ def main():
     filas = list(csv.DictReader(open(RAIZ / 'precios.csv', encoding='utf-8')))
     genero = dict(re.findall(r'"id":(\d+),[^\n]*?"genero":"([^"]*)"', (RAIZ / 'catalogo.js').read_text(encoding='utf-8')))
     for fl in filas: fl['genero'] = genero.get(fl['id'].strip(), '')
+    # 29-nov (alt): --nombres archivo.csv busca SOLO esos ids con su columna nombre_busqueda y escribe a precio_tienda_alt.csv
+    destino = SALIDA
+    if '--nombres' in sys.argv:
+        alt = {r['id'].strip(): r['nombre_busqueda'].strip() for r in csv.DictReader(open(sys.argv[sys.argv.index('--nombres') + 1], encoding='utf-8'))}
+        filas = [{**f, 'nombre': alt[f['id'].strip()]} for f in filas if f['id'].strip() in alt]
+        destino = AQUI / 'precio_tienda_alt.csv'
     if '--solo' in sys.argv:
         ids = set(sys.argv[sys.argv.index('--solo') + 1].split(','))
         filas = [f for f in filas if f['id'] in ids]
@@ -240,7 +246,7 @@ def main():
             if hechos % 25 == 0: print(f'{hechos}/{len(filas)} · errores {len(errores)}', flush=True)
     cols = ['id', 'marca', 'nombre', 'visible', 'precio_tienda', 'ml', 'concentracion', 'vende_liverpool', 'titulo_liverpool', 'url', 'duda']
     if '--solo' not in sys.argv:
-        with open(SALIDA, 'w', encoding='utf-8', newline='') as fh:
+        with open(destino, 'w', encoding='utf-8', newline='') as fh:
             w = csv.DictWriter(fh, cols); w.writeheader(); w.writerows(filas_salida)
     con = sum(1 for x in filas_salida if x.get('precio_tienda'))
     print(f'LISTO: {len(filas_salida)} perfumes · con precio {con} · sin precio {len(filas_salida) - con} · errores {len(errores)}')

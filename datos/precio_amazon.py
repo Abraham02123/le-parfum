@@ -130,13 +130,20 @@ def main():
     for fl in filas: fl['genero'] = genero.get(fl['id'].strip(), '')
     # tamaño, concentración y precio de la tienda departamental: solo Liverpool (Palacio descartado 29-nov 13:20)
     dep = {}
-    for fuente in ['precio_tienda.csv']:
+    for fuente in ['precio_tienda.csv'] + (['precio_tienda_alt.csv'] if '--nombres' in sys.argv else []):
         if (AQUI / fuente).exists():
             for r in csv.DictReader(open(AQUI / fuente, encoding='utf-8')):
                 if (r.get('precio_tienda') or '').strip():
                     dep[r['id']] = (float(r['ml'] or 100), conc_amz(r.get('concentracion') or '') or (r.get('concentracion') or None), float(r['precio_tienda']))
     por_marca = {}
     for fl in filas: por_marca.setdefault(' '.join(L.norm(fl['marca'])), set()).update(L.norm(fl['nombre']))
+    # 29-nov (alt): --nombres archivo.csv busca SOLO esos ids con nombre_busqueda y escribe a precio_amazon_alt.csv
+    # (por_marca ya se calculó con el catálogo entero, para que «otras versiones» no se pierda)
+    destino = SALIDA
+    if '--nombres' in sys.argv:
+        alt = {r['id'].strip(): r['nombre_busqueda'].strip() for r in csv.DictReader(open(sys.argv[sys.argv.index('--nombres') + 1], encoding='utf-8'))}
+        filas = [{**f, 'nombre': alt[f['id'].strip()]} for f in filas if f['id'].strip() in alt]
+        destino = AQUI / 'precio_amazon_alt.csv'
     if '--solo' in sys.argv:
         ids = set(sys.argv[sys.argv.index('--solo') + 1].split(','))
         filas = [f for f in filas if f['id'] in ids]
@@ -168,7 +175,7 @@ def main():
     if '--solo' in sys.argv:
         for x in salida: print(json.dumps(x, ensure_ascii=False))
         return
-    with open(SALIDA, 'w', encoding='utf-8', newline='') as fh:
+    with open(destino, 'w', encoding='utf-8', newline='') as fh:
         w = csv.DictWriter(fh, cols); w.writeheader(); w.writerows(salida)
     print(f"LISTO Amazon: {len(salida)} · con precio {sum(1 for x in salida if x.get('precio_amazon'))} · errores {errores}", flush=True)
 
