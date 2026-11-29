@@ -36,11 +36,23 @@ EDGE = r'C:\Program Files (x86)\Microsoft\Edge\Application\msedge.exe'
 
 FUERA_AMZ = L.FUERA | set('gift regalo decant decants inspired inspirado inspirada inspiracion alternativa alternative dupe '
                           'clon clone similar compatible tipo muestras atomizador atomizer refillable sets piece pieces pzas '
-                          'piezas generico generica impression replica'.split())
+                          'piezas generico generica impression replica'.split()
+                          # 29-nov 16:10: «Dior J'Adore Perfumed Deodorant Spray» pasó como el perfume (1.201 contra 3.340 en
+                          # Liverpool): FUERA solo tenía «desodorante/deo», no la palabra en inglés.
+                          + 'deodorant deodorants antiperspirant perfumed bodymist cream hand'.split())
 # palabras de otra versión del mismo perfume (si NO están en nuestro nombre)
 VERSION = set('intense intenso elixir night noir absolu absolute extreme sport fresh fraiche gold oro prive blush red rojo '
               'black negro blue pink rose rouge nectar aqua acqua summer verano limited limitada platinum silver crystal '
-              'bright eros legend tonic cologne absolue parfum extrait collector radiant iced ice energy lights light'.split())
+              'bright eros legend tonic cologne absolue parfum extrait collector radiant iced ice energy lights light'.split()
+              # 29-nov 16:10: versiones distintas que pasaban porque NO están en nuestro catálogo (Fantasy Circus, Cool
+              # Water Oceanic, Tommy Girl Forever, Daisy Dream, Angel Stellar…). Sacadas de las palabras sobrantes de
+              # los títulos aceptados (guion sobrantes.py del 29-nov).
+              + ('circus hidden oceanic forever now angeles indigo purple melancholia stellar fantasm love dream fleur '
+                 'sheer bleue sunlight kiss sunrise delicate berry blast creamy sunshine yellow glitter intimate island '
+                 'mysterious beach naked beyond striking lavender vibe vibes ambree silverlake bowtastic lily tiger orchid '
+                 'ruby dew reborn florale infrared ristretto infinite lumiere cashmere cocoa flower eclat nude sapphire '
+                 'thunder miami enduring daze honey golden magic exclusif verve scarlet poudree essence society sexy oud sensual').split())
+GENERO_EXTRA = {'caballero': 'hombre', 'caballeros': 'hombre', 'dama': 'mujer', 'damas': 'mujer'}
 STD = [15, 20, 30, 35, 40, 50, 60, 75, 80, 90, 100, 110, 118, 120, 125, 150, 200]
 
 
@@ -108,14 +120,20 @@ def coincide(fila, titulo, conc_obj, otras):
     marca_t = set(L.norm(fila['marca']))
     alias = [set(L.norm(a)) for a in L.ALIAS_MARCA.get(' '.join(L.norm(fila['marca'])), [])]
     if not (marca_t <= s or any(a and a <= s for a in alias)): return False
-    if FUERA_AMZ & s: return False
+    nuestras = set(L.norm(fila['nombre']))
+    if (FUERA_AMZ - nuestras) & s: return False   # 29-nov: una palabra de nuestro nombre no descarta (p. ej. «Body»)
     ign = L.VACIAS | marca_t | L.INOCUAS
     nombre_t = [w for w in L.norm(fila['nombre']) if w not in ign]
     if not nombre_t or not all(w in s for w in nombre_t): return False
     if 'le parfum' in ' '.join(L.norm(fila['nombre'])) and 'le parfum' not in ' '.join(tt): return False
-    nuestras = set(L.norm(fila['nombre']))
+    # 29-nov: «Eau Sauvage» y «Sauvage» son perfumes distintos de Dior y se mezclaban. Si nuestro nombre empieza con
+    # «eau X», el título tiene que traer «eau X»; si no, el título no puede traer «eau X» (sí «X eau de …»).
+    nn, txt = L.norm(fila['nombre']), ' ' + ' '.join(tt) + ' '
+    if nn and nn[0] == 'eau' and len(nn) > 1 and nn[1] != 'de':
+        if f' eau {nn[1]} ' not in txt: return False
+    elif 'eau' not in nuestras and nombre_t and f' eau {nombre_t[0]} ' in txt: return False   # («L'Eau par Kenzo» sí lleva eau)
     if ((VERSION | otras) - nuestras - ign) & s: return False
-    g = L.genero_de(tt)
+    g = L.genero_de(tt) or next((v for k, v in GENERO_EXTRA.items() if k in s), None)
     if g and fila.get('genero') in ('hombre', 'mujer') and g != fila['genero']: return False
     su = conc_amz(titulo)
     if conc_obj and su and su != conc_obj: return False

@@ -6,6 +6,13 @@
 #     65 % la tienda departamental: Liverpool (Palacio de Hierro DESCARTADO 29-nov 13:20: bloquea a los programas con
 #           «prohibido» y el dueño dijo «si palacio no deja lo descartamos y solo liverpool»)
 #   + 35 % Amazon (la mediana de sus anuncios del mismo perfume y tamaño)
+#   PESO DE AMAZON SEGÚN SU PARECIDO CON LIVERPOOL (29-nov 16:15, sus palabras: «el precio de amazon (PARA CONSIDERARSE)
+#   debe de costar entre un 90 - 50% el costo de liverpool … paulatino de 35 a 25% … si llegan a estar por debajo de un
+#   50% ya no se consideran y se promedian solos los perfumes de liverpool»). Razón = Amazon ÷ Liverpool (mismo tamaño):
+#     razón 0,90 o más (también si Amazon es más caro)  → Amazon 35 % · Liverpool 65 %
+#     razón entre 0,50 y 0,90                           → Amazon baja en línea recta de 35 % a 25 % (Liverpool 65 → 75 %)
+#     razón menor de 0,50                               → Amazon NO se considera: Liverpool 100 %
+#   Motivo: un Amazon a menos de la mitad suele ser otro producto (el J'adore a 1.201 era un desodorante) o no original.
 #   Si solo hay uno de los dos lados, ese lado vale el 100 %. Solo se promedia el MISMO tamaño (el de Liverpool; si no
 #   lo tiene, el que encontró Amazon buscando 100 ml). Tienda oficial, Mercado Libre y supermercados bloquean a los programas o no
 #   lo tienen: no entran (eligió «usar las que sí dejan», 29-nov).
@@ -40,7 +47,8 @@ RAIZ = AQUI.parent
 PISO = F(1000)    # de aquí para abajo 75 % / 45 % fijo
 PASO = 50         # redondeo de 50 en 50
 SUBE = 20         # si faltan 20 o menos para el siguiente múltiplo, se sube
-PESO_DEP, PESO_AMZ = F(65, 100), F(35, 100)
+AMZ_MAX, AMZ_MIN = F(35), F(25)          # peso de Amazon en % (29-nov 16:15)
+RAZON_ALTA, RAZON_BAJA = F(9, 10), F(1, 2)   # Amazon ÷ Liverpool: 0,90 o más → 35 %; menos de 0,50 → fuera
 # 29-nov 14:05, sus palabras: «que comienze de caja de 75 hasta 40% pero que el rango de 40% sea a partir de 6500 y de ahi
 # estatico. y los de sin caja de 45 a 20 igual pero hasta 6000». Cada uno con su propio tope (antes los dos en 7.500;
 # 13:20 era con caja 45-70 y sin caja 20-45; antes 55-75 y 28-48).
@@ -81,7 +89,7 @@ def leer(fuente):
 
 
 def referencia(liv, pal, amz):
-    """(precio promedio exacto, ml, precio liverpool, palacio, amazon usados) o None."""
+    """(precio promedio exacto, ml, precio liverpool, palacio, amazon usados, peso de Amazon en %) o None."""
     ml = (liv or pal or amz or (None, None))[1]
     if ml is None:
         return None
@@ -90,10 +98,19 @@ def referencia(liv, pal, amz):
     dep = [x for x in (l, p) if x]
     dep = F(sum(dep), len(dep)) if dep else None
     if dep is not None and a:
-        ref = PESO_DEP * dep + PESO_AMZ * a
+        peso = peso_amazon(F(a) / dep)
+        ref = (100 - peso) / 100 * dep + peso / 100 * a
     else:
+        peso = F(100) if dep is None else F(0)
         ref = F(dep if dep is not None else a)
-    return ref, ml, l, p, a
+    return ref, ml, l, p, a, peso
+
+
+def peso_amazon(razon):
+    """Peso de Amazon (en %) según cuánto cuesta respecto a Liverpool. Regla del dueño 29-nov 16:15."""
+    if razon >= RAZON_ALTA: return AMZ_MAX
+    if razon < RAZON_BAJA: return F(0)
+    return AMZ_MIN + (AMZ_MAX - AMZ_MIN) * (razon - RAZON_BAJA) / (RAZON_ALTA - RAZON_BAJA)
 
 
 def precios(p, pmin=PISO):
@@ -127,11 +144,11 @@ def main():
     filas = list(csv.reader(io.StringIO(crudo.lstrip('﻿'))))
     cab = filas[0]
     cab[:] = [{'% con caja': 'porcentaje con caja', '% sin caja': 'porcentaje sin caja', 'precio tienda': 'precio promedio'}.get(h, h) for h in cab]
-    for nueva in ['ml', 'precio promedio', 'porcentaje con caja', 'porcentaje sin caja', 'precio liverpool', 'precio amazon']:
+    for nueva in ['ml', 'precio promedio', 'porcentaje con caja', 'porcentaje sin caja', 'precio liverpool', 'precio amazon', 'peso amazon']:
         if nueva not in cab:
             cab.append(nueva)
     k = {h: i for i, h in enumerate(cab)}
-    sin_precio, cambiados = [], 0
+    sin_precio, cambiados, perdidos, detalle = [], 0, [], []
     for f in filas[1:]:
         if not any(x.strip() for x in f):
             continue
@@ -141,8 +158,15 @@ def main():
             sin_precio.append(f"{i} {f[k['marca']]} {f[k['nombre']]}")
             if not f[k['ml']].strip():
                 f[k['ml']] = '100'
+            # 29-nov 16:20: si ya no hay referencia (p. ej. el Amazon era otro producto), se borran los datos de tienda
+            # viejos para que la página lo muestre en ámbar («sin referencia») en vez de un promedio que ya no vale.
+            # El precio de venta queda como estaba: lo revisa el dueño a mano.
+            if f[k['precio promedio']].strip():
+                perdidos.append(f"{i} {f[k['marca']]} {f[k['nombre']]} · visible {f[k['visible']]} · con caja {f[k['con caja']]} · promedio viejo {f[k['precio promedio']]}")
+            for c in ('precio promedio', 'precio liverpool', 'precio amazon', 'peso amazon', 'porcentaje con caja', 'porcentaje sin caja'):
+                f[k[c]] = ''
             continue
-        ref, ml, l, pa, a = tienda[i]
+        ref, ml, l, pa, a, peso = tienda[i]
         p = ref
         con, sin, pc, ps = precios(p, pmin)
         antes = (f[k['sin caja']], f[k['con caja']])
@@ -150,15 +174,23 @@ def main():
         f[k['ml']] = str(ml)
         f[k['precio promedio']] = str(round(float(p)))
         f[k['precio liverpool']], f[k['precio amazon']] = (str(x or '') for x in (l, a))
+        f[k['peso amazon']] = pct_txt(peso) if a else ''   # 0 = Amazon descartado por costar menos de la mitad
         f[k['porcentaje con caja']], f[k['porcentaje sin caja']] = pct_txt(pc), pct_txt(ps)
-        cambiados += antes != (f[k['sin caja']], f[k['con caja']])
+        if antes != (f[k['sin caja']], f[k['con caja']]):
+            cambiados += 1
+            detalle.append(f"{i} {f[k['marca']]} {f[k['nombre']]} ({f[k['visible']]}) · con caja {antes[1]}→{con} · sin caja {antes[0]}→{sin} · liv {l or '-'} amz {a or '-'} peso amz {pct_txt(peso)}")
 
     print(f'extremo barato fijo: {pmin} pesos o menos (75 % / 45 %) · con caja 40 % desde 6.500 · sin caja 20 % desde 6.000')
+    pesos = [v[5] for v in tienda.values() if v[2] and v[4]]
+    print(f'Amazon y Liverpool juntos: {len(pesos)} · Amazon 35 %: {sum(x == AMZ_MAX for x in pesos)} · entre 25 y 35 %: {sum(0 < x < AMZ_MAX for x in pesos)} · descartado (<50 %): {sum(x == 0 for x in pesos)}')
     print(f'con precio de tienda: {len(tienda)} · precios que cambian: {cambiados} · sin precio de tienda: {len(sin_precio)}')
     for ej in [500, 1000, 2000, 3000, 4000, 5000, 6000, 7500, 9000]:
         con, sin, pc, ps = precios(ej, pmin)
         print(f'  tienda {int(ej):>6} → con caja {con:>5} ({pct_txt(pc)} %) · sin caja {sin:>5} ({pct_txt(ps)} %)')
+    print(f'perdieron la referencia (quedan en ámbar, precio sin tocar): {len(perdidos)}')
     if probar:
+        for x in perdidos: print('  SIN REF', x)
+        for x in detalle: print('  CAMBIA', x)
         return
     out = io.StringIO()
     csv.writer(out, lineterminator=fin).writerows([cab] + filas[1:])
