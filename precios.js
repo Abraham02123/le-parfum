@@ -112,7 +112,7 @@
         vis: !['no', '0', 'false', 'oculto', 'ocultar'].includes(L.norm(f[k.vis] || '').trim()),
         ml: String(f[k.ml] || '').replace(/[^0-9]/g, '') };
       const celda = (i) => (i >= 0 ? f[i] || '' : '');
-      o.ref = { liv: celda(k.liv), amz: celda(k.amz), prom: celda(k.prom), pcc: celda(k.pcc), psc: celda(k.psc), pam: celda(k.pam), fg: celda(k.fg), est: celda(k.est), url: celda(k.url) };   // fuera de huella: no es editable
+      o.ref = { liv: celda(k.liv), amz: celda(k.amz), prom: celda(k.prom), pcc: celda(k.pcc), psc: celda(k.psc), pam: celda(k.pam), fg: celda(k.fg), est: celda(k.est), url: celda(k.url), vend: celda(k.vend) };   // fuera de huella: no es editable
       o.orig = huella(o); o.estado = 'normal';   // estado: normal · nuevo (agregado, aún sin guardar) · quitar
       return o;
     }).filter((o) => o.id);
