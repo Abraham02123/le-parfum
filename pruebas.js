@@ -138,6 +138,12 @@ ${p0.id},si
   ok(filasCsv.map((r) => +r.id).sort((a, b) => a - b).join() === real.map((p) => p.id).sort((a, b) => a - b).join(), 'precios.csv trae los mismos perfumes que el catálogo');
   const hr = L.aplicarHoja(real, fs.readFileSync(__dirname + '/precios.csv', 'utf8'));
   ok(hr.coinciden === real.length && hr.lista.every((p) => p.precio_sin_caja >= 50 && p.temporadas.length), 'precios.csv se lee entero y sin precios rotos');
+  // 29-nov: la columna «% sin caja» se leía como el precio sin caja y la tienda publicó «$480,338». Cada precio aplicado
+  // tiene que ser EXACTAMENTE el de las columnas «sin caja» y «con caja» del archivo.
+  const crudo = new Map(filasCsv.map((r) => [String(r.id), r]));
+  const malPrecio = hr.lista.filter((p) => { const r = crudo.get(String(p.id)); return r && (p.precio_sin_caja !== +r.sin_caja || p.precio_con_caja !== +r.con_caja); });
+  ok(!malPrecio.length, 'cada precio publicado es el de su columna (mal: ' + malPrecio.slice(0, 3).map((p) => p.id).join(',') + ')');
+  ok(L.leerCsv('id,sin caja,% sin caja\n1,900,"48,1"\n')[0].sin_caja === '900', 'una columna «% sin caja» no tapa el precio sin caja');
   ok(fs.readFileSync(__dirname + '/index.html', 'utf8').includes('id="f-temporadas"'), 'la tienda tiene el filtro de época');
   ok(fs.existsSync(__dirname + '/precios.html') && fs.existsSync(__dirname + '/precios.js') && fs.existsSync(__dirname + '/ficha.js'), 'editor del celular y refresco de páginas presentes');
   const pj = fs.readFileSync(__dirname + '/precios.js', 'utf8');

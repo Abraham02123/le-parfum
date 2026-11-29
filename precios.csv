@@ -1,4 +1,4 @@
-id,marca,nombre,sin caja,con caja,disponible,temporadas,visible,ml,precio tienda,% con caja,% sin caja
+id,marca,nombre,sin caja,con caja,disponible,temporadas,visible,ml,precio tienda,porcentaje con caja,porcentaje sin caja
 707,Mugler,Alien,1000,1600,con y sin caja,Primavera / Otoño,si,100,2289,"71,0338","48,0338"
 704,Mugler,Angel,1600,2400,no disponible,Otoño / Invierno,no,100,3690,"66,7231","43,7231"
 485,Dolce & Gabbana,Light Blue,1400,2200,no disponible,Primavera / Verano,no,100,3250,"68,0769","45,0769"
@@ -31,7 +31,7 @@ id,marca,nombre,sin caja,con caja,disponible,temporadas,visible,ml,precio tienda
 39681,Carolina Herrera,Good Girl,1700,2600,con y sin caja,Primavera / Otoño / Invierno,si,100,3985,"65,8154","42,8154"
 6086,Dolce & Gabbana,D&G Anthology l'Impératrice 3,850,1850,con y sin caja,Primavera / Verano,si,100,,,
 18453,Giorgio Armani,Sì,1700,2600,no disponible,Primavera / Otoño,no,100,4100,"65,4615","42,4615"
-8069,Chanel,Chance Eau Tendre,1200,1900,con y sin caja,Primavera / Verano,si,20,2730,"69,6769","46,6769"
+8069,Chanel,Chance Eau Tendre,950,1950,con y sin caja,Primavera / Verano,si,100,,,
 276,Calvin Klein,CK One,800,1300,no disponible,Primavera / Verano,no,200,1800,"72,5385","49,5385"
 34696,Armaf,Club de Nuit Intense Man,700,1100,con y sin caja,Primavera / Otoño,si,105,1508,"73,4369","50,4369"
 53,Guerlain,Shalimar Eau de Parfum,1700,2600,no disponible,Primavera / Otoño,no,90,3980,"65,8308","42,8308"
@@ -82,7 +82,7 @@ id,marca,nombre,sin caja,con caja,disponible,temporadas,visible,ml,precio tienda
 701,Givenchy,Ange ou Démon,1600,2500,no disponible,Otoño / Invierno,no,100,3880,"66,1385","43,1385"
 6458,Byredo,Bal d'Afrique,950,2500,no disponible,Primavera / Verano,no,100,,,
 728,Moschino,Cheap & Chic I Love Love,750,1750,con y sin caja,Primavera / Verano,si,100,,,
-610,Chanel,Chance Eau de Toilette,1200,1900,no disponible,Otoño / Invierno,no,20,2730,"69,6769","46,6769"
+610,Chanel,Chance Eau de Toilette,950,1950,no disponible,Otoño / Invierno,no,100,,,
 242,Cacharel,Noa,800,1100,no disponible,Primavera / Verano,no,100,1629,"73,0646","50,0646"
 171,Lancôme,Poème,850,1850,no disponible,Primavera / Otoño,no,100,,,
 1361,Marc Jacobs,Daisy,1400,2100,no disponible,Primavera / Verano,no,100,3150,"68,3846","45,3846"

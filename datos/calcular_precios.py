@@ -14,8 +14,8 @@
 #
 # Lee  datos/precio_tienda.csv  (lo escribe precio_tienda.py: precio antes en Liverpool, ~100 ml) y, para lo que
 #      Liverpool no tiene, datos/precio_palacio.csv (precio_palacio.py: El Palacio de Hierro)
-# Escribe ../precios.csv: «sin caja», «con caja», «ml», y para que el dueño lo vea: «precio tienda», «% con caja»,
-# «% sin caja». No toca disponible, temporadas ni visible. Los que no tienen precio de tienda quedan como estaban
+# Escribe ../precios.csv: «sin caja», «con caja», «ml», y para que el dueño lo vea: «precio tienda», «porcentaje con caja»,
+# «porcentaje sin caja» (no «% sin caja»: la tienda lo leía como la columna del precio, 29-nov). No toca disponible, temporadas ni visible. Los que no tienen precio de tienda quedan como estaban
 # y se listan al final.
 # Uso: python -I calcular_precios.py [--probar]   (--probar: imprime sin escribir)
 import csv, io, sys
@@ -84,7 +84,8 @@ def main():
     fin = '\r\n' if '\r\n' in crudo else '\n'
     filas = list(csv.reader(io.StringIO(crudo.lstrip('﻿'))))
     cab = filas[0]
-    for nueva in ['ml', 'precio tienda', '% con caja', '% sin caja']:
+    cab[:] = [{'% con caja': 'porcentaje con caja', '% sin caja': 'porcentaje sin caja'}.get(h, h) for h in cab]
+    for nueva in ['ml', 'precio tienda', 'porcentaje con caja', 'porcentaje sin caja']:
         if nueva not in cab:
             cab.append(nueva)
     k = {h: i for i, h in enumerate(cab)}
@@ -105,7 +106,7 @@ def main():
         f[k['sin caja']], f[k['con caja']] = str(sin), str(con)
         f[k['ml']] = str(ml)
         f[k['precio tienda']] = str(p)
-        f[k['% con caja']], f[k['% sin caja']] = pct_txt(pc), pct_txt(ps)
+        f[k['porcentaje con caja']], f[k['porcentaje sin caja']] = pct_txt(pc), pct_txt(ps)
         cambiados += antes != (f[k['sin caja']], f[k['con caja']])
 
     print(f'extremo barato fijo: {pmin} pesos o menos (75 % / 52 %) · tope 7.500 (55 % / 32 %)')

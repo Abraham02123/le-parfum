@@ -145,7 +145,10 @@
       else campo += c;
     }
     if (campo !== '' || fila.length) { fila.push(campo); filas.push(fila); }
-    const cab = (filas.shift() || []).map((h) => norm(h).trim().replace(/[^a-z0-9]+/g, '_').replace(/^_+|_+$/g, ''));
+    // «%» se lee como «pct» (29-nov): «% sin caja» se convertía en «sin_caja» y tapaba el PRECIO sin caja con el
+    // porcentaje (la tienda publicó «sin caja $480,338»). Y si dos columnas quedan con el mismo nombre, manda la primera.
+    const cab = (filas.shift() || []).map((h) => norm(String(h).replace(/%/g, ' pct ')).trim().replace(/[^a-z0-9]+/g, '_').replace(/^_+|_+$/g, ''))
+      .map((h, i, a) => (a.indexOf(h) === i ? h : h + '_' + i));
     return filas.filter((f) => f.some((x) => String(x).trim()))
       .map((f) => Object.fromEntries(cab.map((h, i) => [h, String(f[i] ?? '').trim()])));
   }
