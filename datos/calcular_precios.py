@@ -169,8 +169,12 @@ def main():
     for nueva in ['ml', 'precio promedio', 'porcentaje con caja', 'porcentaje sin caja', 'precio liverpool', 'precio amazon', 'peso amazon']:
         if nueva not in cab:
             cab.append(nueva)
-    if 'factor gama' not in cab:
-        cab.append('factor gama')
+    # 29-nov 16:50: de dónde sale el precio de Liverpool, para comprobarlo desde la página: su enlace y si es un ESTUCHE
+    # de regalo (Liverpool no vende el frasco solo; lo pone datos/liverpool_estuches.py).
+    for nueva in ['factor gama', 'liverpool estuche', 'url liverpool']:
+        if nueva not in cab:
+            cab.append(nueva)
+    info_liv = {r['id'].strip(): r for r in csv.DictReader((AQUI / 'precio_tienda.csv').read_text(encoding='utf-8-sig').splitlines())}
     k = {h: i for i, h in enumerate(cab)}
     sin_precio, cambiados, perdidos, detalle = [], 0, [], []
     # Factor por gama (29-nov 16:40): media de promedio ÷ Liverpool entre los perfumes de este archivo con las dos tiendas.
@@ -195,11 +199,14 @@ def main():
             # El precio de venta queda como estaba: lo revisa el dueño a mano.
             if f[k['precio promedio']].strip():
                 perdidos.append(f"{i} {f[k['marca']]} {f[k['nombre']]} · visible {f[k['visible']]} · con caja {f[k['con caja']]} · promedio viejo {f[k['precio promedio']]}")
-            for c in ('precio promedio', 'precio liverpool', 'precio amazon', 'peso amazon', 'porcentaje con caja', 'porcentaje sin caja', 'factor gama'):
+            for c in ('precio promedio', 'precio liverpool', 'precio amazon', 'peso amazon', 'porcentaje con caja', 'porcentaje sin caja', 'factor gama', 'liverpool estuche', 'url liverpool'):
                 f[k[c]] = ''
             continue
         ref, ml, l, pa, a, peso = tienda[i]
         f[k['factor gama']] = pct_txt(factor[gama(l)] * 100) if l else ''
+        il = info_liv.get(i, {}) if l else {}
+        f[k['liverpool estuche']] = 'si' if 'estuche' in (il.get('duda') or '') else ''
+        f[k['url liverpool']] = il.get('url') or ''
         if l and not (a and peso > 0):   # Liverpool sin Amazon que cuente → Liverpool × factor de su gama
             ref = l * factor[gama(l)]
             aplicados[gama(l)] += 1

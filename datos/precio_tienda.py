@@ -123,7 +123,12 @@ def genero_de(tt):
     if s & {'hombre', 'homme', 'men', 'him', 'man', 'uomo'}: return 'hombre'
     return None
 
-def candidatos(fila, registros):
+ESTUCHE = {'kit', 'estuche', 'set'}
+
+def candidatos(fila, registros, kit=False):
+    # kit=True (29-nov 16:50): segunda vuelta para los que Liverpool no vende en frasco solo. Acepta el estuche de regalo
+    # («Kit eau de toilette Ch para mujer», 3.400): Liverpool lo vende al precio del frasco (el kit de CH Men cuesta 2.850,
+    # igual que su frasco de 100 ml). El dueño: «si precio liverpool esta en 3400, no puede haber errores».
     marca_t = set(norm(fila['marca'])) | set(ALIAS_MARCA.get(' '.join(norm(fila['marca'])), []))
     nombre_n = ' '.join(norm(fila['nombre']))
     nuestra_conc = conc_de(fila['nombre'])
@@ -138,12 +143,14 @@ def candidatos(fila, registros):
         suya_t = set(norm(r.get('brand') or ''))
         # la marca: la nuestra, un alias, o la que Liverpool pone está dentro de nuestro nombre (DKNY, Emporio Armani)
         if not (marca_ok(fila['marca'], r.get('brand') or '') or (suya_t and suya_t <= set(norm(fila['nombre'])) | marca_t)): continue
-        if FUERA & set(tt) or any(re.fullmatch(r'\d+pc|cnav\d*', w) for w in tt): continue
+        if (FUERA - (ESTUCHE if kit else set())) & set(tt) or (kit and not ESTUCHE & set(tt)) or any(re.fullmatch(r'\d+pc|cnav\d*', w) for w in tt): continue
         if not (conc_de(titulo) or {'extracto', 'fragancia', 'agua'} & set(tt)): continue   # tiene que ser un perfume
-        ignorar = VACIAS | marca_t | suya_t | INOCUAS
+        ignorar = VACIAS | marca_t | suya_t | INOCUAS | (ESTUCHE if kit else set())
         nombre_t = [w for w in norm(fila['nombre']) if w not in ignorar]
         if not nombre_t: continue   # el nombre es solo la marca («Prada», «Versace pour Femme»): no se sabe cuál es; a mano
         if not all(w in tt for w in nombre_t): continue
+        if kit and ({'y', 'and', 'con'} & set(tt) or any(nombre_t.count(w) > tt.count(w) for w in nombre_t)):
+            continue   # estuche de DOS perfumes («Club De Nuit Intense Y Club De Nuit W») o nombre incompleto («I Love Love» ≠ «i love»)
         if frase and frase not in ' '.join(tt): continue
         g = genero_de(tt)
         if g and fila.get('genero') in ('hombre', 'mujer') and g != fila['genero']: continue   # 212 Men ≠ 212 NYC para mujer
@@ -172,7 +179,7 @@ def precio_100(f):
     if len(f['variantes']) <= 1: precios += [o['antes'] for o in f['ofertas'] if o['antes']]
     return ml, (max(precios) if precios else None)
 
-def uno(fila):
+def uno(fila, kit=False):
     # v2: varias consultas, de la más precisa a la más suelta; se para en la primera que da el mismo perfume
     marca_t = set(norm(fila['marca'])) | set(ALIAS_MARCA.get(' '.join(norm(fila['marca'])), []))
     solo = ' '.join(w for w in norm(fila['nombre']) if w not in marca_t)
@@ -182,9 +189,9 @@ def uno(fila):
         if not q.strip() or q.lower() in vistas: continue
         vistas.append(q.lower())
         regs = buscar(q)
-        cands, _, _ = candidatos(fila, regs)
+        cands, _, _ = candidatos(fila, regs, kit)
         if cands: break
-    res = {'id': fila['id'], 'consulta': vistas[-1] if vistas else '', 'n_resultados': len(regs), 'candidatos': cands[:8], 'fichas': {}}
+    res = {'kit': kit, 'id': fila['id'], 'consulta': vistas[-1] if vistas else '', 'n_resultados': len(regs), 'candidatos': cands[:8], 'fichas': {}}
     for c in cands[:5]:
         try: res['fichas'][c['pid']] = ficha(c['pid'])
         except Exception as e: res['fichas'][c['pid']] = {'error': str(e)}
@@ -200,6 +207,8 @@ def decidir(fila, res):
         f = res['fichas'].get(c['pid'])
         if not f or 'error' in f: continue
         ml, antes = precio_100(f)
+        if res.get('kit') and not antes:   # el estuche no dice tamaño: se toma su precio como el del frasco de 100 ml
+            antes = max([v['antes'] for v in f['variantes'] if v['antes']] or [None]); ml = 100 if antes else None
         if antes: opciones.append({**c, 'ml': ml, 'antes': antes, 'conc_ficha': f.get('concentracion')})
     if not opciones: return {'duda': 'encontrado sin precio ni tamaño'}
     for o in opciones: o['c'] = conc_de(o['conc_ficha'] or '') or o['conc'] or '?'
@@ -214,6 +223,7 @@ def decidir(fila, res):
     dudas = []
     if mejor: dudas.append('el título trae palabras de más: ' + ' '.join(o['de_mas']))
     if len(concs) > 1 and not conc_de(fila['nombre']): dudas.append('hay varias concentraciones: ' + '/'.join(sorted(concs)))
+    if res.get('kit'): dudas.append('estuche de regalo: Liverpool no vende el frasco solo; se usó el precio del estuche')
     if o['ml'] != 100: dudas.append(f"no hay de 100 ml: se usó {o['ml']:g} ml")
     return {'precio_tienda': int(round(o['antes'])), 'ml': int(o['ml']) if o['ml'] == int(o['ml']) else o['ml'], 'titulo_liverpool': o['titulo'],
             'url': f"https://www.liverpool.com.mx/tienda/pdp/x/{o['pid']}", 'vende_liverpool': 'si' if o['vende_liverpool'] else 'no',

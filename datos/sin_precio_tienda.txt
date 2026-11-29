@@ -79,7 +79,6 @@
 899 Creed Virgin Island Water
 26127 Narciso Rodriguez Narciso
 4573 Tauer Perfumes 02 L'Air du Désert Marocain
-65414 Afnan 9PM
 15335 Dolce & Gabbana Dolce Gabbana pour Femme
 7399 Yves Saint Laurent Opium Eau de Parfum 2009
 43632 By Kilian Black Phantom
@@ -93,7 +92,6 @@
 10314 Jo Malone London English Pear Freesia
 10858 Marc Jacobs Daisy Eau So Fresh
 1009 Paloma Picasso Paloma Picasso
-12520 Calvin Klein CK One Shock For Him
 13015 Dior Dior Homme
 15512 Balenciaga Florabotanica
 205 Agent Provocateur Agent Provocateur
@@ -229,8 +227,6 @@
 62966 Versace Versace pour Femme Dylan Turquoise
 64606 Hugo Boss Hugo Man
 417 Giorgio Armani Emporio Armani Lei
-3189 Lacoste Red
-787 Lacoste Essential
 6274 Loewe Agua de Loewe Ella
 15148 Halloween Halloween Man
 23711 Montblanc Emblem

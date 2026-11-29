@@ -59,7 +59,7 @@
     // 29-nov, pedido del dueño: ver de qué precios de tienda salió cada precio y qué porcentaje se aplicó. Solo se
     // LEEN (si faltan no se crean): las escribe datos/calcular_precios.py.
     Object.assign(k, { liv: col(d, 'precio_liverpool'), amz: col(d, 'precio_amazon'), prom: col(d, 'precio_promedio'),
-      pcc: col(d, 'porcentaje_con_caja'), psc: col(d, 'porcentaje_sin_caja'), pam: col(d, 'peso_amazon'), fg: col(d, 'factor_gama') });
+      pcc: col(d, 'porcentaje_con_caja'), psc: col(d, 'porcentaje_sin_caja'), pam: col(d, 'peso_amazon'), fg: col(d, 'factor_gama'), est: col(d, 'liverpool_estuche'), url: col(d, 'url_liverpool') });
     return k;
   }
 
@@ -112,7 +112,7 @@
         vis: !['no', '0', 'false', 'oculto', 'ocultar'].includes(L.norm(f[k.vis] || '').trim()),
         ml: String(f[k.ml] || '').replace(/[^0-9]/g, '') };
       const celda = (i) => (i >= 0 ? f[i] || '' : '');
-      o.ref = { liv: celda(k.liv), amz: celda(k.amz), prom: celda(k.prom), pcc: celda(k.pcc), psc: celda(k.psc), pam: celda(k.pam), fg: celda(k.fg) };   // fuera de huella: no es editable
+      o.ref = { liv: celda(k.liv), amz: celda(k.amz), prom: celda(k.prom), pcc: celda(k.pcc), psc: celda(k.psc), pam: celda(k.pam), fg: celda(k.fg), est: celda(k.est), url: celda(k.url) };   // fuera de huella: no es editable
       o.orig = huella(o); o.estado = 'normal';   // estado: normal · nuevo (agregado, aún sin guardar) · quitar
       return o;
     }).filter((o) => o.id);
@@ -135,9 +135,34 @@
   const coincideTexto = (q, texto) => !q || q.split(/\s+/).every((w) => texto.includes(w));
   function visibles() {
     const q = L.norm($('#buscar').value).trim(), solo = $('#solo-cambios').checked;
+    const fF = $('#f-fuente').value, fG = $('#f-gama').value, fR = $('#f-razon').value, fP = $('#f-pct').value, orden = $('#f-orden').value;
+    const pasa = (o) => {
+      const d = diag(o);
+      if (fF && !(fF === 'estuche' ? d.estuche : fF === 'lejos' ? d.lejos : fF === 'revisar' ? d.revisar : d.fuente === fF)) return false;
+      if (fG && d.gama !== fG) return false;
+      if (fR && !(isFinite(d.razon) && (fR === 'm50' ? d.razon < 50 : fR === '50a90' ? d.razon >= 50 && d.razon < 90 : fR === '90a100' ? d.razon >= 90 && d.razon <= 100 : d.razon > 100))) return false;
+      if (fP && !(isFinite(d.pctCon) && (fP === 'm45' ? d.pctCon < 45 : fP === '45a60' ? d.pctCon >= 45 && d.pctCon < 60 : d.pctCon >= 60))) return false;
+      return true;
+    };
+    const clave = { razon: (o) => diag(o).razon, dif: (o) => -diag(o).dif, prom: (o) => -num(o.ref.prom), con: (o) => -L.pesos(o.con), pct: (o) => diag(o).pctCon }[orden];
+    const val = (o) => { const v = clave ? clave(o) : 0; return isFinite(v) ? v : Infinity; };   // sin dato, al final
     // Los recién agregados van primero: es lo que el dueño está mirando.
-    return items.filter((o) => enPestana(o) && (!solo || cambios.has(o.id)) && coincideTexto(q, L.norm(o.marca + ' ' + o.nombre)))
-      .sort((a, b) => (b.estado === 'nuevo') - (a.estado === 'nuevo'));
+    return items.filter((o) => enPestana(o) && (!solo || cambios.has(o.id)) && coincideTexto(q, L.norm(o.marca + ' ' + o.nombre)) && pasa(o))
+      .sort((a, b) => (b.estado === 'nuevo') - (a.estado === 'nuevo') || val(a) - val(b));
+  }
+  // Cada opción de los filtros dice cuántos perfumes de la pestaña cumplen esa condición sola.
+  function contarFiltros() {
+    const base = items.filter(enPestana).map(diag);
+    const cumple = {
+      'f-fuente': (d, v) => (v === 'estuche' ? d.estuche : v === 'lejos' ? d.lejos : v === 'revisar' ? d.revisar : d.fuente === v),
+      'f-gama': (d, v) => d.gama === v,
+      'f-razon': (d, v) => isFinite(d.razon) && (v === 'm50' ? d.razon < 50 : v === '50a90' ? d.razon >= 50 && d.razon < 90 : v === '90a100' ? d.razon >= 90 && d.razon <= 100 : d.razon > 100),
+      'f-pct': (d, v) => isFinite(d.pctCon) && (v === 'm45' ? d.pctCon < 45 : v === '45a60' ? d.pctCon >= 45 && d.pctCon < 60 : d.pctCon >= 60),
+    };
+    Object.entries(cumple).forEach(([id, f]) => $('#' + id).querySelectorAll('option[value]:not([value=""])').forEach((op) => {
+      op.dataset.t = op.dataset.t || op.textContent;
+      op.textContent = `${op.dataset.t} (${base.filter((d) => f(d, op.value)).length})`;
+    }));
   }
   function pintar() {
     const enTienda = items.filter((o) => o.vis && o.estado !== 'quitar').length, archivados = items.filter((o) => !o.vis && o.estado !== 'quitar').length;
@@ -147,6 +172,7 @@
     $('#vista-lista').hidden = agregar; $('#vista-agregar').hidden = !agregar;
     if (agregar) pintarAgregar();
     else {
+      contarFiltros();
       const lista = visibles();
       const nq = lista.filter((o) => o.estado === 'quitar').length, n = lista.length - nq;
       $('#cuenta').textContent = `${n} perfume${n === 1 ? '' : 's'}` + (nq ? ` · ${nq} más se quitará${nq === 1 ? '' : 'n'} al guardar` : '') + (pestana === 'archivo' ? ' archivados: no se ven en la tienda y guardan sus precios' : '') + (permiso ? '' : ' · solo lectura');
@@ -199,14 +225,41 @@
       <ul>
         <li>${dos.length} con Liverpool y Amazon que cuenta.</li>
         <li>${ajust.length} con Liverpool y porcentaje de su gama (${fuera} de ellos porque Amazon costaba menos de la mitad).</li>
-        <li>${soloAmz} solo con Amazon.</li>
+        <li>${soloAmz} solo con Amazon: ninguna tienda departamental lo tiene. Se marcan en rojo para revisarlos.</li>
+        <li>${items.filter((o) => o.ref.est === 'si').length} donde Liverpool solo vende el estuche de regalo (frasco con extras):
+          se usa el precio del estuche, porque en Liverpool cuesta lo mismo que el frasco solo (CH Men: 2.850 los dos).</li>
         <li>${sinRef} sin precio de referencia: su precio es el anterior o puesto a mano y se ven en ámbar.</li>
       </ul>
       <p class="nota">Mercado Libre, Palacio de Hierro, Walmart, Sam's y las tiendas oficiales bloquean a los programas que leen precios: no se usan.</p>`;
   }
+  // Diagnóstico de cada perfume para las marcas y los filtros (29-nov 16:50, pedido del dueño: «mas filtros para
+  // identificar errores, diferencias de precios, porcentajes, si liverpool o amazon lo tienen»).
+  //   fuente: dos (Liverpool + Amazon que cuenta) · gama (solo Liverpool × promedio de la gama) · descartado (Amazon < 50 %,
+  //   también usa la gama) · soloamz (ninguna tienda departamental) · sinref (sin referencia: precio viejo o a mano)
+  function diag(o) {
+    const r = o.ref || {}, p = num(r.prom), liv = num(r.liv), amz = num(r.amz), w = num(r.pam);
+    const fuente = !(p > 0) ? 'sinref' : !(liv > 0) ? 'soloamz' : amz > 0 && w > 0 ? 'dos' : amz > 0 ? 'descartado' : 'gama';
+    const lado = (actual, regla) => { const a = L.pesos(actual), rg = num(regla); return a > 0 && rg > 0 && p > 0 ? Math.abs(a - redondear((p * rg) / 100)) : NaN; };
+    const dc = lado(o.con, r.pcc), ds = lado(o.sin, r.psc), dif = Math.max(isFinite(dc) ? dc : 0, isFinite(ds) ? ds : 0);
+    const lejos = dif > 50, estuche = r.est === 'si';
+    return { fuente, estuche, lejos, dif, gama: liv > 0 ? gama(liv) : '', razon: liv > 0 && amz > 0 ? (amz / liv) * 100 : NaN,
+      pctCon: p > 0 && L.pesos(o.con) > 0 ? (L.pesos(o.con) / p) * 100 : NaN,
+      revisar: lejos || estuche || fuente === 'soloamz' || fuente === 'sinref' || fuente === 'descartado' };
+  }
+  function marcas(d) {
+    const m = [];
+    if (d.fuente === 'soloamz') m.push(['alerta', 'Solo Amazon: ninguna tienda departamental lo tiene']);
+    if (d.fuente === 'sinref') m.push(['alerta', 'Sin precio de referencia']);
+    if (d.lejos) m.push(['alerta', 'No sigue la regla']);
+    if (d.estuche) m.push(['aviso', 'Liverpool solo lo vende en estuche de regalo']);
+    if (d.fuente === 'descartado') m.push(['aviso', 'Amazon cuesta menos de la mitad: no cuenta']);
+    if (d.fuente === 'gama' || d.fuente === 'descartado') m.push(['', 'Liverpool × promedio de su gama']);
+    if (d.fuente === 'dos') m.push(['ok', 'Liverpool y Amazon']);
+    return m.length ? `<p class="marcas">${m.map(([c, t]) => `<span class="marca ${c}">${t}</span>`).join('')}</p>` : '';
+  }
   function refHtml(o) {
     const r = o.ref || {}, p = num(r.prom), dinero = (v) => esc(L.dinero(v, C));
-    if (!(p > 0)) return '<div class="ref sin-ref">Sin precio de referencia de tiendas: este precio es el anterior o puesto a mano.</div>';
+    if (!(p > 0)) return marcas(diag(o)) + '<div class="ref sin-ref">Sin precio de referencia de tiendas: este precio es el anterior o puesto a mano.</div>';
     const liv = num(r.liv), amz = num(r.amz);
     // 29-nov 16:15: el peso de Amazon depende de cuánto cuesta frente a Liverpool (35 % si cuesta 90 % o más; baja a 25 % en 50 %;
     // por debajo de la mitad no cuenta). Lo calcula datos/calcular_precios.py y lo escribe en «peso amazon».
@@ -224,7 +277,9 @@
       return `<span class="${lejos ? 'lejos' : ''}">${nombre}: ${a > 0 ? dinero(a) : '—'} = ${isFinite(real) ? pct(real) : '—'} del promedio${
         isFinite(deRegla) ? ` · la regla da ${pct(rg)} → ${dinero(deRegla)}${lejos ? ' (no sigue la regla)' : ''}` : ''}</span>`;
     };
-    return `<div class="ref"><p>Liverpool ${liv > 0 ? dinero(liv) : 'no lo tiene'} · Amazon ${amz > 0 ? dinero(amz) : 'no lo tiene'}${o.ml ? ` · ${esc(o.ml)} ml` : ''}</p>
+    const enlace = liv > 0 && /^https:\/\/www\.liverpool\.com\.mx\//.test(r.url || '')
+      ? `<a href="${esc(r.url)}" target="_blank" rel="noopener">Liverpool ${dinero(liv)}${r.est === 'si' ? ' (estuche)' : ''}</a>` : `Liverpool ${liv > 0 ? dinero(liv) : 'no lo tiene'}`;
+    return `${marcas(diag(o))}<div class="ref"><p>${enlace} · Amazon ${amz > 0 ? dinero(amz) : 'no lo tiene'}${o.ml ? ` · ${esc(o.ml)} ml` : ''}</p>
       <p><b>Promedio ${dinero(p)}</b> (${como})</p><p>${lado('Con caja', o.con, r.pcc)}<br>${lado('Sin caja', o.sin, r.psc)}</p></div>`;
   }
   const foto = (o) => `<img class="foto" src="img/${encodeURIComponent(o.id)}.webp" loading="lazy" alt="">`;
@@ -349,6 +404,7 @@
   });
   $('#buscar').addEventListener('input', () => { mostrar = POR_PAGINA; pintar(); });
   $('#solo-cambios').addEventListener('change', () => { mostrar = POR_PAGINA; pintar(); });
+  document.querySelectorAll('.filtros select').forEach((s) => s.addEventListener('change', () => { mostrar = POR_PAGINA; pintar(); }));
   $('#ver-mas').addEventListener('click', () => { mostrar += POR_PAGINA; pintar(); });
 
   // ── Guardar: se baja la versión más reciente, se le aplican SOLO las filas cambiadas y se sube ──
