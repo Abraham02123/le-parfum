@@ -294,7 +294,7 @@
     return `${marcas(diag(o))}<div class="ref"><p>${enlace} · Amazon ${amz > 0 ? dinero(amz) : 'no lo tiene'}${o.ml ? ` · ${esc(o.ml)} ml` : ''}</p>
       <p><b>Referencia ${dinero(p)}</b> (${como})</p><p>${lado('Con caja', o.con, r.pcc)}<br>${lado('Sin caja', o.sin, r.psc)}</p></div>`;
   }
-  const foto = (o) => `<img class="foto" src="img/${encodeURIComponent(o.id)}.webp" loading="lazy" alt="">`;
+  const foto = (o) => `<img class="foto" src="img/${encodeURIComponent(o.id)}.webp" loading="lazy" alt="" onerror="this.style.visibility='hidden'">`;
   function fila(o) {
     const dis = permiso ? '' : ' disabled';
     if (o.estado === 'quitar') {

@@ -135,7 +135,11 @@ ${p0.id},si
   const real = sb.window.CATALOGO || sb.CATALOGO;
   ok(real.length > 100 && real.every((p) => (p.temporadas || []).length >= 1 && p.temporadas.every((t) => L.TEMPORADAS.includes(t))), 'cada perfume del catálogo tiene su época');
   const filasCsv = L.leerCsv(fs.readFileSync(__dirname + '/precios.csv', 'utf8'));
-  ok(filasCsv.map((r) => +r.id).sort((a, b) => a - b).join() === real.map((p) => p.id).sort((a, b) => a - b).join(), 'precios.csv trae los mismos perfumes que el catálogo');
+  // 30-nov: los archivados (visible = no) ya no van al catálogo del cliente; el catálogo = los NO archivados de precios.csv.
+  const archivado = (r) => ['no', '0', 'false', 'oculto', 'ocultar'].includes(String(r.visible || '').trim().toLowerCase());
+  ok(filasCsv.filter((r) => !archivado(r)).map((r) => +r.id).sort((a, b) => a - b).join() === real.map((p) => p.id).sort((a, b) => a - b).join(), 'el catálogo trae exactamente los perfumes no archivados de precios.csv');
+  ok(fs.statSync(__dirname + '/catalogo.js').size < 2e6, 'catalogo.js pesa menos de 2 MB (lo baja cada cliente)');
+  ok(fs.statSync(__dirname + '/precios.csv').size < 9e5, 'precios.csv pesa menos de 0,9 MB (GitHub no lo entrega al editor del celular pasado 1 MB)');
   const hr = L.aplicarHoja(real, fs.readFileSync(__dirname + '/precios.csv', 'utf8'));
   ok(hr.coinciden === real.length && hr.lista.every((p) => p.precio_sin_caja >= 50 && p.temporadas.length), 'precios.csv se lee entero y sin precios rotos');
   // 29-nov: la columna «% sin caja» se leía como el precio sin caja y la tienda publicó «$480,338». Cada precio aplicado

@@ -5,6 +5,12 @@
 # Las siguientes veces solo sube los cambios (precios, fotos, catálogo) y la tienda se actualiza en 1-2 minutos.
 set -euo pipefail
 cd "$(dirname "$0")"
+# Mismo candado que reconstruir.sh (30-nov): una publicación a mano no puede cruzarse con la automática de cada 5 min
+# (el 30-nov a las 11:24 un cambio traído a mitad de una vuelta frenó la tienda 14 minutos).
+if [ -z "${TIENDA_CANDADO_TOMADO:-}" ]; then
+  mkdir reconstruir.lock 2>/dev/null || { echo "🔴 La tienda se está publicando sola ahora mismo; prueba en 3 minutos."; exit 1; }
+  trap 'rmdir reconstruir.lock 2>/dev/null' EXIT
+fi
 REPO=le-parfum
 
 if ! gh auth status >/dev/null 2>&1; then

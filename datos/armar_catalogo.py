@@ -196,17 +196,20 @@ def nombre_de(x):
 ruta_csv = RAIZ / 'precios.csv'
 pos_sel = {x['fid']: i for i, x in enumerate(sel)}
 if ruta_csv.exists():
-    ids_csv = []
+    ids_csv, archivados = [], set()
     for r in csv.DictReader(ruta_csv.read_text(encoding='utf-8-sig').splitlines()):
         try:
             i = int(str(r.get('id', '')).strip())
         except ValueError:
             continue
         if i not in ids_csv: ids_csv.append(i)
+        # Archivado (visible = no) → fuera del catálogo del cliente (30-nov): sigue en precios.csv con sus precios y vuelve
+        # a la tienda, con su foto, en la siguiente reconstrucción después de «Restaurar». Antes iba igual al catálogo.
+        if str(r.get('visible', '')).strip().lower() in ('no', '0', 'false', 'oculto', 'ocultar'): archivados.add(i)
     desconocidos = [i for i in ids_csv if i not in todos]
     if desconocidos: print('⚠ precios.csv trae ids que no existen en la fuente (se ignoran):', desconocidos[:20])
     pos_csv = {i: k for k, i in enumerate(ids_csv)}
-    miembros = sorted((i for i in ids_csv if i in todos), key=lambda i: (pos_sel.get(i, 10**7), pos_csv[i]))
+    miembros = sorted((i for i in ids_csv if i in todos and i not in archivados), key=lambda i: (pos_sel.get(i, 10**7), pos_csv[i]))
 else:
     miembros = [x['fid'] for x in sel]
 

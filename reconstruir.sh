@@ -25,6 +25,7 @@ if ! mkdir reconstruir.lock 2>/dev/null; then
   fi
 fi
 trap 'rmdir reconstruir.lock 2>/dev/null' EXIT
+export TIENDA_CANDADO_TOMADO=1   # publicar.sh no vuelve a pedirlo (30-nov)
 
 if [ -n "$(git status --porcelain)" ]; then
   # Sin anotar cada 5 minutos lo mismo: solo si cambió el motivo.
