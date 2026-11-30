@@ -42,4 +42,13 @@ window.TIENDA_CONFIG = {
   // Dónde guarda precios.html los cambios: tu repositorio de GitHub (usuario/nombre). Si mueves la tienda a otra
   // cuenta, cambia esto y crea una clave nueva para esa cuenta.
   repoGithub: 'Abraham02123/le-parfum',
+
+  // Promoción por cantidad (30-nov). El aviso sale arriba de la tienda desde «anunciar»; el descuento se aplica solo en
+  // el carrito y en el mensaje de WhatsApp entre «desde» y «hasta» (ambos días incluidos); pasado «hasta» todo
+  // desaparece solo. escalones = [perfumes, % de descuento]: con 5 o más se queda el último. null = sin promoción.
+  promo: {
+    nombre: 'Promoción de diciembre',
+    anunciar: '2026-11-30', desde: '2026-12-01', hasta: '2026-12-31',
+    escalones: [[2, 10], [3, 15], [4, 20]],
+  },
 };

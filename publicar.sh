@@ -56,7 +56,9 @@ node pruebas.js            # si una comprobación falla, no se publica nada
 node versionar.js
 
 # La vista previa al compartir el enlace (WhatsApp, Instagram) necesita la dirección completa de la imagen.
-sed -i -E "s#<meta property=\"og:image\" content=\"[^\"]*\">#<meta property=\"og:image\" content=\"${URL}img/compartir.jpg\">#" index.html
+# 30-nov: la imagen cambia sola con la promoción (imagen_compartir.sh) y ya no dice «500 perfumes».
+. ./imagen_compartir.sh
+sed -i -E "s#<meta property=\"og:image\" content=\"[^\"]*\">#<meta property=\"og:image\" content=\"${URL}img/$(imagen_compartir)\">#" index.html
 grep -q 'og:url' index.html || sed -i "s#<meta property=\"og:type\" content=\"website\">#&\n  <meta property=\"og:url\" content=\"${URL}\">#" index.html
 
 # El repositorio es público: ningún commit puede llevar un correo personal (cualquiera lo leería en GitHub).

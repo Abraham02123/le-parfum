@@ -1,11 +1,19 @@
 # Tienda de perfumes — cómo usarla
 
-Catálogo de **500 perfumes** con foto del frasco, buscador que perdona errores de escritura, categorías
+Catálogo de perfumes (los que están con `visible = si` en `precios.csv`; empezó con 500) con foto del frasco, buscador que perdona errores de escritura, categorías
 (mujer, hombre, unisex, árabes, diseñador, nicho), filtros (familia de aroma, marca, precio;
 concentración y tamaño aparecen solos cuando se cargan esos datos), orden (destacados, más populares, precio, novedades, nombre), ficha con «cómo huele», notas y
 parecidos, carrito y pedido. Lo agotado se sigue mostrando y se puede pedir «por encargo».
 
 Costo: **0**. No se instala nada: son archivos sueltos que abre cualquier navegador.
+
+**Promoción por cantidad (30-nov, pedido del dueño: «en todo diciembre llévate 2 perfumes con 10 % de descuento, 3 con
+15 % y 4 con 20 %»).** Se configura en `config.js` → `promo` (fechas y escalones; `promo: null` la quita). Desde
+`anunciar` (30-nov) sale una banda arriba de la tienda; del `desde` al `hasta` (1 al 31 de diciembre) el carrito y el
+mensaje de WhatsApp muestran subtotal, descuento y total rebajado; cuenta perfumes (unidades), con caja o sin caja; con
+5 o más se queda el 20 %. Pasado `hasta` todo desaparece solo. La imagen que sale al compartir el enlace también
+cambia sola (`imagen_compartir.sh`: `img/compartir_diciembre.jpg` en esas fechas, `img/compartir_fragancias.jpg` el
+resto); `reconstruir.sh` vuelve a publicar cuando la fecha la cambia. Ninguna de las dos dice ya «500 perfumes».
 
 👉 **Los pasos para ponerla en internet, uno por uno, están en `GUIA_PASOS.md`.**
 
@@ -112,6 +120,16 @@ como CSV → **Subir hoja corregida**. Antes de aplicar dice cuántos cambian y 
   (bloquean) y Google Shopping (exige JavaScript, no trae precios en la página).
   🔴 29-nov 20:06 («baja el porcentaje de ambos en un 5%»): con caja 70 % → 45 % (máx 3.150), sin caja 40 % → 25 % (máx 1.750);
   mín 700/550 igual. Reemplaza los 75→50 / 45→25 citados abajo.
+  🔴 30-nov 16:20 (orden del dueño: «actualiza los precios… no toques los que ya se han modificado… con información
+  real»): su Excel «Catalogo_Transparente_Reales_vs_Aproximados_131_Marcas» pasó a `datos/precio_lista_131_marcas.csv`
+  (8.869 perfumes; `real` = precio visto en una tienda, `aproximado` = su tabulador de marca y concentración). En
+  `calcular_precios.py` (`USAR_LISTA_131 = True`) los `real` entran como «otra tienda» (Liverpool y la lista del 29-nov
+  mandan antes) y los `aproximado` reemplazan la referencia estimada (`estimado de` = «aproximado lista 30-nov»). Se
+  aplicó SOLO a las 4.550 filas que seguían con el precio de la fórmula; las 549 con Liverpool, con la lista del 29-nov o
+  cambiadas a mano quedaron idénticas. Volver atrás: `USAR_LISTA_131 = False` y la copia
+  `D:/tienda-copias/precios_20261130_1617_antes_lista_131.csv`.
+  Regla base vigente (29-nov 18:52, corregida 20:06): con caja 70→45 %, sin caja 40→25 %, de 1.000 a 7.000; mín 700/550,
+  máx 3.150/1.750. Los «75→50 / 45→25» y «3.500» de abajo son la versión anterior.
   🔴 VIGENTE DESDE 29-nov 19:40 (orden del dueño: «mejor solo precio Liverpool… es el 100% liverpool»): la referencia es
   SOLO Liverpool; Amazon se guarda en `precio amazon` y la página lo muestra como dato, pero NO entra en la cuenta
   (`SOLO_LIVERPOOL = True` en `datos/calcular_precios.py`; en False vuelve todo lo de abajo: peso de Amazon y % por gama).

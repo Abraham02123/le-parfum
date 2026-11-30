@@ -35,6 +35,10 @@ fi
 
 RAMA=$(git branch --show-current)
 if ! git fetch -q origin "$RAMA" 2>>"$LOG"; then anotar "sin conexión con GitHub: se reintenta en 5 minutos"; exit 0; fi
+# 30-nov: si la imagen para compartir que tiene la página ya no es la que toca hoy (empezó o terminó la promoción),
+# se publica aunque no haya nada nuevo, para que el cambio no dependa de que el dueño guarde algo.
+. ./imagen_compartir.sh
+grep -q "img/$(imagen_compartir)\"" index.html || { anotar "la imagen para compartir cambia a $(imagen_compartir) por la fecha"; touch reconstruir.pendiente; }
 if [ "$(git rev-parse HEAD)" = "$(git rev-parse "origin/$RAMA")" ] && [ ! -f reconstruir.pendiente ]; then
   exit 0   # nada nuevo desde el celular
 fi

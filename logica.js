@@ -112,7 +112,9 @@
   // Si esa versión no está disponible, la línea va «por encargo» (se consigue en 2 días a 1 semana).
   // El precio sale del catálogo, nunca del navegador del cliente.
   // (El modo con base de datos, crear_pedido del esquema SQL, todavía no conoce las dos versiones.)
-  function repartirPedido(items, perfumes) {
+  // promo (30-nov, opcional) = la promoción vigente que da promoVigente(); con ella el pedido trae subtotal, descuento y
+  // total ya rebajado, y el mensaje de WhatsApp dice cuánto se descontó.
+  function repartirPedido(items, perfumes, promo) {
     if (!Array.isArray(items) || !items.length) throw new Error('El pedido está vacío');
     const lineas = []; let total = 0;
     for (const it of items) {
@@ -126,7 +128,30 @@
         en_stock: enStock, por_encargo: cant - enStock });
       total += precio * cant;
     }
-    return { lineas, total: Math.round(total * 100) / 100 };
+    const subtotal = Math.round(total * 100) / 100;
+    const d = descuentoPromo(lineas.reduce((n, l) => n + l.cantidad, 0), subtotal, promo);
+    return { lineas, subtotal, descuento: d.monto, pct: d.pct, total: d.total };
+  }
+
+  // ── Promoción por cantidad (30-nov, pedido del dueño: «en todo diciembre llévate 2 perfumes con 10 % de descuento,
+  // 3 con 15 % y 4 con 20 %»). Cuenta PERFUMES (unidades), no renglones: 2 iguales o 2 distintos valen lo mismo, y con
+  // caja o sin caja también. Con 5 o más se queda el escalón más alto (20 %). Las fechas se leen con el reloj de quien
+  // abre la página: antes de «anunciar» no se ve nada, entre «anunciar» y «desde» se anuncia sin descontar, y después
+  // de «hasta» desaparece sola (no hay que acordarse de quitarla).
+  const fechaLocal = (d) => `${d.getFullYear()}-${String(d.getMonth() + 1).padStart(2, '0')}-${String(d.getDate()).padStart(2, '0')}`;
+  function estadoPromo(promo, hoy) {
+    if (!promo || !Array.isArray(promo.escalones) || !promo.escalones.length) return 'no';
+    const f = fechaLocal(hoy || new Date());
+    if (f > promo.hasta) return 'no';
+    if (f >= promo.desde) return 'vigente';
+    return f >= (promo.anunciar || promo.desde) ? 'anunciada' : 'no';
+  }
+  const promoVigente = (cfg, hoy) => (estadoPromo(cfg && cfg.promo, hoy) === 'vigente' ? cfg.promo : null);
+  function descuentoPromo(unidades, subtotal, promo) {
+    let pct = 0;
+    if (promo) for (const [n, p] of promo.escalones) if (unidades >= n && p > pct) pct = p;
+    const total = pct ? Math.round(subtotal * (100 - pct) / 100) : subtotal;
+    return { pct, monto: Math.round((subtotal - total) * 100) / 100, total };
   }
 
   // ── Hoja de cálculo (Google Sheets) para cambiar precios y disponibilidad desde el celular (27-nov) ──────
@@ -226,5 +251,5 @@
 
   g.Logica = { norm, distancia, coincide, filtrar, disponibilidad, dinero, repartirPedido, ORDENES,
     normalizar, hay, hayAlgo, precioDe, PLAZO, leerCsv, aplicarHoja, urlHoja, pesos, leerDisponible,
-    TEMPORADAS, EMOJI_TEMPORADA, leerTemporadas, textoTemporadas };
+    TEMPORADAS, EMOJI_TEMPORADA, leerTemporadas, textoTemporadas, estadoPromo, promoVigente, descuentoPromo };
 })(typeof window !== 'undefined' ? window : globalThis);

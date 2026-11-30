@@ -38,11 +38,21 @@
   </header>
 
   <main>
+    <!-- Promoción por cantidad (30-nov). La enciende y la apaga sola tienda.js con las fechas de config.js. -->
+    <section id="aviso-promo" class="aviso-promo" aria-labelledby="titulo-promo" hidden>
+      <div class="promo-texto">
+        <p class="promo-etiqueta">Promoción de diciembre · del 1 al 31</p>
+        <h2 id="titulo-promo">Regala y regálate: entre más fragancias, <em>mayor el descuento</em></h2>
+      </div>
+      <ul id="promo-escalones" class="promo-escalones"></ul>
+      <p class="promo-letra">Combina las fragancias que quieras, con caja o sin caja. El descuento se aplica solo en tu carrito y aparece en tu pedido de WhatsApp.</p>
+    </section>
+
     <section class="portada" aria-labelledby="titulo-portada">
       <div class="portada-texto">
         <h1 id="titulo-portada">Encuentra tu perfume por cómo huele</h1>
         <p id="lema" class="lema"></p>
-        <p class="portada-ayuda">Toca una tira para ver los perfumes de esa familia. <span id="total-catalogo">500</span> perfumes, y todos se pueden pedir: si no lo tenemos, lo conseguimos.</p>
+        <p class="portada-ayuda">Toca una tira para ver los perfumes de esa familia. Todos nuestros perfumes se pueden pedir: si no lo tenemos, lo conseguimos.<span id="total-catalogo" hidden></span></p>
         <button id="abrir-quiz" class="btn btn-borde quiz-boton">¿No sabes cuál elegir? Responde 4 preguntas</button>
       </div>
       <div id="tiras" class="tiras" aria-label="Familias de aroma"></div>
@@ -181,6 +191,7 @@
       <div class="lateral-pie">
         <p id="nota-encargo" class="nota-encargo" hidden>Lo que no está disponible ahora te lo conseguimos en 2 días a 1 semana.</p>
         <p id="nota-precios" class="nota-precios" hidden>Precios de referencia: te confirmamos el total antes de enviar.</p>
+        <p id="promo-carrito" class="promo-carrito" hidden></p>
         <p class="total">Total <b id="total-carrito"></b></p>
         <button id="ir-pagar" class="btn btn-tinta ancho">Hacer el pedido</button>
         <button id="vaciar-carrito" class="enlace vaciar" hidden>Vaciar carrito</button>

@@ -70,13 +70,13 @@
       if (modo === 'whatsapp') {
         // Sin base de datos no hay número correlativo ni inventario compartido: el pedido se arma aquí
         // (con los precios del catálogo, no los del carrito) y se manda por WhatsApp.
-        const r = L.repartirPedido(ped.items, await vivo());
+        const r = L.repartirPedido(ped.items, await vivo(), L.promoVigente(C));
         const id = 'W' + Date.now().toString(36).slice(-5).toUpperCase();
-        return { id, total: r.total, items: r.lineas };
+        return { id, total: r.total, subtotal: r.subtotal, descuento: r.descuento, pct: r.pct, items: r.lineas };
       }
       if (modo === 'demo') {
         const ps = demoPerfumes();
-        const r = L.repartirPedido(ped.items, ps.map((x) => L.normalizar({ ...x })));
+        const r = L.repartirPedido(ped.items, ps.map((x) => L.normalizar({ ...x })), L.promoVigente(C));
         r.lineas.forEach((l) => { const x = ps.find((y) => y.id === l.perfume_id); l.descontado = Math.min(Math.max(0, x.stock || 0), l.en_stock); x.stock = (x.stock || 0) - l.descontado; });
         const os = leer(K.o, []);
         const id = os.reduce((m, o) => Math.max(m, o.id), 1000) + 1;
@@ -84,7 +84,7 @@
         os.push({ id, creado: new Date().toISOString(), estado: 'pendiente', pagado: false, ...campos,
           total: r.total, items: r.lineas });
         guardar(K.p, ps); guardar(K.o, os);
-        return { id, total: r.total, items: r.lineas };
+        return { id, total: r.total, subtotal: r.subtotal, descuento: r.descuento, pct: r.pct, items: r.lineas };
       }
       const { data, error } = await sb.rpc('crear_pedido', { datos: ped }); fallo(error);
       return data;

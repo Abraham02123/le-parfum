@@ -209,7 +209,9 @@
     const ls = lineasValidas();
     const n = ls.reduce((s, l) => s + l.cantidad, 0);
     $('#cuenta-carrito').textContent = n; $('#cuenta-carrito').hidden = !n;
-    const total = ls.reduce((s, l) => s + l.cantidad * L.precioDe(l.p, l.caja), 0);
+    const subtotal = ls.reduce((s, l) => s + l.cantidad * L.precioDe(l.p, l.caja), 0);
+    const promo = L.promoVigente(C), d = L.descuentoPromo(n, subtotal, promo), total = d.total;
+    pintarPromoCarrito(n, subtotal, d);
     $('#lineas-carrito').innerHTML = ls.length ? ls.map((l) => {
       const ya = L.hay(l.p, l.caja);
       return `<li class="linea"><div class="linea-foto">${imagen(l.p)}</div><div class="linea-texto"><b>${esc(l.p.nombre)}</b><small>${esc(l.p.marca)} · <span class="linea-caja">${l.caja === 'con' ? 'Con caja' : 'Sin caja'}</span></small>
@@ -226,6 +228,32 @@
     $('#ir-pagar').disabled = !ls.length;
   }
 
+  // Promoción por cantidad (30-nov): en el carrito, el subtotal y lo descontado; con menos perfumes de los que hacen
+  // falta, cuántos más faltan para el siguiente escalón. Antes de que empiece, solo se anuncia.
+  function pintarPromoCarrito(n, subtotal, d) {
+    const P = C.promo, est = L.estadoPromo(P), caja = $('#promo-carrito');
+    if (est === 'no' || !n) { caja.hidden = true; return; }
+    const sig = P.escalones.filter(([m, p]) => m > n && p > d.pct).sort((a, b) => a[0] - b[0])[0];
+    const falta = sig && `Agrega ${sig[0] - n} perfume${sig[0] - n === 1 ? '' : 's'} más y tu descuento sube al ${sig[1]} %.`;
+    caja.innerHTML = est === 'anunciada'
+      ? `<span class="promo-nota">${esc(P.nombre)}: del 1 al 31 de diciembre, ${P.escalones.map(([m, p]) => `${m} perfumes ${p} %`).join(' · ')}.</span>`
+      : (d.pct ? `<span class="promo-fila"><span>Subtotal</span><span>${dinero(subtotal)}</span></span>
+          <span class="promo-fila promo-ahorro"><span>${esc(P.nombre)} · ${d.pct} %</span><span>−${dinero(d.monto)}</span></span>` : '')
+        + (falta ? `<span class="promo-nota">${falta}</span>` : '');
+    caja.hidden = !caja.innerHTML.trim();
+  }
+
+  // Aviso de la promoción arriba de la tienda (30-nov). Se arma con los escalones de config.js: cambiar ahí los
+  // porcentajes cambia también el aviso, el carrito y el mensaje.
+  function pintarAvisoPromo() {
+    const P = C.promo, est = L.estadoPromo(P), a = $('#aviso-promo');
+    if (!a || est === 'no') return;
+    const ult = P.escalones.length - 1;
+    $('#promo-escalones').innerHTML = P.escalones.map(([m, p], i) =>
+      `<li><b>${p} %</b><span>al llevar ${m} perfumes${i === ult ? ' o más' : ''}</span></li>`).join('');
+    a.hidden = false;
+  }
+
   // ── Pedido ──────────────────────────────────────────────────────────────
   function textoWhatsApp(r, datos) {
     const lin = r.items.map((l) => `- ${l.cantidad} × ${l.nombre}: ${dinero(l.precio * l.cantidad)}${l.por_encargo ? ` (no disponible ahora: ${L.PLAZO})` : ''}`);
@@ -233,7 +261,9 @@
     const pago = { contra_entrega: 'efectivo al recibir', transferencia: 'transferencia', en_linea: 'tarjeta en línea' }[datos.metodo_pago];
     const extra = [datos.nombre && `Nombre: ${datos.nombre}`, pago && `Prefiero pagar con: ${pago}`, datos.notas && `Comentarios: ${datos.notas}`].filter(Boolean);
     // Sin el código del pedido (27-nov: «quita el código como este: (W2OK0O) en el mensaje»).
-    return ['Hola, quiero hacer este pedido:', ...lin, `Total: ${dinero(r.total)}`, ...(extra.length ? ['', ...extra] : [])].join('\n').trim();
+    // Con la promoción (30-nov) el mensaje dice el subtotal, cuánto se descontó y el total ya rebajado.
+    const promo = r.descuento > 0 ? [`Subtotal: ${dinero(r.subtotal)}`, `${(C.promo && C.promo.nombre) || 'Descuento'} (${r.pct} %): −${dinero(r.descuento)}`] : [];
+    return ['Hola, quiero hacer este pedido:', ...lin, ...promo, `Total: ${dinero(r.total)}`, ...(extra.length ? ['', ...extra] : [])].join('\n').trim();
   }
   async function confirmar(e) {
     e.preventDefault();
@@ -247,7 +277,7 @@
       cerrar('#capa-pedido');
       if (D.modo === 'whatsapp') {
         $('#titulo-listo').textContent = 'Falta un paso: envíalo';
-        $('#texto-listo').textContent = `Pulsa el botón y se abrirá WhatsApp con tu pedido ya escrito. Solo tienes que enviarlo; ahí te pedimos la dirección y acordamos la entrega y el pago. Total ${dinero(r.total)}.${enc ? ` Lo que no está disponible ahora te lo conseguimos en 2 días a 1 semana.` : ''} Tu carrito se queda guardado por si quieres cambiar algo o volver a enviarlo.`;
+        $('#texto-listo').textContent = `Pulsa el botón y se abrirá WhatsApp con tu pedido ya escrito. Solo tienes que enviarlo; ahí te pedimos la dirección y acordamos la entrega y el pago. Total ${dinero(r.total)}${r.descuento > 0 ? `, ya con el ${r.pct} % de descuento de la ${(C.promo && C.promo.nombre || 'promoción').toLowerCase()}` : ''}.${enc ? ` Lo que no está disponible ahora te lo conseguimos en 2 días a 1 semana.` : ''} Tu carrito se queda guardado por si quieres cambiar algo o volver a enviarlo.`;
       } else {
         $('#titulo-listo').textContent = '¡Pedido recibido!';
         $('#texto-listo').textContent = `Tu pedido #${r.id} por ${dinero(r.total)} quedó registrado. Te contactaremos para coordinar la entrega y el pago.${enc ? ` ${enc} ${enc === 1 ? 'unidad va' : 'unidades van'} por encargo: te avisamos el plazo.` : ''}`;
@@ -436,6 +466,7 @@
     document.title = C.nombre;
     $$('[data-nombre]').forEach((el) => (el.textContent = C.nombre));
     $('#lema').textContent = C.lema || '';
+    pintarAvisoPromo();
     $('#anio').textContent = new Date().getFullYear();
     if (WA) {
       const consulta = waLink('Hola, tengo una consulta sobre un perfume.');

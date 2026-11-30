@@ -98,6 +98,16 @@ SOLO_LIVERPOOL = True
 # Para volver: USAR_OTRAS_TIENDAS = False (y MARCA_CON_OTRAS = False). Copia previa en D:/tienda-copias/*_antes_otras_tiendas*.
 USAR_OTRAS_TIENDAS = True
 MARCA_CON_OTRAS = True
+# 30-nov 16:20, orden del dueño: «actualiza los precios de la base de datos (no toques los que ya se han modificado y
+# tienen precios reales…) aquí están los reales y aproximados». Trajo un Excel con las 8.869 fragancias de sus 131 marcas
+# (Catalogo_Transparente_Reales_vs_Aproximados_131_Marcas.xlsx), pasado a datos/precio_lista_131_marcas.csv:
+#   - «real» (525, catálogo de una tienda de México): cuenta como la lista de otras tiendas → es la referencia, regla
+#     base encima. Liverpool y la lista del 29-nov siguen mandando sobre ella.
+#   - «aproximado» (8.344, tabulador de su marca × factor de concentración): reemplaza a la estimación por promedio de
+#     marca de los que no tienen ninguna tienda.
+# ANTES: sin tienda → promedio de Liverpool de su marca. Para volver: USAR_LISTA_131 = False
+# (copia previa: D:/tienda-copias/calcular_precios_20261130_antes_lista_131.py).
+USAR_LISTA_131 = True
 ANCLA_SIN_DATOS = {'hasta 2.000': 1500, '2.001 a 4.000': 3000, '4.001 o más': 5500}
 GAMAS = [(2000, 'hasta 2.000'), (4000, '2.001 a 4.000'), (None, '4.001 o más')]
 
@@ -233,6 +243,16 @@ def main():
             if (r.get('precio_otra') or '').strip():
                 otras[r['id'].strip()] = (int(float(r['precio_otra'])), r['tienda_otra'].strip(), (r.get('nota') or '').strip())
     print(f'lista de otras tiendas del dueño: {len(otras)} con precio')
+    aprox = {}
+    if USAR_LISTA_131 and (AQUI / 'precio_lista_131_marcas.csv').exists():
+        n_real = 0
+        for r in csv.DictReader((AQUI / 'precio_lista_131_marcas.csv').read_text(encoding='utf-8-sig').splitlines()):
+            i, p, tipo = r['id'].strip(), int(round(float(r['precio']))), r['tipo'].strip()
+            if tipo == 'real' and i not in otras:
+                otras[i] = (p, r['tienda'].strip(), 'lista 131 marcas 30-nov'); n_real += 1
+            elif tipo == 'aproximado':
+                aprox[i] = p
+        print(f'lista de 131 marcas (30-nov): {n_real} reales nuevos · {len(aprox)} aproximados')
 
     ruta = RAIZ / 'precios.csv'
     crudo = ruta.read_bytes().decode('utf-8')
@@ -381,7 +401,7 @@ def main():
                     cambiados += 1
                 usadas_otras.append(f"{i} {f[k['marca']]} {f[k['nombre']]} ({f[k['visible']]}) · {ti} {po} · con caja {antes[1]}→{con} · sin caja {antes[0]}→{sin}")
                 continue
-            est, n = estimar(f[k['marca']])
+            est, n = (F(aprox[i]), -1) if i in aprox else estimar(f[k['marca']])
             if SOLO_LIVERPOOL:
                 con, sin, pc, ps = precios(est, pmin)
             else:
@@ -391,7 +411,8 @@ def main():
             f[k['sin caja']], f[k['con caja']] = str(sin), str(con)
             f[k['porcentaje con caja']], f[k['porcentaje sin caja']] = pct_txt(pc), pct_txt(ps)
             f[k['referencia estimada']] = str(round(float(est)))
-            f[k['estimado de']] = f"{n} perfume{'s' if n > 1 else ''} de {f[k['marca']].strip()}" if n else 'ninguno de su marca'
+            f[k['estimado de']] = ('aproximado lista 30-nov' if n == -1 else
+                                   f"{n} perfume{'s' if n > 1 else ''} de {f[k['marca']].strip()}" if n else 'ninguno de su marca')
             if antes != (f[k['sin caja']], f[k['con caja']]):
                 cambiados += 1
             estimados.append(f"{i} {f[k['marca']]} {f[k['nombre']]} ({f[k['visible']]}) · ref estimada {round(float(est))} ({f[k['estimado de']]}) · con caja {antes[1]}→{con} · sin caja {antes[0]}→{sin}")

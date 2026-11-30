@@ -422,3 +422,30 @@ a.enlace-ficha { color: inherit; text-decoration: none; }
 .formulario .opcional { color: #A59EA3; font-size: 13px; }
 .pagos .leyenda { margin: -2px 0 4px; font-size: 13px; color: var(--suave); background: var(--niebla); border-radius: var(--r); padding: 8px 12px; }
 .omitir { align-self: center; margin-top: -4px; padding: 6px 4px; }
+
+/* Promoción por cantidad (30-nov): banda ciruela con filete ámbar, la tipografía de la portada y tres escalones.
+   Formal y llamativa sin parecer de liquidación: sin rojos ni signos de exclamación. */
+.aviso-promo { background: var(--oud); color: #F6EFE6; border-bottom: 3px solid var(--ambar);
+  padding: 26px max(4vw, 16px) 22px; display: grid; gap: 18px 40px; grid-template-columns: minmax(0, 1.2fr) auto;
+  align-items: center; max-width: none; }
+.aviso-promo > * { min-width: 0; }
+.promo-etiqueta { margin: 0 0 6px; font-size: 12px; letter-spacing: .22em; text-transform: uppercase; color: #E2B877; }
+.aviso-promo h2 { font: 400 clamp(24px, 2.6vw, 36px)/1.12 var(--serif); max-width: 24ch; }
+.aviso-promo h2 em { font-style: italic; color: #E2B877; }
+.promo-escalones { list-style: none; margin: 0; padding: 0; display: flex; gap: 10px; }
+.promo-escalones li { border: 1px solid rgba(226, 184, 119, .55); border-radius: var(--r); padding: 10px 16px; text-align: center;
+  min-width: 112px; background: rgba(255, 255, 255, .04); }
+.promo-escalones b { display: block; font: 500 30px/1 var(--serif); color: #fff; }
+.promo-escalones span { display: block; margin-top: 4px; font-size: 13px; color: #E9DCCB; }
+.promo-letra { grid-column: 1 / -1; margin: 0; font-size: 13px; color: #D9C7B4; }
+.promo-carrito { margin: 0 0 6px; display: grid; gap: 4px; font-size: 14px; }
+.promo-fila { display: flex; justify-content: space-between; color: var(--suave); }
+.promo-ahorro { color: var(--salvia); font-weight: 500; }
+.promo-nota { color: var(--oud); font-size: 13px; }
+@media (max-width: 860px) {
+  .aviso-promo { grid-template-columns: 1fr; padding: 20px 16px 18px; gap: 14px; }
+  .promo-escalones { gap: 8px; }
+  .promo-escalones li { flex: 1; min-width: 0; padding: 9px 6px; }
+  .promo-escalones b { font-size: 24px; }
+  .promo-escalones span { font-size: 12px; }
+}

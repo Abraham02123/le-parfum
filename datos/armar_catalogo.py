@@ -296,14 +296,27 @@ else:
 # Una fila por perfume, de los más votados a los menos: [id, marca, nombre, género (m/h/u), año, sin caja, con caja,
 # épocas (iniciales P V O I)]. Precio y épocas salen de las mismas reglas de arriba: el perfume entra completo.
 G = {'mujer': 'm', 'hombre': 'h', 'unisex': 'u'}
+# 30-nov: los 8.869 perfumes de la lista de 131 marcas del dueño (precio real de una tienda o su aproximado) llevan aquí
+# la regla base de calcular_precios.py sobre ESE precio, la misma que les da precios.csv; así «Agregar» en precios.html
+# los trae con el precio de su lista y no con el escalón viejo. Si algo falla, se avisa y queda el escalón.
+lista131 = {}
+try:
+    import calcular_precios as cp
+    from fractions import Fraction
+    if cp.USAR_LISTA_131 and (AQUI / 'precio_lista_131_marcas.csv').exists():
+        for r in csv.DictReader((AQUI / 'precio_lista_131_marcas.csv').read_text(encoding='utf-8-sig').splitlines()):
+            con, sin, _, _ = cp.precios(Fraction(round(float(r['precio']))))
+            lista131[r['id'].strip()] = (int(sin), int(con))
+except Exception as e:
+    print('🔴 lista de 131 marcas NO aplicada al buscador (queda el escalón):', e)
 filas_b = []
 for x in sorted(todos.values(), key=lambda x: (-x['votos'], x['fid'])):
     nm = nombre_de(x)
-    sin, con = escalon(int(a_pesos(precio_de(x, tipo_de(x)))))
+    sin, con = lista131.get(str(x['fid'])) or escalon(int(a_pesos(precio_de(x, tipo_de(x)))))
     ep = ''.join(e[0] for e in temporadas(x['acordes']))
     filas_b.append([x['fid'], nm['marca'], nm['nombre'], G.get(x['genero'], 'u'), x['anio'] or 0, sin, con, ep])
 (RAIZ / 'buscador_perfumes.json').write_text(json.dumps(filas_b, ensure_ascii=False, separators=(',', ':')), encoding='utf-8')
-print('buscador_perfumes.json:', len(filas_b), 'perfumes ·', round((RAIZ / 'buscador_perfumes.json').stat().st_size / 1e6, 2), 'MB')
+print('buscador_perfumes.json:', len(filas_b), 'perfumes ·', len(lista131), 'con el precio de la lista de 131 marcas ·', round((RAIZ / 'buscador_perfumes.json').stat().st_size / 1e6, 2), 'MB')
 if fotos_nuevas: print('fotos bajadas ahora:', fotos_nuevas)
 
 from collections import Counter

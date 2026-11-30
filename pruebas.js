@@ -8,7 +8,10 @@ vm.runInThisContext(fs.readFileSync(__dirname + '/config.js', 'utf8'), { filenam
 const NUM_REAL = String(globalThis.TIENDA_CONFIG.whatsapp || '').replace(/\D/g, '');
 assert.ok(NUM_REAL === '' || /^52\d{10}$/.test(NUM_REAL), 'el WhatsApp de config.js debe ser 52 + 10 dígitos: ' + NUM_REAL);
 // Las pruebas de abajo empiezan en modo demostración (sin número ni base de datos), sea cual sea config.js.
-globalThis.TIENDA_CONFIG = Object.assign({}, globalThis.TIENDA_CONFIG, { whatsapp: '', supabaseUrl: '', supabaseKey: '', hojaCatalogo: '' });
+// La promoción por cantidad (30-nov) se apaga aquí para que las sumas de abajo no dependan de la fecha en que se corran
+// (en diciembre fallarían); tiene sus propias pruebas al final, con fechas fijas.
+const PROMO_REAL = globalThis.TIENDA_CONFIG.promo;
+globalThis.TIENDA_CONFIG = Object.assign({}, globalThis.TIENDA_CONFIG, { whatsapp: '', supabaseUrl: '', supabaseKey: '', hojaCatalogo: '', promo: null });
 for (const f of ['logica.js', 'demo-catalogo.js', 'datos.js']) vm.runInThisContext(fs.readFileSync(__dirname + '/' + f, 'utf8'), { filename: f });
 const { Logica: L, Datos: D } = globalThis;
 let n = 0; const ok = (c, m) => { assert.ok(c, m); n++; };
@@ -152,5 +155,20 @@ ${p0.id},si
   ok(fs.existsSync(__dirname + '/precios.html') && fs.existsSync(__dirname + '/precios.js') && fs.existsSync(__dirname + '/ficha.js'), 'editor del celular y refresco de páginas presentes');
   const pj = fs.readFileSync(__dirname + '/precios.js', 'utf8');
   ok(pj.includes("email: 'tienda@localhost'") && !/ghp_|github_pat_/.test(pj), 'el editor firma sin correo personal y no lleva ninguna clave dentro');
+  // Promoción de diciembre (30-nov): fechas, escalones, redondeo y que el pedido cuadre (subtotal − descuento = total).
+  const P = PROMO_REAL, dia = (t) => new Date(t + 'T12:00:00');
+  ok(P && P.desde === '2026-12-01' && P.hasta === '2026-12-31', 'la promoción va del 1 al 31 de diciembre');
+  ok(['2026-11-29', '2026-11-30', '2026-12-01', '2026-12-31', '2027-01-01'].map((t) => L.estadoPromo(P, dia(t))).join() === 'no,anunciada,vigente,vigente,no',
+    'la promoción se anuncia el 30-nov, descuenta del 1 al 31 de diciembre y desaparece sola el 1 de enero');
+  ok([1, 2, 3, 4, 7].map((u) => L.descuentoPromo(u, 1000, P).pct).join() === '0,10,15,20,20', '1 perfume 0 %, 2 → 10 %, 3 → 15 %, 4 o más → 20 %');
+  const dr = L.descuentoPromo(2, 1999, P);
+  ok(dr.total === 1799 && dr.monto === 200, 'el total rebajado se redondea a pesos y el descuento es la diferencia exacta');
+  ok(L.descuentoPromo(3, 1000, null).total === 1000 && L.promoVigente({ promo: P }, dia('2026-11-30')) === null, 'sin promoción vigente no se descuenta nada');
+  const rp = L.repartirPedido([{ perfume_id: p0.id, caja: 'con', cantidad: 1 }, { perfume_id: p0.id, caja: 'sin', cantidad: 2 }], real, P);
+  ok(rp.pct === 15 && rp.subtotal === p0.precio_con_caja + 2 * p0.precio_sin_caja && rp.subtotal - rp.descuento === rp.total,
+    'un pedido de 3 perfumes (con y sin caja mezclados) lleva 15 % y cuadra');
+  const html = fs.readFileSync(__dirname + '/index.html', 'utf8');
+  ok(html.includes('id="aviso-promo"') && html.includes('id="promo-carrito"'), 'la tienda tiene el aviso de la promoción y su renglón en el carrito');
+  ok(!/500\s*perfumes/i.test(html) && !/>500</.test(html), 'la página ya no dice «500 perfumes»');
   console.log(`TODAS OK (${n} comprobaciones)`);
 })().catch((e) => { console.error('FALLA:', e.message); process.exit(1); });
