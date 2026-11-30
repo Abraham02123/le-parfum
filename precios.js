@@ -59,7 +59,7 @@
     // 29-nov, pedido del dueño: ver de qué precios de tienda salió cada precio y qué porcentaje se aplicó. Solo se
     // LEEN (si faltan no se crean): las escribe datos/calcular_precios.py.
     Object.assign(k, { liv: col(d, 'precio_liverpool'), amz: col(d, 'precio_amazon'), prom: col(d, 'precio_promedio'),
-      pcc: col(d, 'porcentaje_con_caja'), psc: col(d, 'porcentaje_sin_caja'), pam: col(d, 'peso_amazon'), fg: col(d, 'factor_gama'), fgs: col(d, 'factor_gama_sin_caja'), est: col(d, 'liverpool_estuche'), url: col(d, 'url_liverpool'), vend: col(d, 'vendedor_liverpool'),
+      pcc: col(d, 'porcentaje_con_caja'), psc: col(d, 'porcentaje_sin_caja'), pam: col(d, 'peso_amazon'), fg: col(d, 'factor_gama'), fgs: col(d, 'factor_gama_sin_caja'), anc: col(d, 'ancla_gama'), est: col(d, 'liverpool_estuche'), url: col(d, 'url_liverpool'), vend: col(d, 'vendedor_liverpool'),
       rest: col(d, 'referencia_estimada'), rde: col(d, 'estimado_de') });
     return k;
   }
@@ -113,7 +113,7 @@
         vis: !['no', '0', 'false', 'oculto', 'ocultar'].includes(L.norm(f[k.vis] || '').trim()),
         ml: String(f[k.ml] || '').replace(/[^0-9]/g, '') };
       const celda = (i) => (i >= 0 ? f[i] || '' : '');
-      o.ref = { liv: celda(k.liv), amz: celda(k.amz), prom: celda(k.prom), pcc: celda(k.pcc), psc: celda(k.psc), pam: celda(k.pam), fg: celda(k.fg), fgs: celda(k.fgs), est: celda(k.est), url: celda(k.url), vend: celda(k.vend), rest: celda(k.rest), rde: celda(k.rde) };   // fuera de huella: no es editable
+      o.ref = { liv: celda(k.liv), amz: celda(k.amz), prom: celda(k.prom), pcc: celda(k.pcc), psc: celda(k.psc), pam: celda(k.pam), fg: celda(k.fg), fgs: celda(k.fgs), anc: celda(k.anc), est: celda(k.est), url: celda(k.url), vend: celda(k.vend), rest: celda(k.rest), rde: celda(k.rde) };   // fuera de huella: no es editable
       o.orig = huella(o); o.estado = 'normal';   // estado: normal · nuevo (agregado, aún sin guardar) · quitar
       return o;
     }).filter((o) => o.id);
@@ -203,8 +203,8 @@
     const fuera = ref.filter((o) => num(o.ref.liv) > 0 && num(o.ref.amz) > 0 && !(num(o.ref.pam) > 0)).length;
     const filas = GAMAS.map(([, n]) => {
       const b = dos.filter((o) => gama(num(o.ref.liv)) === n), a = ajust.filter((o) => gama(num(o.ref.liv)) === n);
-      const x = (a[0] || b[0] || { ref: {} }).ref, f = num(x.fg), fs = num(x.fgs);
-      return `<tr><td>${n}</td><td>${b.length}</td><td>${f > 0 ? pct(f) : '—'}</td><td>${fs > 0 ? pct(fs) : '—'}</td><td>${a.length}</td></tr>`;
+      const x = (a[0] || b[0] || { ref: {} }).ref, f = num(x.fg), fs = num(x.fgs), an = num(x.anc);
+      return `<tr><td>${n}</td><td>${b.length}</td><td>${f > 0 ? pct(f) : '—'}</td><td>${fs > 0 ? pct(fs) : '—'}</td><td>${an > 0 ? an.toLocaleString('es-MX') : '—'}</td><td>${a.length}</td></tr>`;
     }).join('');
     $('#reglas-datos').innerHTML = `
       <p><b>1 · Precio promedio de cada perfume</b> (mismo tamaño en las dos tiendas):</p>
@@ -217,9 +217,10 @@
       </ul>
       <p><b>2 · Porcentaje de venta por gama</b> (gama = precio en Liverpool). Sale de los perfumes que tienen las dos tiendas,
         contando también los archivados: a qué porcentaje del precio de Liverpool los vendemos con la regla del punto 3.
-        Ese mismo porcentaje se aplica a los perfumes de la gama que no tienen Amazon (o cuyo Amazon no cuenta), y a los
-        estimados por su marca.</p>
-      <table class="gamas"><thead><tr><th>Gama</th><th>Perfumes con las dos tiendas</th><th>Se vende a (con caja)</th><th>Se vende a (sin caja)</th><th>Se aplicó a</th></tr></thead><tbody>${filas}</tbody></table>
+        Ese porcentaje se aplica a los perfumes que no tienen Amazon (o cuyo Amazon no cuenta) y a los estimados por su marca.
+        Para que no haya saltos al cambiar de gama (antes 4.000 → 2.450 y 4.001 → 1.850), el porcentaje de cada gama vale exacto
+        en su precio típico (columna «Exacto en Liverpool de») y entre uno y otro cambia parejo.</p>
+      <table class="gamas"><thead><tr><th>Gama</th><th>Perfumes con las dos tiendas</th><th>Se vende a (con caja)</th><th>Se vende a (sin caja)</th><th>Exacto en Liverpool de</th><th>Se aplicó a</th></tr></thead><tbody>${filas}</tbody></table>
       <p class="nota">Cada gama necesita 15 perfumes para usar su propio porcentaje. Si tiene menos, los que faltan se rellenan con el
         promedio de todas las gamas, para que un solo perfume raro no lo mueva.</p>
       <p><b>3 · Tu precio, sobre el promedio</b> (costo 350 con caja y 280 sin caja; regla del 29-nov):</p>
@@ -293,7 +294,7 @@
     // 29-nov 16:40: sin Amazon que cuente, el promedio es Liverpool × el promedio de su gama (columna «factor gama»).
     // 29-nov 18:52: el % de la gama es de VENTA (con caja «factor gama», sin caja «factor gama sin caja»): precio = Liverpool × %.
     const fg = num(r.fg), fgs = num(r.fgs), g = liv > 0 ? gama(liv) : '';
-    const porGama = fg > 0 ? `es Liverpool; se vende al ${pct(fg)} con caja y ${pct(fgs)} sin caja, el porcentaje de venta de la gama ${g}` : 'solo Liverpool';
+    const porGama = fg > 0 ? `es Liverpool; se vende al ${pct(num(r.pcc))} con caja y ${pct(num(r.psc))} sin caja: el porcentaje de venta de la gama ${g} (${pct(fg)} / ${pct(fgs)}, exacto en ${num(r.anc).toLocaleString('es-MX')}), suavizado hacia la gama vecina` : 'solo Liverpool';
     const como = liv > 0 && amz > 0
       ? (w > 0 ? `${pct(100 - w)} Liverpool + ${pct(w)} Amazon; Amazon cuesta el ${razon} de Liverpool`
                : `${porGama}: Amazon cuesta el ${razon} de Liverpool, menos de la mitad, y no se considera`)
