@@ -108,6 +108,7 @@ MARCA_CON_OTRAS = True
 # ANTES: sin tienda → promedio de Liverpool de su marca. Para volver: USAR_LISTA_131 = False
 # (copia previa: D:/tienda-copias/calcular_precios_20261130_antes_lista_131.py).
 USAR_LISTA_131 = True
+PROTEGER_EXHIBIDOS = True   # 30-nov: el recálculo nunca toca los perfumes con visible = si (ver el final de main)
 ANCLA_SIN_DATOS = {'hasta 2.000': 1500, '2.001 a 4.000': 3000, '4.001 o más': 5500}
 GAMAS = [(2000, 'hasta 2.000'), (4000, '2.001 a 4.000'), (None, '4.001 o más')]
 
@@ -469,6 +470,18 @@ def main():
         for x in usadas_otras: print('  OTRA', x)
         for x in estimados: print('  ESTIMA', x)
         return
+    # 30-nov, orden del dueño: «NO DEBE DE MODIFICARSE LO EXHIBIDO». Un recálculo solo cambia los archivados y los del
+    # buscador; los exhibidos (visible = si en el archivo de ANTES) vuelven a su fila exacta. Su precio lo cambia el dueño
+    # desde el celular. Para que el recálculo también toque los exhibidos: PROTEGER_EXHIBIDOS = False.
+    if PROTEGER_EXHIBIDOS:
+        viejo = {f[k['id']]: f for f in csv.reader(io.StringIO(ruta.read_bytes().decode('utf-8').lstrip('﻿')))}
+        protegidos = 0
+        for j in range(1, len(filas)):
+            v = viejo.get(filas[j][k['id']])
+            if v is not None and v[k['visible']].strip() == 'si':
+                protegidos += filas[j] != v
+                filas[j] = v
+        print(f'exhibidos protegidos: {protegidos} filas que el recálculo habría cambiado se dejan como estaban')
     out = io.StringIO()
     csv.writer(out, lineterminator=fin).writerows([cab] + filas[1:])
     ruta.write_bytes((('﻿' if bom else '') + out.getvalue()).encode('utf-8'))

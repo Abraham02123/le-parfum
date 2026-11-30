@@ -128,6 +128,11 @@ como CSV → **Subir hoja corregida**. Antes de aplicar dice cuántos cambian y 
   aplicó SOLO a las 4.550 filas que seguían con el precio de la fórmula; las 549 con Liverpool, con la lista del 29-nov o
   cambiadas a mano quedaron idénticas. Volver atrás: `USAR_LISTA_131 = False` y la copia
   `D:/tienda-copias/precios_20261130_1617_antes_lista_131.csv`.
+- **30-nov 16:50 · lo exhibido NO se modifica (orden del dueño).** La lista de 131 marcas había cambiado 6 perfumes
+  exhibidos (Deseo, Invictus Onyx, Emporio Armani Lui, Chrome United, Miu Miu y una columna interna de La Nuit Trésor
+  Musc Diamant): se devolvieron EXACTOS a como estaban a las 11:41. Desde ahora `calcular_precios.py` tiene
+  `PROTEGER_EXHIBIDOS = True`: un recálculo solo cambia archivados; las filas con `visible = si` quedan como estaban.
+  Su precio lo cambia el dueño desde el celular.
   Regla base vigente (29-nov 18:52, corregida 20:06): con caja 70→45 %, sin caja 40→25 %, de 1.000 a 7.000; mín 700/550,
   máx 3.150/1.750. Los «75→50 / 45→25» y «3.500» de abajo son la versión anterior.
   🔴 VIGENTE DESDE 29-nov 19:40 (orden del dueño: «mejor solo precio Liverpool… es el 100% liverpool»): la referencia es
