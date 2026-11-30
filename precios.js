@@ -280,7 +280,7 @@
     const r = o.ref || {}, p = num(r.prom), dinero = (v) => esc(L.dinero(v, C));
     if (!(p > 0) && num(r.rest) > 0) {
       return marcas(diag(o)) + `<div class="ref sin-ref"><p>Ninguna tienda lo tiene. <b>Referencia estimada ${dinero(num(r.rest))}</b>:
-        promedio de ${esc(/^ninguno/.test(r.rde || '') ? 'todos los perfumes (no hay ninguno de su marca)' : `los perfumes de ${r.rde}`)}, mezclado con la mediana general.</p>
+        promedio de ${esc(/^ninguno/.test(r.rde || '') ? 'todos los perfumes (no hay ninguno de su marca)' : `${r.rde}`)}, mezclado con la mediana general.</p>
         <p>Con caja ${L.pesos(o.con) > 0 ? dinero(L.pesos(o.con)) : '—'} · Sin caja ${L.pesos(o.sin) > 0 ? dinero(L.pesos(o.sin)) : '—'}</p></div>`;
     }
     if (!(p > 0)) return marcas(diag(o)) + '<div class="ref sin-ref">Sin precio de referencia de tiendas: este precio es el anterior o puesto a mano.</div>';

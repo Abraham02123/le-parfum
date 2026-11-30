@@ -260,7 +260,7 @@ def main():
             f[k['sin caja']], f[k['con caja']] = str(sin), str(con)
             f[k['porcentaje con caja']], f[k['porcentaje sin caja']] = pct_txt(pc), pct_txt(ps)
             f[k['referencia estimada']] = str(round(float(est)))
-            f[k['estimado de']] = f"{n} de {f[k['marca']].strip()}" if n else 'ninguno de su marca'
+            f[k['estimado de']] = f"{n} perfume{'s' if n > 1 else ''} de {f[k['marca']].strip()}" if n else 'ninguno de su marca'
             if antes != (f[k['sin caja']], f[k['con caja']]):
                 cambiados += 1
             estimados.append(f"{i} {f[k['marca']]} {f[k['nombre']]} ({f[k['visible']]}) · ref estimada {round(float(est))} ({f[k['estimado de']]}) · con caja {antes[1]}→{con} · sin caja {antes[0]}→{sin}")
