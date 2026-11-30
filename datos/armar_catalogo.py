@@ -299,7 +299,14 @@ G = {'mujer': 'm', 'hombre': 'h', 'unisex': 'u'}
 # 30-nov: los 8.869 perfumes de la lista de 131 marcas del dueño (precio real de una tienda o su aproximado) llevan aquí
 # la regla base de calcular_precios.py sobre ESE precio, la misma que les da precios.csv; así «Agregar» en precios.html
 # los trae con el precio de su lista y no con el escalón viejo. Si algo falla, se avisa y queda el escalón.
-lista131 = {}
+# 30-nov 17:30, orden del dueño: «todos los precios que agregamos se le debe asignar ya el precio de venta conforme a los
+# porcentajes y reglas». ANTES: 15.211 perfumes del buscador (fuera de la lista y de precios.csv) traían el escalón viejo
+# (750/1.750, 850/1.850, 950/1.950, 950/2.500) y 493 que ya están en precios.csv traían un precio distinto del suyo.
+# AHORA, en este orden: (1) si ya está en precios.csv → SU precio de ahí (el real, el que el dueño puso a mano incluido);
+# (2) lista de 131 marcas o lista de otras tiendas del dueño → regla sobre ese precio; (3) los demás → regla sobre la
+# referencia estimada por su marca (la misma cuenta de calcular_precios.estimador_por_marca). El escalón solo queda si
+# algo falla, y se avisa. Volver: copia D:/tienda-copias/armar_catalogo_20261130_1652_antes_editor.py.
+lista131, en_tienda, estimar, otras_b = {}, {}, None, {}
 try:
     import calcular_precios as cp
     from fractions import Fraction
@@ -307,16 +314,31 @@ try:
         for r in csv.DictReader((AQUI / 'precio_lista_131_marcas.csv').read_text(encoding='utf-8-sig').splitlines()):
             con, sin, _, _ = cp.precios(Fraction(round(float(r['precio']))))
             lista131[r['id'].strip()] = (int(sin), int(con))
+    if ruta_csv.exists():
+        for r in csv.DictReader(ruta_csv.read_text(encoding='utf-8-sig').splitlines()):
+            try:
+                en_tienda[str(int(str(r.get('id', '')).strip()))] = (int(float(r['sin caja'])), int(float(r['con caja'])))
+            except (ValueError, KeyError, TypeError):
+                pass
+        estimar, otras_b = cp.estimador_por_marca(ruta_csv)
 except Exception as e:
-    print('🔴 lista de 131 marcas NO aplicada al buscador (queda el escalón):', e)
+    print('🔴 regla de precios NO aplicada del todo al buscador (lo que falte queda en el escalón):', e)
+def precio_buscador(x):
+    i = str(x['fid'])
+    if i in en_tienda: return en_tienda[i]
+    if i in lista131: return lista131[i]
+    if estimar is not None:
+        con, sin, _, _ = cp.precios(Fraction(otras_b[i]) if i in otras_b else estimar(nombre_de(x)['marca']))
+        return int(sin), int(con)
+    return escalon(int(a_pesos(precio_de(x, tipo_de(x)))))
 filas_b = []
 for x in sorted(todos.values(), key=lambda x: (-x['votos'], x['fid'])):
     nm = nombre_de(x)
-    sin, con = lista131.get(str(x['fid'])) or escalon(int(a_pesos(precio_de(x, tipo_de(x)))))
+    sin, con = precio_buscador(x)
     ep = ''.join(e[0] for e in temporadas(x['acordes']))
     filas_b.append([x['fid'], nm['marca'], nm['nombre'], G.get(x['genero'], 'u'), x['anio'] or 0, sin, con, ep])
 (RAIZ / 'buscador_perfumes.json').write_text(json.dumps(filas_b, ensure_ascii=False, separators=(',', ':')), encoding='utf-8')
-print('buscador_perfumes.json:', len(filas_b), 'perfumes ·', len(lista131), 'con el precio de la lista de 131 marcas ·', round((RAIZ / 'buscador_perfumes.json').stat().st_size / 1e6, 2), 'MB')
+print('buscador_perfumes.json:', len(filas_b), 'perfumes ·', len(en_tienda), 'con su precio de precios.csv ·', len(lista131), 'con el precio de la lista de 131 marcas · los demás estimados por marca ·', round((RAIZ / 'buscador_perfumes.json').stat().st_size / 1e6, 2), 'MB')
 if fotos_nuevas: print('fotos bajadas ahora:', fotos_nuevas)
 
 from collections import Counter

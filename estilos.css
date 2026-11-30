@@ -442,6 +442,8 @@ a.enlace-ficha { color: inherit; text-decoration: none; }
 .promo-fila { display: flex; justify-content: space-between; color: var(--suave); }
 .promo-ahorro { color: var(--salvia); font-weight: 500; }
 .promo-nota { color: var(--oud); font-size: 13px; }
+.promo-te-ahorras { color: var(--salvia); font-weight: 600; border-top: 1px dashed currentColor; padding-top: 4px; }
+.ahorro-pedido { margin: -4px 0 8px; color: var(--salvia); font-weight: 600; font-size: 14px; text-align: right; }
 @media (max-width: 860px) {
   .aviso-promo { grid-template-columns: 1fr; padding: 20px 16px 18px; gap: 14px; }
   .promo-escalones { gap: 8px; }

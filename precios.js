@@ -139,24 +139,42 @@
   function visibles() {
     const q = L.norm($('#buscar').value).trim(), solo = $('#solo-cambios').checked;
     const fF = $('#f-fuente').value, fG = $('#f-gama').value, fR = $('#f-razon').value, fP = $('#f-pct').value, orden = $('#f-orden').value;
+    // 30-nov 17:40 (pedido del dueño: «mejora la facilidad al buscar y cambiar perfumes… agrega herramientas útiles,
+    // filtros»): marca, disponibilidad, frente al precio de la regla y rango del precio con caja.
+    const fM = $('#f-marca').value, fD = $('#f-disp').value, fRg = $('#f-regla').value, desde = parseFloat($('#f-desde').value), hasta = parseFloat($('#f-hasta').value);
     const pasa = (o) => {
+      if (fM && o.marca !== fM) return false;
+      if (fD && o.disp !== fD) return false;
+      const pc = L.pesos(o.con);
+      if (isFinite(desde) && !(pc >= desde)) return false;
+      if (isFinite(hasta) && !(pc <= hasta)) return false;
       const d = diag(o);
+      if (fRg && d.regla !== fRg) return false;
       if (fF && !(BANDERAS.includes(fF) ? d[fF] : d.fuente === fF)) return false;
       if (fG && d.gama !== fG) return false;
       if (fR && !(isFinite(d.razon) && (fR === 'm50' ? d.razon < 50 : fR === '50a90' ? d.razon >= 50 && d.razon < 90 : fR === '90a100' ? d.razon >= 90 && d.razon <= 100 : d.razon > 100))) return false;
       if (fP && !(isFinite(d.pctCon) && (fP === 'm45' ? d.pctCon < 45 : fP === '45a60' ? d.pctCon >= 45 && d.pctCon < 60 : d.pctCon >= 60))) return false;
       return true;
     };
-    const clave = { razon: (o) => diag(o).razon, dif: (o) => -diag(o).dif, prom: (o) => -num(o.ref.prom), con: (o) => -L.pesos(o.con), pct: (o) => diag(o).pctCon }[orden];
+    const clave = { razon: (o) => diag(o).razon, dif: (o) => -diag(o).dif, prom: (o) => -num(o.ref.prom), con: (o) => -L.pesos(o.con), pct: (o) => diag(o).pctCon, barato: (o) => L.pesos(o.con) }[orden];
     const val = (o) => { const v = clave ? clave(o) : 0; return isFinite(v) ? v : Infinity; };   // sin dato, al final
     // Los recién agregados van primero: es lo que el dueño está mirando.
-    return items.filter((o) => enPestana(o) && (!solo || cambios.has(o.id)) && coincideTexto(q, L.norm(o.marca + ' ' + o.nombre)) && pasa(o))
-      .sort((a, b) => (b.estado === 'nuevo') - (a.estado === 'nuevo') || val(a) - val(b));
+    const az = (o) => o.marca + ' ' + o.nombre;
+    return items.filter((o) => enPestana(o) && (!solo || cambios.has(o.id)) && coincideTexto(q, L.norm(o.marca + ' ' + o.nombre + ' ' + o.id)) && pasa(o))
+      .sort((a, b) => (b.estado === 'nuevo') - (a.estado === 'nuevo') || (orden === 'az' ? az(a).localeCompare(az(b), 'es') : val(a) - val(b)));
   }
   // Cada opción de los filtros dice cuántos perfumes de la pestaña cumplen esa condición sola.
   function contarFiltros() {
-    const base = items.filter(enPestana).map(diag);
+    const enEsta = items.filter(enPestana), base = enEsta.map((o) => ({ ...diag(o), disp: o.disp }));
+    // Marcas de la pestaña, de la A a la Z, con cuántos perfumes tiene cada una (se rehace al cambiar de pestaña).
+    const sel = $('#f-marca'), actual = sel.value, cuenta = new Map();
+    enEsta.forEach((o) => cuenta.set(o.marca, (cuenta.get(o.marca) || 0) + 1));
+    const ms = [...cuenta.keys()].sort((a, b) => a.localeCompare(b, 'es'));
+    sel.innerHTML = '<option value="">Todas</option>' + ms.map((m) => `<option value="${esc(m)}">${esc(m)} (${cuenta.get(m)})</option>`).join('');
+    sel.value = ms.includes(actual) ? actual : '';
     const cumple = {
+      'f-disp': (d, v) => d.disp === v,
+      'f-regla': (d, v) => d.regla === v,
       'f-fuente': (d, v) => (BANDERAS.includes(v) ? d[v] : d.fuente === v),
       'f-gama': (d, v) => d.gama === v,
       'f-razon': (d, v) => isFinite(d.razon) && (v === 'm50' ? d.razon < 50 : v === '50a90' ? d.razon >= 50 && d.razon < 90 : v === '90a100' ? d.razon >= 90 && d.razon <= 100 : d.razon > 100),
@@ -195,6 +213,14 @@
   // Gamas por precio de Liverpool (29-nov 16:40, regla del dueño). Los mismos cortes que datos/calcular_precios.py (GAMAS).
   const GAMAS = [[2000, 'hasta 2.000'], [4000, '2.001 a 4.000'], [Infinity, '4.001 o más']];
   const gama = (liv) => GAMAS.find(([tope]) => liv <= tope)[1];
+  // La regla de precios del dueño (29-nov 18:52, mínimo y máximo 30-nov). COPIA de las constantes de
+  // datos/calcular_precios.py (CAJA_ALTO/BAJO, SUELTO_ALTO/BAJO, PISO, DESDE_MAX, MIN_*, MAX_*): si cambian allá, cambiarlas
+  // aquí. pruebas.js comprueba que las dos cuentas dan lo mismo.
+  const REGLA = { desde: 1000, hasta: 7000, caja: { alto: 70, bajo: 45, min: 700, max: 3150 }, sin: { alto: 40, bajo: 25, min: 550, max: 1750 } };
+  const precioRegla = (ref, g) => {
+    const t = Math.max(0, Math.min(1, (ref - REGLA.desde) / (REGLA.hasta - REGLA.desde)));
+    return Math.min(g.max, Math.max(g.min, redondear((ref * (g.alto - (g.alto - g.bajo) * t)) / 100)));
+  };
   // Cuadro «Cómo se calculan los precios»: las reglas (los números escritos aquí son los de datos/calcular_precios.py;
   // si cambian allá, cambiarlos aquí) y los datos sacados del archivo que se acaba de leer.
   function pintarReglas() {
@@ -250,8 +276,14 @@
     const lado = (actual, regla) => { const a = L.pesos(actual), rg = num(regla); return a > 0 && rg > 0 && p > 0 ? Math.abs(a - redondear((p * rg) / 100)) : NaN; };
     const dc = lado(o.con, r.pcc), ds = lado(o.sin, r.psc), dif = Math.max(isFinite(dc) ? dc : 0, isFinite(ds) ? ds : 0);
     const lejos = dif > 50, estuche = r.est === 'si', otro = r.vend === 'otro', amzcara = liv > 0 && amz > liv;
+    // Precio que da la regla VIGENTE (30-nov), calculado aquí con la misma cuenta que datos/calcular_precios.py
+    // (un_precio), sobre la referencia de la fila: la de la tienda o, si ninguna lo tiene, la estimada. No se usa el %
+    // escrito en la fila porque en los exhibidos (que el recálculo no toca) ese % puede ser de una regla anterior.
+    const base = p > 0 ? p : num(r.rest);
+    const rCon = base > 0 ? precioRegla(base, REGLA.caja) : NaN, rSin = base > 0 ? precioRegla(base, REGLA.sin) : NaN;
+    const regla = isFinite(rCon) && isFinite(rSin) ? (L.pesos(o.con) === rCon && L.pesos(o.sin) === rSin ? 'igual' : 'distinto') : 'sinregla';
     const arriba = p > 0 && L.pesos(o.con) > p, sinmarca = fuente === 'estimado' && /^ninguno/.test(r.rde || '');
-    return { fuente, otn: r.otn || '', estuche, otro, amzcara, lejos, dif, arriba, sinmarca, gama: liv > 0 ? gama(liv) : '', razon: liv > 0 && amz > 0 ? (amz / liv) * 100 : NaN,
+    return { rCon, rSin, regla, fuente, otn: r.otn || '', estuche, otro, amzcara, lejos, dif, arriba, sinmarca, gama: liv > 0 ? gama(liv) : '', razon: liv > 0 && amz > 0 ? (amz / liv) * 100 : NaN,
       pctCon: p > 0 && L.pesos(o.con) > 0 ? (L.pesos(o.con) / p) * 100 : NaN,
       revisar: lejos || estuche || otro || arriba || fuente === 'soloamz' || fuente === 'sinref' || fuente === 'estimado' };
   }
@@ -314,11 +346,21 @@
         <div class="ancho2"><span class="oculto">Épocas del año</span><div class="epocas" role="group" aria-label="Épocas del año">${L.TEMPORADAS.map((t) =>
           `<button type="button" data-t="${t}" aria-pressed="${o.temp.includes(t)}"${dis}>${L.EMOJI_TEMPORADA[t]} ${t}</button>`).join('')}</div></div>
       </div>
+      ${reglaRapida(o, dis)}
       <div class="acciones">${o.estado === 'nuevo'
         ? `<button type="button" class="btn btn-borde" data-a="no-agregar"${dis}>No agregar</button>`
         : `<button type="button" class="btn btn-borde" data-a="${o.vis ? 'archivar' : 'restaurar'}"${dis}>${o.vis ? 'Archivar' : 'Restaurar a la tienda'}</button>
            <button type="button" class="btn btn-borde peligro" data-a="quitar"${dis}>Quitar</button>`}</div>
     </article>`;
+  }
+  // Herramienta rápida (30-nov): enseña el precio de la regla y, si el puesto es otro, un botón que lo copia a las dos
+  // casillas. No guarda nada solo: el cambio queda marcado y se aplica al pulsar Guardar, como cualquier otro.
+  function reglaRapida(o, dis) {
+    if (o.estado === 'quitar') return '';
+    const d = diag(o);
+    if (d.regla === 'sinregla') return '';
+    const txt = `Precio de la regla: <b>${esc(L.dinero(d.rCon, C))}</b> con caja · <b>${esc(L.dinero(d.rSin, C))}</b> sin caja`;
+    return `<p class="regla-rapida">${d.regla === 'igual' ? txt + ' · ya lo tiene' : `${txt} <button type="button" class="btn btn-borde" data-a="regla"${dis}>Poner el precio de la regla</button>`}</p>`;
   }
   function anotar(o, art) {
     if (o.estado !== 'normal' || huella(o) !== o.orig) cambios.set(o.id, o); else cambios.delete(o.id);
@@ -345,7 +387,7 @@
     const q = L.norm($('#buscar-nuevo').value).trim();
     if (q.length < 2) { $('#cuenta-agregar').textContent = `Escribe la marca o el nombre: hay ${indice.length.toLocaleString('es-MX')} perfumes para elegir, de los más conocidos a los menos.`; $('#resultados').innerHTML = ''; return; }
     const porId = new Map(items.map((o) => [o.id, o]));
-    const hall = indice.filter((x) => coincideTexto(q, x.texto)), lista = hall.slice(0, 30);
+    const hall = indice.filter((x) => coincideTexto(q, x.texto + ' ' + x.id)), lista = hall.slice(0, 30);
     $('#cuenta-agregar').textContent = hall.length ? `${hall.length} encontrado${hall.length === 1 ? '' : 's'}` + (hall.length > 30 ? ' · se ven los 30 más conocidos; escribe más para afinar' : '') : 'Ninguno coincide. Prueba solo con la marca o con una palabra del nombre.';
     $('#resultados').innerHTML = lista.map((x) => {
       const ya = porId.get(x.id);
@@ -354,7 +396,7 @@
         : ya.vis ? `<span class="ya">${ya.estado === 'nuevo' ? 'Agregado (falta guardar)' : 'Ya está en la tienda'}</span>`
         : `<button type="button" class="btn btn-borde" data-restaurar="${x.id}"${permiso ? '' : ' disabled'}>Está archivado: restaurar</button>`;
       return `<article class="item resultado"><h2>${esc(x.nombre)}<small>${esc(x.marca)} · ${GENERO[x.genero] || 'unisex'}${x.anio ? ' · ' + x.anio : ''}</small></h2>
-        <p class="nota-item">Sugerido: ${esc(L.dinero(x.sin, C))} sin caja · ${esc(L.dinero(x.con, C))} con caja · ${[...x.ep].map((e) => EPOCA[e]).filter(Boolean).join(', ') || 'sin época'}</p>${estado}</article>`;
+        <p class="nota-item">${ya && ya.estado !== 'quitar' && L.pesos(ya.con) > 0 ? `En tu lista: ${esc(L.dinero(L.pesos(ya.sin), C))} sin caja · ${esc(L.dinero(L.pesos(ya.con), C))} con caja` : `Precio de la regla: ${esc(L.dinero(x.sin, C))} sin caja · ${esc(L.dinero(x.con, C))} con caja`} · ${[...x.ep].map((e) => EPOCA[e]).filter(Boolean).join(', ') || 'sin época'}</p>${estado}</article>`;
     }).join('');
   }
   function agregar(id) {
@@ -385,7 +427,7 @@
     if (c === 'sin' || c === 'con') { o[c] = e.target.value.trim(); e.target.classList.toggle('mal', !valido(o[c])); }
     if (c === 'disp') o.disp = e.target.value;
     if (c === 'ml') { o.ml = e.target.value.replace(/[^0-9]/g, ''); e.target.classList.toggle('mal', !mlValido(o.ml)); }
-    if (c === 'sin' || c === 'con') { const ref = art.querySelector('.ref'); if (ref) ref.outerHTML = refHtml(o); }   // el % se recalcula al teclear
+    if (c === 'sin' || c === 'con') { const ref = art.querySelector('.ref'); if (ref) ref.outerHTML = refHtml(o); const rr = art.querySelector('.regla-rapida'); if (rr) rr.outerHTML = reglaRapida(o, ''); }   // el % se recalcula al teclear
     anotar(o, art);
   });
   // Perfume sin foto (p. ej. recién agregado): se quita el hueco en vez de mostrar la imagen rota.
@@ -395,6 +437,13 @@
     if (ac) {
       const o = items.find((x) => x.id === ac.closest('.item').dataset.id); if (!o) return;
       const a = ac.dataset.a;
+      if (a === 'regla') {
+        const d = diag(o); if (d.regla === 'sinregla') return;
+        o.con = String(d.rCon); o.sin = String(d.rSin); anotar(o);
+        ac.closest('.item').outerHTML = fila(o);
+        aviso(`«${o.nombre}»: puesto el precio de la regla (${L.dinero(d.rCon, C)} con caja, ${L.dinero(d.rSin, C)} sin caja). Se aplica al pulsar Guardar.`, 'ok');
+        return;
+      }
       if (a === 'archivar') { o.vis = false; aviso(`«${o.nombre}» se archivará al guardar: deja de verse en la tienda y queda en «Archivados» con sus precios.`, 'info'); }
       if (a === 'restaurar') { o.vis = true; aviso(`«${o.nombre}» vuelve a la tienda al guardar.`, 'info'); }
       if (a === 'quitar') {
@@ -418,6 +467,12 @@
   $('#solo-cambios').addEventListener('change', () => { mostrar = POR_PAGINA; pintar(); });
   document.querySelectorAll('.filtros select').forEach((s) => s.addEventListener('change', () => { mostrar = POR_PAGINA; pintar(); }));
   $('#ver-mas').addEventListener('click', () => { mostrar += POR_PAGINA; pintar(); });
+  ['#f-desde', '#f-hasta'].forEach((s) => $(s).addEventListener('input', () => { mostrar = POR_PAGINA; pintar(); }));
+  $('#limpiar-filtros').addEventListener('click', () => {
+    $('#buscar').value = ''; $('#solo-cambios').checked = false; $('#f-desde').value = ''; $('#f-hasta').value = '';
+    document.querySelectorAll('.filtros select').forEach((s) => { s.value = ''; });
+    mostrar = POR_PAGINA; pintar();
+  });
 
   // ── Guardar: se baja la versión más reciente, se le aplican SOLO las filas cambiadas y se sube ──
   // Así no se pisa lo que se haya publicado desde la computadora mientras tanto.

@@ -66,7 +66,7 @@ let n = 0; const ok = (c, m) => { assert.ok(c, m); n++; };
   ok((await D.perfumes()).some((p) => p.nombre === 'Prueba' && p.stock === 2 && p.precio === 10), 'alta de perfume');
 
   // cada #id que usa el código existe en su página
-  for (const [js, html] of [['tienda.js', 'index.html'], ['admin.js', 'admin.html']]) {
+  for (const [js, html] of [['tienda.js', 'index.html'], ['admin.js', 'admin.html'], ['precios.js', 'precios.html']]) {
     const codigo = fs.readFileSync(__dirname + '/' + js, 'utf8'), pagina = fs.readFileSync(__dirname + '/' + html, 'utf8');
     const ids = [...codigo.matchAll(/\$\('#([\w-]+)/g)].map((m) => m[1]);
     const faltan = [...new Set(ids)].filter((id) => !pagina.includes(`id="${id}"`) && !codigo.includes(`id="${id}"`));
@@ -169,6 +169,15 @@ ${p0.id},si
     'un pedido de 3 perfumes (con y sin caja mezclados) lleva 15 % y cuadra');
   const html = fs.readFileSync(__dirname + '/index.html', 'utf8');
   ok(html.includes('id="aviso-promo"') && html.includes('id="promo-carrito"'), 'la tienda tiene el aviso de la promoción y su renglón en el carrito');
-  ok(!/500\s*perfumes/i.test(html) && !/>500</.test(html), 'la página ya no dice «500 perfumes»');
+  ok(!/\b500\s*perfumes/i.test(html) && !/>500</.test(html), 'la página ya no dice «500 perfumes»');
+  // 30-nov: el «precio de la regla» del editor (precios.js) da lo mismo que datos/calcular_precios.py (valores sacados
+  // de cp.precios: 990 es el mínimo, 7.000 o más el máximo, 2.890 es CH l'Eau).
+  {
+    const src = fs.readFileSync(__dirname + '/precios.js', 'utf8');
+    const trozo = [/const redondear[^\r\n]*/, /const REGLA[^\r\n]*/, /const precioRegla[\s\S]*?\r?\n  };/].map((re) => src.match(re)[0]).join('\n');
+    const f = new Function(trozo + 'return (r) => [precioRegla(r, REGLA.caja), precioRegla(r, REGLA.sin)];')();
+    for (const [r, c, s] of [[500, 700, 550], [990, 700, 550], [1000, 700, 550], [1730, 1150, 650], [2512, 1600, 900], [2890, 1800, 1000], [4321, 2400, 1350], [6999, 3150, 1750], [7000, 3150, 1750], [12000, 3150, 1750]])
+      ok(JSON.stringify(f(r)) === JSON.stringify([c, s]), `regla del editor en ${r}: ${f(r)} y debía ${c}/${s}`);
+  }
   console.log(`TODAS OK (${n} comprobaciones)`);
 })().catch((e) => { console.error('FALLA:', e.message); process.exit(1); });

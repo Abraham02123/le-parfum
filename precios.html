@@ -7,7 +7,7 @@
   <meta name="theme-color" content="#FBFAF8">
   <title>Precios · Le Parfum</title>
   <link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'%3E%3Crect x='11' y='3' width='10' height='6' rx='1.5' fill='%234A2340'/%3E%3Crect x='6' y='10' width='20' height='19' rx='5' fill='%23B97A2B'/%3E%3C/svg%3E">
-  <link rel="stylesheet" href="estilos.css?v=03e1ae69">
+  <link rel="stylesheet" href="estilos.css?v=30d16303">
   <style>
     /* Editor de precios para el celular (27-nov): una columna, controles grandes, el botón de guardar siempre a mano. */
     body { padding-bottom: 96px; }
@@ -30,6 +30,11 @@
     .cuenta { color: var(--suave); font-size: 14px; margin: 4px 0 12px; }
     .filtros { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 8px 10px; margin: 6px 0 8px; }
     .filtros label { font-size: 12px; color: var(--suave); display: flex; flex-direction: column; gap: 3px; }
+    .filtros input { width: 100%; min-width: 0; box-sizing: border-box; padding: 9px; border: 1px solid var(--linea); border-radius: var(--r); background: var(--blanco); font-size: 15px; color: var(--tinta); }
+    .filtros .rango { display: grid; grid-template-columns: 1fr 1fr; gap: 8px; }
+    .buscar .limpiar { padding: 9px 12px; font-size: 14px; }
+    .regla-rapida { font-size: 13px; color: var(--suave); margin: 10px 0 0; display: flex; gap: 8px; align-items: center; flex-wrap: wrap; }
+    .regla-rapida .btn { padding: 7px 12px; font-size: 13px; }
     .filtros select { width: 100%; min-width: 0; padding: 9px; border: 1px solid var(--linea); border-radius: var(--r); background: var(--blanco); font-size: 15px; color: var(--tinta); }
     .marcas { display: flex; flex-wrap: wrap; gap: 5px; margin: 0 0 6px; }
     .marca { font-size: 12px; padding: 3px 8px; border-radius: 999px; background: var(--papel); border: 1px solid var(--linea); color: var(--suave); }
@@ -121,10 +126,30 @@
 
     <section id="vista-lista">
       <div class="buscar">
-        <input type="search" id="buscar" placeholder="Buscar por marca o nombre" aria-label="Buscar por marca o nombre">
+        <input type="search" id="buscar" placeholder="Buscar por marca, nombre o número" aria-label="Buscar por marca, nombre o número">
         <label><input type="checkbox" id="solo-cambios"> Solo los que cambié</label>
+        <button type="button" class="btn btn-borde limpiar" id="limpiar-filtros">Limpiar filtros</button>
       </div>
       <div class="filtros" aria-label="Filtros para revisar precios">
+        <label>Marca
+          <select id="f-marca"><option value="">Todas</option></select></label>
+        <label>Disponible
+          <select id="f-disp">
+            <option value="">Todos</option>
+            <option value="con_caja">Con caja</option>
+            <option value="sin_caja">Sin caja</option>
+            <option value="ambas">Con y sin caja</option>
+            <option value="no">No disponible</option>
+          </select></label>
+        <label>Frente al precio de la regla
+          <select id="f-regla">
+            <option value="">Todos</option>
+            <option value="igual">Ya tiene el precio de la regla</option>
+            <option value="distinto">Precio distinto de la regla (puesto a mano)</option>
+            <option value="sinregla">Sin referencia para calcular la regla</option>
+          </select></label>
+        <div class="rango"><label>Con caja desde ($)<input id="f-desde" type="number" inputmode="numeric" min="0" step="50" placeholder="0"></label>
+          <label>hasta ($)<input id="f-hasta" type="number" inputmode="numeric" min="0" step="50" placeholder="sin tope"></label></div>
         <label>Revisar
           <select id="f-fuente">
             <option value="">Todos</option>
@@ -171,6 +196,8 @@
             <option value="pct">Tu precio más bajo frente a Liverpool primero</option>
             <option value="prom">Promedio más caro primero</option>
             <option value="con">Precio con caja más caro primero</option>
+            <option value="barato">Precio con caja más barato primero</option>
+            <option value="az">Marca y nombre (A-Z)</option>
           </select></label>
       </div>
       <p class="cuenta" id="cuenta">Cargando…</p>
@@ -190,6 +217,6 @@
 
   <script src="config.js?v=e5dabd38"></script>
   <script src="logica.js?v=1fa24025"></script>
-  <script src="precios.js?v=e7017db2"></script>
+  <script src="precios.js?v=2e92f271"></script>
 </body>
 </html>

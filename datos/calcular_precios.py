@@ -224,6 +224,36 @@ def pct_txt(f):
     return f'{float(f):.4f}'.rstrip('0').rstrip('.').replace('.', ',')
 
 
+def estimador_por_marca(ruta_csv):
+    """Referencia estimada de un perfume SIN Liverpool ni otra tienda: la MISMA cuenta que hace main() (promedio de los
+    Liverpool y de las otras tiendas de su marca en precios.csv, mezclado MEZCLA veces con la mediana de todos).
+    30-nov 17:30: la usa armar_catalogo.py para que el buscador («Agregar» en precios.html) traiga ya el precio de la
+    regla y no el escalón viejo. Comprobada contra main() con perfumes de prueba (Versace, Lattafa, Creed y una marca
+    sin ninguno): misma referencia y mismo precio."""
+    otras = {}
+    if USAR_OTRAS_TIENDAS and (AQUI / 'precio_otras_tiendas.csv').exists():
+        for r in csv.DictReader((AQUI / 'precio_otras_tiendas.csv').read_text(encoding='utf-8-sig').splitlines()):
+            if (r.get('precio_otra') or '').strip():
+                otras[r['id'].strip()] = int(float(r['precio_otra']))
+    if USAR_LISTA_131 and (AQUI / 'precio_lista_131_marcas.csv').exists():
+        for r in csv.DictReader((AQUI / 'precio_lista_131_marcas.csv').read_text(encoding='utf-8-sig').splitlines()):
+            if r['tipo'].strip() == 'real' and r['id'].strip() not in otras:
+                otras[r['id'].strip()] = int(round(float(r['precio'])))
+    pm = {}
+    for r in csv.DictReader(Path(ruta_csv).read_text(encoding='utf-8-sig').splitlines()):
+        i, m = (r.get('id') or '').strip(), (r.get('marca') or '').strip().lower()
+        if (r.get('precio liverpool') or '').strip():
+            pm.setdefault(m, []).append(F(r['precio liverpool']))
+        elif MARCA_CON_OTRAS and i in otras:
+            pm.setdefault(m, []).append(F(otras[i]))
+    todas = sorted(x for v in pm.values() for x in v)
+    mediana = todas[len(todas) // 2] if todas else PISO
+    def estimar(marca):
+        v = pm.get(str(marca).strip().lower(), [])
+        return (sum(v, F(0)) + MEZCLA * mediana) / (len(v) + MEZCLA)
+    return estimar, otras
+
+
 def main():
     sys.stdout.reconfigure(encoding="utf-8")   # la consola de Windows (cp1252) no imprime «→» y con -I se ignora PYTHONIOENCODING
     probar = '--probar' in sys.argv

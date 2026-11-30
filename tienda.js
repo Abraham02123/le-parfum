@@ -212,6 +212,10 @@
     const subtotal = ls.reduce((s, l) => s + l.cantidad * L.precioDe(l.p, l.caja), 0);
     const promo = L.promoVigente(C), d = L.descuentoPromo(n, subtotal, promo), total = d.total;
     pintarPromoCarrito(n, subtotal, d);
+    // 30-nov 18:00 (dueño: «enseñándole al cliente el precio que pagará… y agregando lo que se ahorra y el porcentaje»):
+    // también junto al total del paso de pedido.
+    const ah = $('#ahorro-pedido');
+    if (ah) { ah.hidden = !d.pct; ah.textContent = d.pct ? `Te ahorras ${dinero(d.monto)} (${d.pct} % de descuento por llevar ${n} perfumes)` : ''; }
     $('#lineas-carrito').innerHTML = ls.length ? ls.map((l) => {
       const ya = L.hay(l.p, l.caja);
       return `<li class="linea"><div class="linea-foto">${imagen(l.p)}</div><div class="linea-texto"><b>${esc(l.p.nombre)}</b><small>${esc(l.p.marca)} · <span class="linea-caja">${l.caja === 'con' ? 'Con caja' : 'Sin caja'}</span></small>
@@ -235,10 +239,18 @@
     if (est === 'no' || !n) { caja.hidden = true; return; }
     const sig = P.escalones.filter(([m, p]) => m > n && p > d.pct).sort((a, b) => a[0] - b[0])[0];
     const falta = sig && `Agrega ${sig[0] - n} perfume${sig[0] - n === 1 ? '' : 's'} más y tu descuento sube al ${sig[1]} %.`;
+    // Antes del 1-dic (anunciada) no se descuenta, pero se le enseña al cliente cuánto pagaría y cuánto se ahorraría
+    // con lo que ya lleva (30-nov 18:00). Desde el 1-dic (vigente): subtotal, descuento, «te ahorras» y el total abajo.
+    const prev = est === 'anunciada' ? L.descuentoPromo(n, subtotal, P) : null;
+    const falta2 = prev && P.escalones.filter(([m, p]) => m > n && p > prev.pct).sort((a, b) => a[0] - b[0])[0];
     caja.innerHTML = est === 'anunciada'
-      ? `<span class="promo-nota">${esc(P.nombre)}: del 1 al 31 de diciembre, ${P.escalones.map(([m, p]) => `${m} perfumes ${p} %`).join(' · ')}.</span>`
+      ? (prev.pct
+        ? `<span class="promo-nota">${esc(P.nombre)}, del 1 al 31 de diciembre: con estos ${n} perfumes pagarás <b>${dinero(prev.total)}</b> en vez de ${dinero(subtotal)}. Te ahorras <b>${dinero(prev.monto)}</b> (${prev.pct} % de descuento).</span>`
+        : `<span class="promo-nota">${esc(P.nombre)}: del 1 al 31 de diciembre, ${P.escalones.map(([m, p]) => `${m} perfumes ${p} %`).join(' · ')}.</span>`)
+        + (falta2 ? `<span class="promo-nota">Agrega ${falta2[0] - n} perfume${falta2[0] - n === 1 ? '' : 's'} más y tu descuento sube al ${falta2[1]} %.</span>` : '')
       : (d.pct ? `<span class="promo-fila"><span>Subtotal</span><span>${dinero(subtotal)}</span></span>
-          <span class="promo-fila promo-ahorro"><span>${esc(P.nombre)} · ${d.pct} %</span><span>−${dinero(d.monto)}</span></span>` : '')
+          <span class="promo-fila promo-ahorro"><span>${esc(P.nombre)} · ${d.pct} % de descuento</span><span>−${dinero(d.monto)}</span></span>
+          <span class="promo-fila promo-ahorro promo-te-ahorras"><span>Te ahorras</span><span>${dinero(d.monto)} (${d.pct} %)</span></span>` : '')
         + (falta ? `<span class="promo-nota">${falta}</span>` : '');
     caja.hidden = !caja.innerHTML.trim();
   }
@@ -263,7 +275,8 @@
     // Sin el código del pedido (27-nov: «quita el código como este: (W2OK0O) en el mensaje»).
     // Con la promoción (30-nov) el mensaje dice el subtotal, cuánto se descontó y el total ya rebajado.
     const promo = r.descuento > 0 ? [`Subtotal: ${dinero(r.subtotal)}`, `${(C.promo && C.promo.nombre) || 'Descuento'} (${r.pct} %): −${dinero(r.descuento)}`] : [];
-    return ['Hola, quiero hacer este pedido:', ...lin, ...promo, `Total: ${dinero(r.total)}`, ...(extra.length ? ['', ...extra] : [])].join('\n').trim();
+    const ahorro = r.descuento > 0 ? [`Me ahorro: ${dinero(r.descuento)} (${r.pct} % de descuento)`] : [];
+    return ['Hola, quiero hacer este pedido:', ...lin, ...promo, `Total: ${dinero(r.total)}`, ...ahorro, ...(extra.length ? ['', ...extra] : [])].join('\n').trim();
   }
   async function confirmar(e) {
     e.preventDefault();
@@ -277,7 +290,7 @@
       cerrar('#capa-pedido');
       if (D.modo === 'whatsapp') {
         $('#titulo-listo').textContent = 'Falta un paso: envíalo';
-        $('#texto-listo').textContent = `Pulsa el botón y se abrirá WhatsApp con tu pedido ya escrito. Solo tienes que enviarlo; ahí te pedimos la dirección y acordamos la entrega y el pago. Total ${dinero(r.total)}${r.descuento > 0 ? `, ya con el ${r.pct} % de descuento de la ${(C.promo && C.promo.nombre || 'promoción').toLowerCase()}` : ''}.${enc ? ` Lo que no está disponible ahora te lo conseguimos en 2 días a 1 semana.` : ''} Tu carrito se queda guardado por si quieres cambiar algo o volver a enviarlo.`;
+        $('#texto-listo').textContent = `Pulsa el botón y se abrirá WhatsApp con tu pedido ya escrito. Solo tienes que enviarlo; ahí te pedimos la dirección y acordamos la entrega y el pago. Total ${dinero(r.total)}${r.descuento > 0 ? `, ya con el ${r.pct} % de descuento de la ${(C.promo && C.promo.nombre || 'promoción').toLowerCase()} (te ahorras ${dinero(r.descuento)})` : ''}.${enc ? ` Lo que no está disponible ahora te lo conseguimos en 2 días a 1 semana.` : ''} Tu carrito se queda guardado por si quieres cambiar algo o volver a enviarlo.`;
       } else {
         $('#titulo-listo').textContent = '¡Pedido recibido!';
         $('#texto-listo').textContent = `Tu pedido #${r.id} por ${dinero(r.total)} quedó registrado. Te contactaremos para coordinar la entrega y el pago.${enc ? ` ${enc} ${enc === 1 ? 'unidad va' : 'unidades van'} por encargo: te avisamos el plazo.` : ''}`;
