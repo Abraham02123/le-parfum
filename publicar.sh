@@ -59,6 +59,7 @@ node versionar.js
 # 30-nov: la imagen cambia sola con la promoción (imagen_compartir.sh) y ya no dice «500 perfumes».
 . ./imagen_compartir.sh
 sed -i -E "s#<meta property=\"og:image\" content=\"[^\"]*\">#<meta property=\"og:image\" content=\"${URL}img/$(imagen_compartir)\">#" index.html
+sed -i -E "s#<meta property=\"og:description\" content=\"[^\"]*\">#<meta property=\"og:description\" content=\"$(texto_compartir)\">#" index.html
 grep -q 'og:url' index.html || sed -i "s#<meta property=\"og:type\" content=\"website\">#&\n  <meta property=\"og:url\" content=\"${URL}\">#" index.html
 
 # El repositorio es público: ningún commit puede llevar un correo personal (cualquiera lo leería en GitHub).

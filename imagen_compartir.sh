@@ -15,3 +15,11 @@ imagen_compartir() {
     echo compartir_fragancias.jpg
   fi
 }
+# El texto bajo la imagen al compartir cambia en las mismas fechas que la imagen (30-nov), así no se contradicen.
+texto_compartir() {
+  if [ "$(imagen_compartir)" = compartir_diciembre.jpg ]; then
+    echo "Promoción de diciembre: 10 % de descuento al llevar 2 perfumes, 15 % al llevar 3 y 20 % al llevar 4 o más. Originales árabes, de diseñador y de nicho; pagas al recibir."
+  else
+    echo "Perfumes originales árabes, de diseñador y de nicho. Pide por WhatsApp y paga al recibir."
+  fi
+}
