@@ -83,7 +83,7 @@ mira que llega completo. Comparte el enlace por WhatsApp a alguien: debe salir l
 
 ## Paso 4 · Tus precios, disponibilidad y épocas, desde el celular — 10 minutos una vez
 
-Desde el 29-nov cada perfume tiene precio sin caja (50 %, de 550 a 1.750) y con caja (85 %, de 700 a 3.500; ver LEEME) del precio al que se compra en
+Desde el 29-nov cada perfume tiene precio sin caja (45 % → 25 %, de 550 a 1.750) y con caja (75 % → 50 %, de 700 a 3.500; sin Amazon, el % de venta de su gama; ver LEEME) del precio al que se compra en
 general (65 % Liverpool + 35 % Amazon; Palacio de Hierro descartado porque bloquea; columna «precio promedio»), mayor el
 descuento cuanto más caro es el perfume (el máximo 3.500 / 1.750 llega en 7.000 pesos; mínimo 700 / 550, el doble del costo), redondeado de 50 en
 50 (si faltan 20 pesos o menos se sube), y

@@ -110,12 +110,14 @@ como CSV → **Subir hoja corregida**. Antes de aplicar dice cuántos cambian y 
   MISMO tamaño (el de Liverpool; si no, 100 ml). No entran: Palacio de Hierro (descartado 29-nov 13:20, responde
   «prohibido» a los programas; `precio_palacio.py` queda guardado), tienda oficial, Mercado Libre, Walmart, Sam's
   (bloquean) y Google Shopping (exige JavaScript, no trae precios en la página).
-  Regla del 29-nov 18:15 (costo 350 con caja, 280 sin caja): con caja = el 85 % de ese precio, pero desde ~2.900 sube solo
-  250 pesos por cada 1.000 hasta 3.500 en 7.000; sin caja = el 50 %, pero desde ~2.300 sube solo 125 por cada 1.000 hasta
-  1.750 en 7.000. Nunca menos de 700 / 550 (el doble del costo) ni más de 3.500 / 1.750. Meta, no regla: en promedio 6× el
-  costo con caja y 4× sin caja (medido al fijarla: 5,99× y 3,98× en los 187 visibles). Sin ninguna tienda, el precio sale
-  de la «referencia estimada»: promedio de su marca mezclado con la mediana general (columnas `referencia estimada` y
-  `estimado de`). Antes: con caja 75 %→40 % y sin caja 45 %→25 %, sin mínimo ni máximo en pesos. Redondeo de 50 en 50: si faltan
+  Regla del 29-nov 18:52 (corrige la de 18:15; costo 350 con caja, 280 sin caja). Base: con caja 75 % de ese precio en 1.000
+  o menos, bajando parejo hasta 50 % en 7.000; sin caja 45 % → 25 %. Nunca menos de 700 / 550 (el doble del costo) ni más
+  de 3.500 / 1.750 (lo que da 7.000). Sin Amazon (o con Amazon descartado por valer menos de la mitad que Liverpool): no se
+  promedia; se toma el porcentaje de VENTA de su gama (gama = precio en Liverpool: hasta 2.000, 2.001-4.000, 4.001+), que
+  sale de los perfumes con las dos tiendas: precio nuestro ÷ Liverpool, promediado (columnas `factor gama` con caja y
+  `factor gama sin caja`); precio = Liverpool × ese %. Meta, no regla: en promedio 6× el costo con caja y 4× sin caja.
+  Sin ninguna tienda: «referencia estimada» = promedio de su marca mezclado con la mediana general (columnas `referencia estimada` y
+  `estimado de`), × el % de venta de su gama. Antes (18:15): 85 %/+250 y 50 %/+125 por cada 1.000; antes aún: 75 %→40 % desde 6.500. Redondeo de 50 en 50: si faltan
   20 pesos o menos para el siguiente múltiplo se sube, si no se baja (1.680 → 1.700; 1.670 → 1.650). Cuentas
   exactas con fracciones en `datos/calcular_precios.py`, que escribe en `precios.csv` los dos precios, `ml`,
   `precio promedio`, los dos porcentajes y el precio de cada tienda (`precio liverpool`, `precio palacio`,
