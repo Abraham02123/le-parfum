@@ -130,17 +130,15 @@
             <option value="">Todos</option>
             <option value="revisar">Todo lo que conviene revisar</option>
             <option value="lejos">No sigue la regla (precio fuera de lo calculado)</option>
-            <option value="soloamz">Solo Amazon (ninguna tienda departamental)</option>
+            <option value="soloamz">Liverpool no lo tiene, Amazon sí (estimado)</option>
             <option value="estimado">Precio estimado (ninguna tienda lo tiene)</option>
             <option value="sinmarca">Estimado sin datos de su marca</option>
             <option value="arriba">El mínimo queda arriba del precio de la tienda</option>
             <option value="sinref">Sin precio de referencia</option>
             <option value="estuche">Liverpool solo en estuche de regalo</option>
             <option value="otro">Precio de otro vendedor dentro de Liverpool</option>
-            <option value="amzcara">Amazon más caro que Liverpool (se topa)</option>
-            <option value="descartado">Amazon a menos de la mitad (no cuenta)</option>
-            <option value="dos">Liverpool y Amazon</option>
-            <option value="gama">Solo Liverpool (con % de su gama)</option>
+            <option value="amzcara">Amazon más caro que Liverpool (solo dato)</option>
+            <option value="liverpool">Con precio de Liverpool (100 % Liverpool)</option>
           </select></label>
         <label>Gama (precio Liverpool)
           <select id="f-gama">
@@ -149,7 +147,7 @@
             <option value="2.001 a 4.000">2.001 a 4.000</option>
             <option value="4.001 o más">4.001 o más</option>
           </select></label>
-        <label>Amazon frente a Liverpool
+        <label>Amazon frente a Liverpool (solo dato)
           <select id="f-razon">
             <option value="">Todos</option>
             <option value="m50">Menos del 50 %</option>
@@ -157,7 +155,7 @@
             <option value="90a100">Del 90 al 100 %</option>
             <option value="mas">Amazon más caro</option>
           </select></label>
-        <label>Tu precio con caja frente al promedio
+        <label>Tu precio con caja frente a Liverpool
           <select id="f-pct">
             <option value="">Todos</option>
             <option value="m45">Menos del 45 %</option>
@@ -169,7 +167,7 @@
             <option value="">Como en el archivo</option>
             <option value="dif">Más lejos de la regla primero</option>
             <option value="razon">Amazon más barato frente a Liverpool primero</option>
-            <option value="pct">Tu precio más bajo frente al promedio primero</option>
+            <option value="pct">Tu precio más bajo frente a Liverpool primero</option>
             <option value="prom">Promedio más caro primero</option>
             <option value="con">Precio con caja más caro primero</option>
           </select></label>
@@ -191,6 +189,6 @@
 
   <script src="config.js?v=4b5f1b45"></script>
   <script src="logica.js?v=524c54dd"></script>
-  <script src="precios.js?v=f019513b"></script>
+  <script src="precios.js?v=d0dc6911"></script>
 </body>
 </html>

@@ -78,6 +78,17 @@ MIN_GAMA = 15
 # (la mediana del precio Liverpool de sus perfumes con las dos tiendas) y entre anclas cambia parejo; por debajo de la
 # primera y por encima de la última queda fijo. Para volver al % fijo por gama: SUAVIZAR_GAMAS = False.
 SUAVIZAR_GAMAS = True
+# 29-nov 19:40, orden del dueño: «mejor solo precio Liverpool (ignora lo de amazon, pero dejalo como info para futuros
+# cambios y dejalo en la pagina el costo de amazon, pero que el calculo no se base en eso, es el 100% liverpool, y
+# precio de venta el que acordamos 50 -75 y el de sin caja [45 → 25]». Con SOLO_LIVERPOOL = True:
+#   - con Liverpool: precio = regla base (75→50 % con caja, 45→25 % sin caja, de 1.000 a 7.000) sobre Liverpool tal cual.
+#     Ni peso de Amazon ni % de gama: las gamas quedan sin usar (FACTOR_GAMA/SUAVIZAR_GAMAS no se aplican).
+#   - Amazon se sigue guardando en «precio amazon» y la página lo muestra, pero NO entra en la cuenta.
+#   - sin Liverpool (solo Amazon o ninguna tienda): precio estimado = promedio de Liverpool de su marca (mezclado con la
+#     mediana general) con la regla base encima.
+# Para volver a la lógica anterior (Amazon ponderado + gamas): SOLO_LIVERPOOL = False.
+# Copia previa: D:/tienda-copias/calcular_precios_20261129_1941_antes_solo_liverpool.py
+SOLO_LIVERPOOL = True
 ANCLA_SIN_DATOS = {'hasta 2.000': 1500, '2.001 a 4.000': 3000, '4.001 o más': 5500}
 GAMAS = [(2000, 'hasta 2.000'), (4000, '2.001 a 4.000'), (None, '4.001 o más')]
 
@@ -297,10 +308,13 @@ def main():
     def final(i):
         ref, ml, l, pa, a, peso = tienda[i]
         return F(l) if l else ref
+    def sin_liverpool(i):
+        """SOLO_LIVERPOOL: un perfume sin precio de Liverpool se estima por su marca (Amazon solo queda como dato)."""
+        return i not in tienda or (SOLO_LIVERPOOL and not tienda[i][2])
     por_marca = {}
     for f in filas[1:]:
         i = f[k['id']].strip() if len(f) > k['id'] else ''
-        if i in tienda:
+        if not sin_liverpool(i) if SOLO_LIVERPOOL else i in tienda:
             por_marca.setdefault(f[k['marca']].strip().lower(), []).append(final(i))
     todas = sorted(x for v in por_marca.values() for x in v)
     mediana = todas[len(todas) // 2] if todas else PISO
@@ -313,7 +327,7 @@ def main():
             continue
         f += [''] * (len(cab) - len(f))
         i = f[k['id']].strip()
-        if i not in tienda:
+        if sin_liverpool(i):
             sin_precio.append(f"{i} {f[k['marca']]} {f[k['nombre']]}")
             if not f[k['ml']].strip():
                 f[k['ml']] = '100'
@@ -321,7 +335,7 @@ def main():
             # viejos para que la página lo muestre en ámbar («sin referencia») en vez de un promedio que ya no vale.
             # El precio de venta queda como estaba: lo revisa el dueño a mano.
             if f[k['precio promedio']].strip():
-                perdidos.append(f"{i} {f[k['marca']]} {f[k['nombre']]} · visible {f[k['visible']]} · con caja {f[k['con caja']]} · promedio viejo {f[k['precio promedio']]}")
+                if i not in tienda: perdidos.append(f"{i} {f[k['marca']]} {f[k['nombre']]} · visible {f[k['visible']]} · con caja {f[k['con caja']]} · promedio viejo {f[k['precio promedio']]}")
             for c in ('precio promedio', 'precio liverpool', 'precio amazon', 'peso amazon', 'porcentaje con caja', 'porcentaje sin caja', 'factor gama', 'factor gama sin caja', 'ancla gama', 'liverpool estuche', 'url liverpool', 'vendedor liverpool'):
                 f[k[c]] = ''
             # 29-nov 18:15 (orden del dueño: «busques promediar para llenar los huecos que faltan»): antes el precio quedaba
@@ -330,9 +344,15 @@ def main():
             # 18:52: la estimación es un precio «de tienda» (promedio de su marca); encima va el % de venta de su gama,
             # igual que un perfume con Liverpool solo (orden: «para los que les falta info, te basas del porcentaje
             # del promedio que se le baja a la gama»).
+            if i in tienda:   # solo Amazon: su precio se deja a la vista como dato, no entra en la cuenta (19:40)
+                f[k['precio amazon']] = str(tienda[i][4] or '')
+                f[k['ml']] = str(tienda[i][1])
             est, n = estimar(f[k['marca']])
-            con, sin = por_gama(est)
-            pc, ps = F(con * 100) / est, F(sin * 100) / est
+            if SOLO_LIVERPOOL:
+                con, sin, pc, ps = precios(est, pmin)
+            else:
+                con, sin = por_gama(est)
+                pc, ps = F(con * 100) / est, F(sin * 100) / est
             antes = (f[k['sin caja']], f[k['con caja']])
             f[k['sin caja']], f[k['con caja']] = str(sin), str(con)
             f[k['porcentaje con caja']], f[k['porcentaje sin caja']] = pct_txt(pc), pct_txt(ps)
@@ -344,15 +364,19 @@ def main():
             continue
         f[k['referencia estimada']] = f[k['estimado de']] = ''
         ref, ml, l, pa, a, peso = tienda[i]
-        f[k['factor gama']] = pct_txt(factor_con[gama(l)] * 100) if l else ''
-        f[k['factor gama sin caja']] = pct_txt(factor_sin[gama(l)] * 100) if l else ''
-        f[k['ancla gama']] = str(round(float(ancla[gama(l)]))) if l else ''
+        usa_gama = l and not SOLO_LIVERPOOL
+        f[k['factor gama']] = pct_txt(factor_con[gama(l)] * 100) if usa_gama else ''
+        f[k['factor gama sin caja']] = pct_txt(factor_sin[gama(l)] * 100) if usa_gama else ''
+        f[k['ancla gama']] = str(round(float(ancla[gama(l)]))) if usa_gama else ''
         il = info_liv.get(i, {}) if l else {}
         f[k['liverpool estuche']] = 'si' if 'estuche' in (il.get('duda') or '') else ''
         f[k['url liverpool']] = il.get('url') or ''
         # 29-nov 17:40: «otro» = el precio es de un vendedor de fuera dentro de la página de Liverpool, no de Liverpool.
         f[k['vendedor liverpool']] = 'otro' if (il.get('vende_liverpool') or '').strip() == 'no' else ''
-        if l and not (a and peso > 0):   # Liverpool sin Amazon que cuente → Liverpool × % de venta de su gama
+        if SOLO_LIVERPOOL:               # 19:40: 100 % Liverpool, regla base encima; Amazon solo como dato
+            p = F(l)
+            con, sin, pc, ps = precios(p, pmin)
+        elif l and not (a and peso > 0):   # Liverpool sin Amazon que cuente → Liverpool × % de venta de su gama
             p = F(l)
             con, sin = por_gama(l)
             pc, ps = F(con * 100) / p, F(sin * 100) / p
@@ -365,11 +389,12 @@ def main():
         f[k['ml']] = str(ml)
         f[k['precio promedio']] = str(round(float(p)))
         f[k['precio liverpool']], f[k['precio amazon']] = (str(x or '') for x in (l, a))
-        f[k['peso amazon']] = pct_txt(peso) if a else ''   # 0 = Amazon descartado por costar menos de la mitad
+        # 0 = Amazon descartado por costar menos de la mitad · con SOLO_LIVERPOOL vacío: Amazon no pesa nada
+        f[k['peso amazon']] = pct_txt(peso) if a and not SOLO_LIVERPOOL else ''
         f[k['porcentaje con caja']], f[k['porcentaje sin caja']] = pct_txt(pc), pct_txt(ps)
         if antes != (f[k['sin caja']], f[k['con caja']]):
             cambiados += 1
-            detalle.append(f"{i} {f[k['marca']]} {f[k['nombre']]} ({f[k['visible']]}) · con caja {antes[1]}→{con} · sin caja {antes[0]}→{sin} · liv {l or '-'} amz {a or '-'} peso amz {pct_txt(peso)}" + (f" · gama {gama(l)} × {pct_txt(factor_con[gama(l)] * 100)} / {pct_txt(factor_sin[gama(l)] * 100)} %" if l and not (a and peso > 0) else ''))
+            detalle.append(f"{i} {f[k['marca']]} {f[k['nombre']]} ({f[k['visible']]}) · con caja {antes[1]}→{con} · sin caja {antes[0]}→{sin} · liv {l or '-'} amz {a or '-'} peso amz {pct_txt(peso)}" + (f" · gama {gama(l)} × {pct_txt(factor_con[gama(l)] * 100)} / {pct_txt(factor_sin[gama(l)] * 100)} %" if l and not (a and peso > 0) and not SOLO_LIVERPOOL else ''))
 
     print(f'regla base: con caja {pct_txt(CAJA_ALTO)} %→{pct_txt(CAJA_BAJO)} %, sin caja {pct_txt(SUELTO_ALTO)} %→{pct_txt(SUELTO_BAJO)} % (de {PISO} a {DESDE_MAX}) · mínimo {MIN_CAJA}/{MIN_SUELTO} · máximo {MAX_CAJA}/{MAX_SUELTO}')
     print(f'sin tienda, estimados por su marca: {len(estimados)} (mediana general {round(float(mediana))}, mezcla {MEZCLA})')

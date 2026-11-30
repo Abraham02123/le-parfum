@@ -110,6 +110,12 @@ como CSV → **Subir hoja corregida**. Antes de aplicar dice cuántos cambian y 
   MISMO tamaño (el de Liverpool; si no, 100 ml). No entran: Palacio de Hierro (descartado 29-nov 13:20, responde
   «prohibido» a los programas; `precio_palacio.py` queda guardado), tienda oficial, Mercado Libre, Walmart, Sam's
   (bloquean) y Google Shopping (exige JavaScript, no trae precios en la página).
+  🔴 VIGENTE DESDE 29-nov 19:40 (orden del dueño: «mejor solo precio Liverpool… es el 100% liverpool»): la referencia es
+  SOLO Liverpool; Amazon se guarda en `precio amazon` y la página lo muestra como dato, pero NO entra en la cuenta
+  (`SOLO_LIVERPOOL = True` en `datos/calcular_precios.py`; en False vuelve todo lo de abajo: peso de Amazon y % por gama).
+  Precio = regla base sobre Liverpool (75→50 % con caja, 45→25 % sin caja, de 1.000 a 7.000; mín 700/550, máx 3.500/1.750).
+  Sin Liverpool (solo Amazon o ninguna tienda): promedio de Liverpool de su marca mezclado con la mediana general, con la
+  regla base encima. Lo que sigue describe la lógica ANTERIOR (apagada):
   Regla del 29-nov 18:52 (corrige la de 18:15; costo 350 con caja, 280 sin caja). Base: con caja 75 % de ese precio en 1.000
   o menos, bajando parejo hasta 50 % en 7.000; sin caja 45 % → 25 %. Nunca menos de 700 / 550 (el doble del costo) ni más
   de 3.500 / 1.750 (lo que da 7.000). Sin Amazon (o con Amazon descartado por valer menos de la mitad que Liverpool): no se
