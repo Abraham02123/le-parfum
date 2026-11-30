@@ -26,7 +26,7 @@
 #            Amazon que SÍ cuenta (peso > 0). Para cada uno, promedio ÷ Liverpool = cuánto queda frente a Liverpool.
 #     factor de la gama = la media de esos cocientes (exacta, en fracciones)
 #     a los que tienen Liverpool y NO tienen Amazon válido (no está, otro tamaño, o cuesta menos de la mitad):
-#            promedio = Liverpool × factor de su gama; encima van los porcentajes normales de con caja y sin caja.
+#            promedio = Liverpool × factor de su gama; encima va la regla de precio (CAJA_PCT / SUELTO_PCT, mínimo y máximo en pesos; 29-nov 18:15).
 #     una gama sin ningún perfume con las dos tiendas → factor 100 % (Liverpool solo, como antes).
 #   Antes (16:15) esos perfumes usaban Liverpool al 100 %. Para volver: FACTOR_GAMA = False.
 #   Columna «factor gama»: el factor de la gama de ese perfume (en todo el que tiene Liverpool); se APLICÓ si Amazon no
@@ -59,7 +59,7 @@ from pathlib import Path
 AQUI = Path(__file__).resolve().parent
 RAIZ = AQUI.parent
 # (TOPE único de 7.500 reemplazado el 29-nov 14:05 por TOPE_CAJA y TOPE_SUELTO)
-PISO = F(1000)    # de aquí para abajo 75 % / 45 % fijo
+PISO = F(1000)    # solo como respaldo de la mediana; la regla de precio ya no lo usa (29-nov 18:15)
 PASO = 50         # redondeo de 50 en 50
 SUBE = 20         # si faltan 20 o menos para el siguiente múltiplo, se sube
 AMZ_MAX, AMZ_MIN = F(35), F(25)          # peso de Amazon en % (29-nov 16:15)
@@ -79,15 +79,33 @@ def gama(liv):
 # 29-nov 14:05, sus palabras: «que comienze de caja de 75 hasta 40% pero que el rango de 40% sea a partir de 6500 y de ahi
 # estatico. y los de sin caja de 45 a 20 igual pero hasta 6000». Cada uno con su propio tope (antes los dos en 7.500;
 # 13:20 era con caja 45-70 y sin caja 20-45; antes 55-75 y 28-48).
-CAJA_MIN, CAJA_MAX, TOPE_CAJA = F(40), F(75), F(6500)
-SUELTO_MIN, SUELTO_MAX, TOPE_SUELTO = F(25), F(45), F(6000)
+# 29-nov 18:15, orden del dueño: «el costo de cada perfume es de 280 para los sueltos y 350 de caja. como regla minimo
+# tenemos que ganarle el doble … 550 el suelto (redondeando) y 700 de caja … no puede superar los 3500 de caja y suelto en
+# 1750 el mas caro (que son apartir de precios de 7,000)». Meta informativa (no regla): promedio 4× el costo sin caja
+# (1.120) y 6× con caja (2.100). Antes (14:05-18:15): con caja 75 %→40 % desde 6.500, sin caja 45 %→25 % desde 6.000,
+# sin mínimo ni máximo en pesos. Ahora, en pesos y siempre subiendo:
+#   con caja = lo menor entre el 85 % de la referencia y una recta que sube 250 pesos por cada 1.000 y llega a 3.500 en 7.000
+#   sin caja = lo menor entre el 50 % de la referencia y una recta que sube 125 pesos por cada 1.000 y llega a 1.750 en 7.000
+#   y nunca menos de 700 / 550 ni más de 3.500 / 1.750.
+# Por qué no un porcentaje que baja en línea recta (lo de antes): el precio sube y luego BAJA; con 55 %→25 % el sin caja
+# llegaba a 1.750 en 5.000, no en 7.000. Por qué 85 % / 250 y 50 % / 125: medido sobre los 187 visibles (116 con tienda
+# + 71 estimados) dan 2.095 (5,99× el costo) y 1.116 (3,98×), la meta; y el cliente paga al menos 15 % menos que en la
+# tienda. Con 90 % el promedio con caja pasaba de 6×. Para volver: copia en D:/tienda-copias/calcular_precios_*_antes_costo.py.
+COSTO_CAJA, COSTO_SUELTO = 350, 280
+MIN_CAJA, MIN_SUELTO = 700, 550           # el doble del costo, redondeado
+MAX_CAJA, MAX_SUELTO = 3500, 1750         # desde una referencia de 7.000
+DESDE_MAX = F(7000)
+CAJA_PCT, CAJA_SUBE = F(85), F(250)       # % tope de la referencia · pesos que sube por cada 1.000 de referencia
+SUELTO_PCT, SUELTO_SUBE = F(50), F(125)
+# 29-nov 18:15: perfume sin ninguna tienda → referencia estimada = promedio de su marca, mezclado con la mediana
+# general como si hubiera MEZCLA perfumes más de la mediana (una marca con 1 solo perfume no decide sola).
+MEZCLA = 3
 
 
-def porcentajes(p, pmin=PISO):
-    """(pct con caja, pct sin caja) exactos para un precio de tienda p."""
-    def t(tope):   # 0 en 1.000 o menos, 1 en el tope o más; en medio, en línea recta
-        return max(F(0), min(F(1), (F(p) - pmin) / (tope - pmin)))
-    return CAJA_MAX - (CAJA_MAX - CAJA_MIN) * t(TOPE_CAJA), SUELTO_MAX - (SUELTO_MAX - SUELTO_MIN) * t(TOPE_SUELTO)
+def un_precio(p, pct, sube, minimo, maximo):
+    """Precio de venta para una referencia p: lo menor entre pct % de p y la recta que llega al máximo en DESDE_MAX."""
+    recta = maximo - sube * (DESDE_MAX - F(p)) / 1000
+    return min(maximo, max(minimo, redondear(min(F(p) * pct / 100, recta))))
 
 
 def redondear(x):
@@ -145,8 +163,11 @@ def peso_amazon(razon):
 
 
 def precios(p, pmin=PISO):
-    pc, ps = porcentajes(p, pmin)
-    return redondear(F(p) * pc / 100), redondear(F(p) * ps / 100), pc, ps
+    """(con caja, sin caja, % con caja, % sin caja). Si el mínimo o el máximo en pesos mandan, el % que se escribe es
+    el que de verdad queda (precio ÷ referencia), para que la página no lo marque como «no sigue la regla»."""
+    con = un_precio(p, CAJA_PCT, CAJA_SUBE, MIN_CAJA, MAX_CAJA)
+    sin = un_precio(p, SUELTO_PCT, SUELTO_SUBE, MIN_SUELTO, MAX_SUELTO)
+    return con, sin, F(con * 100) / F(p), F(sin * 100) / F(p)
 
 
 def pct_txt(f):
@@ -180,7 +201,7 @@ def main():
             cab.append(nueva)
     # 29-nov 16:50: de dónde sale el precio de Liverpool, para comprobarlo desde la página: su enlace y si es un ESTUCHE
     # de regalo (Liverpool no vende el frasco solo; lo pone datos/liverpool_estuches.py).
-    for nueva in ['factor gama', 'liverpool estuche', 'url liverpool', 'vendedor liverpool']:
+    for nueva in ['factor gama', 'liverpool estuche', 'url liverpool', 'vendedor liverpool', 'referencia estimada', 'estimado de']:
         if nueva not in cab:
             cab.append(nueva)
     info_liv = {r['id'].strip(): r for r in csv.DictReader((AQUI / 'precio_tienda.csv').read_text(encoding='utf-8-sig').splitlines())}
@@ -199,6 +220,21 @@ def main():
         return (sum(v, F(0)) + faltan * general) / (len(v) + faltan) if (v or faltan) else F(1)
     factor = {n: (suavizar(base.get(n, [])) if FACTOR_GAMA else F(1)) for _, n in GAMAS}
     aplicados = {n: 0 for _, n in GAMAS}
+    # Referencia final de cada perfume con tienda (la misma que usa el bucle de abajo), para estimar los que no tienen.
+    def final(i):
+        ref, ml, l, pa, a, peso = tienda[i]
+        return l * factor[gama(l)] if l and not (a and peso > 0) else ref
+    por_marca = {}
+    for f in filas[1:]:
+        i = f[k['id']].strip() if len(f) > k['id'] else ''
+        if i in tienda:
+            por_marca.setdefault(f[k['marca']].strip().lower(), []).append(final(i))
+    todas = sorted(x for v in por_marca.values() for x in v)
+    mediana = todas[len(todas) // 2] if todas else PISO
+    def estimar(marca):
+        v = por_marca.get(marca.strip().lower(), [])
+        return (sum(v, F(0)) + MEZCLA * mediana) / (len(v) + MEZCLA), len(v)
+    estimados = []
     for f in filas[1:]:
         if not any(x.strip() for x in f):
             continue
@@ -215,7 +251,21 @@ def main():
                 perdidos.append(f"{i} {f[k['marca']]} {f[k['nombre']]} · visible {f[k['visible']]} · con caja {f[k['con caja']]} · promedio viejo {f[k['precio promedio']]}")
             for c in ('precio promedio', 'precio liverpool', 'precio amazon', 'peso amazon', 'porcentaje con caja', 'porcentaje sin caja', 'factor gama', 'liverpool estuche', 'url liverpool', 'vendedor liverpool'):
                 f[k[c]] = ''
+            # 29-nov 18:15 (orden del dueño: «busques promediar para llenar los huecos que faltan»): antes el precio quedaba
+            # el viejo (escalones 1.850/850, 1.950/950, 2.500/1.450). Ahora sale de la referencia estimada de su marca. La
+            # columna «precio promedio» sigue vacía: la página lo marca como ESTIMADO, no como precio de tienda.
+            est, n = estimar(f[k['marca']])
+            con, sin, pc, ps = precios(est, pmin)
+            antes = (f[k['sin caja']], f[k['con caja']])
+            f[k['sin caja']], f[k['con caja']] = str(sin), str(con)
+            f[k['porcentaje con caja']], f[k['porcentaje sin caja']] = pct_txt(pc), pct_txt(ps)
+            f[k['referencia estimada']] = str(round(float(est)))
+            f[k['estimado de']] = f"{n} de {f[k['marca']].strip()}" if n else 'ninguno de su marca'
+            if antes != (f[k['sin caja']], f[k['con caja']]):
+                cambiados += 1
+            estimados.append(f"{i} {f[k['marca']]} {f[k['nombre']]} ({f[k['visible']]}) · ref estimada {round(float(est))} ({f[k['estimado de']]}) · con caja {antes[1]}→{con} · sin caja {antes[0]}→{sin}")
             continue
+        f[k['referencia estimada']] = f[k['estimado de']] = ''
         ref, ml, l, pa, a, peso = tienda[i]
         f[k['factor gama']] = pct_txt(factor[gama(l)] * 100) if l else ''
         il = info_liv.get(i, {}) if l else {}
@@ -239,7 +289,8 @@ def main():
             cambiados += 1
             detalle.append(f"{i} {f[k['marca']]} {f[k['nombre']]} ({f[k['visible']]}) · con caja {antes[1]}→{con} · sin caja {antes[0]}→{sin} · liv {l or '-'} amz {a or '-'} peso amz {pct_txt(peso)}" + (f" · gama {gama(l)} × {pct_txt(factor[gama(l)] * 100)} %" if l and not (a and peso > 0) else ''))
 
-    print(f'extremo barato fijo: {pmin} pesos o menos (75 % / 45 %) · con caja 40 % desde 6.500 · sin caja 25 % desde 6.000')
+    print(f'con caja: lo menor entre {pct_txt(CAJA_PCT)} % y +{CAJA_SUBE} por 1.000 hasta {MAX_CAJA} en {DESDE_MAX} · sin caja: {pct_txt(SUELTO_PCT)} % y +{SUELTO_SUBE} hasta {MAX_SUELTO} · mínimo {MIN_CAJA}/{MIN_SUELTO}')
+    print(f'sin tienda, estimados por su marca: {len(estimados)} (mediana general {round(float(mediana))}, mezcla {MEZCLA})')
     pesos = [v[5] for v in tienda.values() if v[2] and v[4]]
     print(f'Amazon y Liverpool juntos: {len(pesos)} · Amazon 35 %: {sum(x == AMZ_MAX for x in pesos)} · entre 25 y 35 %: {sum(0 < x < AMZ_MAX for x in pesos)} · descartado (<50 %): {sum(x == 0 for x in pesos)}')
     for _, n in GAMAS:
@@ -252,6 +303,7 @@ def main():
     if probar:
         for x in perdidos: print('  SIN REF', x)
         for x in detalle: print('  CAMBIA', x)
+        for x in estimados: print('  ESTIMA', x)
         return
     out = io.StringIO()
     csv.writer(out, lineterminator=fin).writerows([cab] + filas[1:])

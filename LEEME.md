@@ -110,9 +110,12 @@ como CSV → **Subir hoja corregida**. Antes de aplicar dice cuántos cambian y 
   MISMO tamaño (el de Liverpool; si no, 100 ml). No entran: Palacio de Hierro (descartado 29-nov 13:20, responde
   «prohibido» a los programas; `precio_palacio.py` queda guardado), tienda oficial, Mercado Libre, Walmart, Sam's
   (bloquean) y Google Shopping (exige JavaScript, no trae precios en la página).
-  Con caja del 75 % al 40 %, sin caja del 45 % al 20 % de ese precio (29-nov 14:05; antes 45-70 / 20-45 y 55-75 / 28-48):
-  1.000 pesos o menos lleva 75 % / 45 %; con caja llega a 40 % en 6.500 pesos y sin caja a 20 % en 6.000, y de ahí queda fijo;
-  en medio baja parejo conforme sube el precio. Redondeo de 50 en 50: si faltan
+  Regla del 29-nov 18:15 (costo 350 con caja, 280 sin caja): con caja = el 85 % de ese precio, pero desde ~2.900 sube solo
+  250 pesos por cada 1.000 hasta 3.500 en 7.000; sin caja = el 50 %, pero desde ~2.300 sube solo 125 por cada 1.000 hasta
+  1.750 en 7.000. Nunca menos de 700 / 550 (el doble del costo) ni más de 3.500 / 1.750. Meta, no regla: en promedio 6× el
+  costo con caja y 4× sin caja (medido al fijarla: 5,99× y 3,98× en los 187 visibles). Sin ninguna tienda, el precio sale
+  de la «referencia estimada»: promedio de su marca mezclado con la mediana general (columnas `referencia estimada` y
+  `estimado de`). Antes: con caja 75 %→40 % y sin caja 45 %→25 %, sin mínimo ni máximo en pesos. Redondeo de 50 en 50: si faltan
   20 pesos o menos para el siguiente múltiplo se sube, si no se baja (1.680 → 1.700; 1.670 → 1.650). Cuentas
   exactas con fracciones en `datos/calcular_precios.py`, que escribe en `precios.csv` los dos precios, `ml`,
   `precio promedio`, los dos porcentajes y el precio de cada tienda (`precio liverpool`, `precio palacio`,
