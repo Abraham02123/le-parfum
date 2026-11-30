@@ -25,7 +25,7 @@ id,marca,nombre,sin caja,con caja,disponible,temporadas,visible,ml,precio promed
 430,Jean Paul Gaultier,Le Mâle,1100,1900,con y sin caja,Primavera / Otoño,si,125,3100,"61,2903","35,4839",3100,,,"60,9081",,https://www.liverpool.com.mx/tienda/pdp/x/1208090166,,,,"34,7524",3340
 228,Dior,Fahrenheit,1100,1900,con y sin caja,Primavera / Otoño,si,100,3130,"60,7029","35,1438",3130,,,"60,9081",,https://www.liverpool.com.mx/tienda/pdp/x/1145520943,,,,"34,7524",3340
 13016,Dior,Dior Homme Intense 2011,1150,2000,no disponible,Primavera / Otoño,no,100,,"60,7465","34,9293",,,,,,,,3292,16 perfumes de Dior,,
-1460,Viktor&Rolf,Flowerbomb,1300,2400,no disponible,Primavera / Otoño,no,100,5179,"46,341","25,1014",5179,1750,0,"46,593",,https://www.liverpool.com.mx/tienda/pdp/x/1186014339,otro,,,"25,0414",4890
+1460,Viktor&Rolf,Flowerbomb,1300,2450,no disponible,Primavera / Otoño,no,100,5179,"47,3064","25,1014",5179,1750,0,"46,593",,https://www.liverpool.com.mx/tienda/pdp/x/1186014339,otro,,,"25,0414",4890
 209,Narciso Rodriguez,Narciso Rodriguez For Her,1100,1950,no disponible,Primavera / Verano,no,100,3190,"61,1285","34,4828",3190,1323,0,"60,9081",,https://www.liverpool.com.mx/tienda/pdp/x/48287336,,,,"34,7524",3340
 9099,Chanel,Bleu de Chanel,1050,1850,no disponible,Primavera / Otoño,no,100,3000,"61,6667",35,3000,,,"60,9081",,https://www.liverpool.com.mx/tienda/pdp/x/1084982147,,,,"34,7524",3340
 39681,Carolina Herrera,Good Girl,1200,2200,con y sin caja,Primavera / Otoño / Invierno,si,100,3985,"55,207","30,1129",3985,,,"60,9081",,https://www.liverpool.com.mx/tienda/pdp/x/1151382131,,,,"34,7524",3340
@@ -66,7 +66,7 @@ id,marca,nombre,sin caja,con caja,disponible,temporadas,visible,ml,precio promed
 644,Versace,Versace Man Eau Fraîche,1050,1850,con y sin caja,Primavera / Verano,si,100,3000,"61,6667",35,3000,,,"60,9081",,https://www.liverpool.com.mx/tienda/pdp/x/1127887653,,,,"34,7524",3340
 238,Cacharel,Amor Amor,900,1550,con y sin caja,Primavera / Verano,si,100,,"61,8072","35,888",,,,,,,,2508,2 perfumes de Cacharel,,
 9045,Paco Rabanne,Lady Million,1100,1950,con y sin caja,Primavera / Otoño,si,80,3200,"60,9375","34,375",3200,,,"60,9081",,https://www.liverpool.com.mx/tienda/pdp/x/53751466,,,,"34,7524",3340
-83,Elizabeth Arden,Green Tea,550,700,no disponible,Primavera / Verano,no,100,999,"70,0701","55,0551",999,,,"63,1125",,https://www.liverpool.com.mx/tienda/pdp/x/1167917468,otro,,,"37,2243",1549
+83,Elizabeth Arden,Green Tea,550,750,no disponible,Primavera / Verano,no,100,999,"75,0751","55,0551",999,,,"63,1125",,https://www.liverpool.com.mx/tienda/pdp/x/1167917468,otro,,,"37,2243",1549
 50384,Ariana Grande,Cloud,850,1500,no disponible,Otoño / Invierno,no,100,2400,"62,5","35,4167",2400,972,0,"60,9081",,https://www.liverpool.com.mx/tienda/pdp/x/1205476730,,,,"34,7524",3340
 18,Hermès,Un Jardin sur le Nil,1200,2150,no disponible,Primavera / Verano,no,100,3700,"58,1081","32,4324",3700,1595,0,"60,9081",,https://www.liverpool.com.mx/tienda/pdp/x/41719265,,,,"34,7524",3340
 30947,Jean Paul Gaultier,Ultra Mâle,1050,1850,no disponible,Otoño / Invierno,no,125,2995,"61,7696","35,0584",2995,,,"60,9081",,https://www.liverpool.com.mx/tienda/pdp/x/1059609943,,,,"34,7524",3340
@@ -94,7 +94,7 @@ id,marca,nombre,sin caja,con caja,disponible,temporadas,visible,ml,precio promed
 51411,Tom Ford,Lost Cherry,1750,3500,no disponible,Otoño / Invierno,no,100,11055,"31,6607","15,8303",12100,8661,"30,3946","46,593",,https://www.liverpool.com.mx/tienda/pdp/x/1143424106,,,,"25,0414",4890
 31909,Dolce & Gabbana,The One For Men Eau de Parfum,1150,2050,no disponible,Otoño / Invierno,no,100,3450,"59,4203","33,3333",3450,,,"60,9081",,https://www.liverpool.com.mx/tienda/pdp/x/1190031175,,,,"34,7524",3340
 4410,Juicy Couture,Viva La Juicy,550,950,no disponible,Primavera / Otoño / Invierno,no,150,1510,"62,9139","36,4238",1510,,,"63,1125",,https://www.liverpool.com.mx/tienda/pdp/x/1154306524,otro,,,"37,2243",1549
-50239,Tom Ford,Ombre Leather 2018,1600,2950,no disponible,Otoño / Invierno,no,100,,"46,3536","25,141",,,,,,,,6364,14 perfumes de Tom Ford,,
+50239,Tom Ford,Ombre Leather 2018,1600,3100,no disponible,Otoño / Invierno,no,100,,"48,7106","25,141",,,,,,,,6364,14 perfumes de Tom Ford,,
 68415,Dior,Sauvage Élixir,1600,2950,no disponible,Primavera / Otoño,no,100,5169,"57,071","30,9538",,5169,100,,,,,,,,
 29157,Lancôme,La Nuit Trésor,1200,2150,no disponible,Otoño / Invierno,no,100,3850,"55,8442","31,1688",3850,,,"60,9081",,https://www.liverpool.com.mx/tienda/pdp/x/1193270014,,,,"34,7524",3340
 39029,Prada,Prada l'Homme,1150,2000,no disponible,Primavera / Otoño,no,100,,"60,8041","34,9624",,,,,,,,3289,5 perfumes de Prada,,
@@ -106,7 +106,7 @@ id,marca,nombre,sin caja,con caja,disponible,temporadas,visible,ml,precio promed
 383,Hugo Boss,Boss Bottled,1200,2150,con y sin caja,Otoño / Invierno,si,100,3700,"58,1081","32,4324",3700,,,"60,9081",,https://www.liverpool.com.mx/tienda/pdp/x/1195556405,,,,"34,7524",3340
 18471,Paco Rabanne,Invictus,1000,1750,no disponible,Primavera / Verano,no,100,2850,"61,4035","35,0877",2850,1319,0,"60,9081",,https://www.liverpool.com.mx/tienda/pdp/x/1073588871,,,,"34,7524",3340
 14681,Guerlain,La Petite Robe Noire,1150,2000,con y sin caja,Otoño / Invierno,si,100,3270,"61,1621","35,1682",3270,1129,0,"60,9081",,https://www.liverpool.com.mx/tienda/pdp/x/1171461657,,,,"34,7524",3340
-802,Britney Spears,Midnight Fantasy,550,700,no disponible,Otoño / Invierno,no,100,1050,"66,6667","52,381",1050,,,"63,1125",,https://www.liverpool.com.mx/tienda/pdp/x/1132246404,otro,,,"37,2243",1549
+802,Britney Spears,Midnight Fantasy,550,750,no disponible,Otoño / Invierno,no,100,1050,"71,4286","52,381",1050,,,"63,1125",,https://www.liverpool.com.mx/tienda/pdp/x/1132246404,otro,,,"37,2243",1549
 804,Burberry,London For Men,550,700,no disponible,Otoño / Invierno,no,100,682,"102,6393","80,6452",,682,100,,,,,,,,
 81642,Jean Paul Gaultier,Le Mâle Élixir,1200,2100,no disponible,Otoño / Invierno,no,125,3590,"58,4958","33,4262",3590,,,"60,9081",,https://www.liverpool.com.mx/tienda/pdp/x/1184955705,,,,"34,7524",3340
 412,Giorgio Armani,Armani Code,1150,2050,no disponible,Primavera / Otoño,no,125,3074,"66,6877","37,4102",3450,2090,"27,6449","60,9081",,https://www.liverpool.com.mx/tienda/pdp/x/1145676161,,,,"34,7524",3340
@@ -140,7 +140,7 @@ id,marca,nombre,sin caja,con caja,disponible,temporadas,visible,ml,precio promed
 62036,Giorgio Armani,My Way,1050,1900,no disponible,Primavera / Otoño,no,100,3070,"61,8893","34,202",3070,,,"60,9081",,https://www.liverpool.com.mx/tienda/pdp/x/1132477406,,,,"34,7524",3340
 48100,Dior,Sauvage Eau de Parfum,1250,2150,no disponible,Primavera / Verano,no,100,3315,"64,8518","37,7045",3760,2064,"26,2234","60,9081",,https://www.liverpool.com.mx/tienda/pdp/x/1109736470,,,,"34,7524",3340
 474,Creed,Green Irish Tweed,1750,3500,no disponible,Primavera / Verano,no,100,16590,"21,097","10,5485",16590,6482,0,"46,593",,https://www.liverpool.com.mx/tienda/pdp/x/99929468922,otro,,,"25,0414",4890
-81,Elizabeth Arden,5th Avenue,550,850,con y sin caja,Primavera / Verano,si,125,1345,"63,197","40,8922",1345,,,"63,1125",,https://www.liverpool.com.mx/tienda/pdp/x/1132753314,otro,,,"37,2243",1549
+81,Elizabeth Arden,5th Avenue,550,900,con y sin caja,Primavera / Verano,si,125,1345,"66,9145","40,8922",1345,,,"63,1125",,https://www.liverpool.com.mx/tienda/pdp/x/1132753314,otro,,,"37,2243",1549
 29675,Tom Ford,Noir Extrême,1450,2600,no disponible,Otoño / Invierno,no,100,4265,"60,955","33,9941",4700,3238,"29,7234","46,593",,https://www.liverpool.com.mx/tienda/pdp/x/1072843991,,,,"25,0414",4890
 248,Calvin Klein,Obsession,1000,1750,no disponible,Otoño / Invierno,no,100,2850,"61,4035","35,0877",2850,,,"60,9081",,https://www.liverpool.com.mx/tienda/pdp/x/1136769215,otro,,,"34,7524",3340
 11360,Guerlain,Shalimar Parfum Initial,1150,2050,no disponible,Primavera / Otoño,no,100,,"59,6277","33,4497",,,,,,,,3438,7 perfumes de Guerlain,,
@@ -187,7 +187,7 @@ id,marca,nombre,sin caja,con caja,disponible,temporadas,visible,ml,precio promed
 6529,Givenchy,Ange ou Démon Le Secret,1200,2150,no disponible,Primavera / Verano,no,100,3880,"55,4124","30,9278",3880,1056,0,"60,9081",,https://www.liverpool.com.mx/tienda/pdp/x/1021859741,,,,"34,7524",3340
 1000,Burberry,Weekend For Women,550,700,no disponible,Primavera / Otoño,no,100,876,"79,9087","62,7854",,876,100,,,,,,,,
 244,Cacharel,Eden,900,1550,no disponible,Primavera / Otoño,no,100,,"61,8072","35,888",,,,,,,,2508,2 perfumes de Cacharel,,
-46066,Maison Francis Kurkdjian,Baccarat Rouge 540 Extrait de Parfum,1450,2650,no disponible,Otoño / Invierno,no,100,,"46,3915","25,384",,,,,,,,5712,1 perfume de Maison Francis Kurkdjian,,
+46066,Maison Francis Kurkdjian,Baccarat Rouge 540 Extrait de Parfum,1400,2750,no disponible,Otoño / Invierno,no,100,,"48,1422","24,5087",,,,,,,,5712,1 perfume de Maison Francis Kurkdjian,,
 22963,Tom Ford,Velvet Orchid,1500,2750,no disponible,Primavera / Otoño,no,100,4617,"59,5573","32,4858",4700,4464,35,"46,593",,https://www.liverpool.com.mx/tienda/pdp/x/1072829042,,,,"25,0414",4890
 39,Givenchy,Pi,1050,1800,no disponible,Otoño / Invierno,no,100,2940,"61,2245","35,7143",2940,967,0,"60,9081",si,https://www.liverpool.com.mx/tienda/pdp/x/1204569980,,,,"34,7524",3340
 27417,Dior,Dior Homme Parfum,1250,2250,no disponible,Primavera / Otoño / Invierno,no,75,4320,"52,0833","28,9352",4320,,,"46,593",,https://www.liverpool.com.mx/tienda/pdp/x/1170932591,,,,"25,0414",4890
@@ -247,7 +247,7 @@ id,marca,nombre,sin caja,con caja,disponible,temporadas,visible,ml,precio promed
 31226,Marc Jacobs,Decadence,1100,1900,no disponible,Primavera / Otoño,no,100,,"61,0442","35,3414",,,,,,,,3112,1 perfume de Marc Jacobs,,
 49912,Chanel,Bleu de Chanel Parfum,1100,1950,no disponible,Primavera / Verano,no,100,,"61,043","34,4345",,,,,,,,3194,14 perfumes de Chanel,,
 32172,Tiziana Terenzi,Kirke,1100,1900,no disponible,Primavera / Otoño,no,100,,"61,2903","35,4839",,,,,,,,3100,ninguno de su marca,,
-788,Azzaro,Chrome,550,700,no disponible,Primavera / Verano,no,100,1007,"69,5134","54,6177",1007,466,0,"63,1125",,https://www.liverpool.com.mx/tienda/pdp/x/1127606468,otro,,,"37,2243",1549
+788,Azzaro,Chrome,550,750,no disponible,Primavera / Verano,no,100,1007,"74,4786","54,6177",1007,466,0,"63,1125",,https://www.liverpool.com.mx/tienda/pdp/x/1127606468,otro,,,"37,2243",1549
 613,Chanel,Égoïste,1100,1950,no disponible,Otoño / Invierno,no,100,,"61,043","34,4345",,,,,,,,3194,14 perfumes de Chanel,,
 10314,Jo Malone London,English Pear Freesia,1100,1900,no disponible,Primavera / Verano,no,100,,"61,2903","35,4839",,,,,,,,3100,ninguno de su marca,,
 10858,Marc Jacobs,Daisy Eau So Fresh,1100,1900,no disponible,Primavera / Verano,no,100,,"61,0442","35,3414",,,,,,,,3112,1 perfume de Marc Jacobs,,
@@ -333,7 +333,7 @@ id,marca,nombre,sin caja,con caja,disponible,temporadas,visible,ml,precio promed
 605,Sisley,Soir de Lune,1750,3500,no disponible,Otoño / Invierno,no,100,7700,"45,4545","22,7273",7700,,,"46,593",,https://www.liverpool.com.mx/tienda/pdp/x/53322271,,,,"25,0414",4890
 21369,Lalique,Encre Noire Sport,550,700,no disponible,Primavera / Verano,no,100,528,"132,5758","104,1667",,528,100,,,,,,,,
 61519,Mugler,Angel Nova,1200,2100,no disponible,Primavera / Otoño,no,100,3206,"65,5093","37,4339",3290,3049,35,"60,9081",si,https://www.liverpool.com.mx/tienda/pdp/x/1207103264,,,,"34,7524",3340
-52616,Kayali,Vanilla 28,1700,3150,no disponible,Otoño / Invierno,no,100,6750,"46,6667","25,1852",6750,,,"46,593",,https://www.liverpool.com.mx/tienda/pdp/x/999671182882,otro,,,"25,0414",4890
+52616,Kayali,Vanilla 28,1700,3350,no disponible,Otoño / Invierno,no,100,6750,"49,6296","25,1852",6750,,,"46,593",,https://www.liverpool.com.mx/tienda/pdp/x/999671182882,otro,,,"25,0414",4890
 8840,Calvin Klein,Beauty,550,700,no disponible,Primavera / Otoño,no,100,808,"86,6337","68,0693",,808,100,,,,,,,,
 31351,Chanel,Chance Eau de Parfum,1250,2250,no disponible,Primavera / Otoño,no,150,4750,"47,3684","26,3158",4750,,,"46,593",,https://www.liverpool.com.mx/tienda/pdp/x/1190028476,,,,"25,0414",4890
 12424,Chanel,Chanel No 19 Poudre,1100,1950,no disponible,Primavera / Verano,no,100,,"61,043","34,4345",,,,,,,,3194,14 perfumes de Chanel,,
@@ -342,7 +342,7 @@ id,marca,nombre,sin caja,con caja,disponible,temporadas,visible,ml,precio promed
 353,Chopard,Wish,900,1500,no disponible,Otoño / Invierno,no,100,,"60,8581","36,5149",,,,,,,,2465,1 perfume de Chopard,,
 231,Dior,Eau Sauvage,1100,1900,no disponible,Primavera / Verano,no,100,2819,"67,4004","39,0213",3130,2054,"28,9058","60,9081",,https://www.liverpool.com.mx/tienda/pdp/x/1073589495,,,,"34,7524",3340
 258,Calvin Klein,Eternity For Men,950,1600,con y sin caja,Primavera / Verano,si,100,2600,"61,5385","36,5385",2600,,,"60,9081",,https://www.liverpool.com.mx/tienda/pdp/x/1109920165,,,,"34,7524",3340
-23317,Viktor&Rolf,Bonbon,1550,2900,no disponible,Primavera / Otoño,no,90,6209,"46,7064","24,9638",6209,2495,0,"46,593",,https://www.liverpool.com.mx/tienda/pdp/x/99931647515,otro,,,"25,0414",4890
+23317,Viktor&Rolf,Bonbon,1550,3000,no disponible,Primavera / Otoño,no,90,6209,"48,317","24,9638",6209,2495,0,"46,593",,https://www.liverpool.com.mx/tienda/pdp/x/99931647515,otro,,,"25,0414",4890
 1198,Ralph Lauren,Polo Blue,1100,1900,no disponible,Primavera / Verano,no,150,3090,"61,4887","35,5987",3090,,,"60,9081",,https://www.liverpool.com.mx/tienda/pdp/x/1139625079,,,,"34,7524",3340
 296,Carolina Herrera,212,1100,1900,con y sin caja,Primavera / Verano,si,100,2809,"67,63","39,1542",3200,1672,"25,5625","60,9081",,https://www.liverpool.com.mx/tienda/pdp/x/1057783091,,,,"34,7524",3340
 5749,Serge Lutens,Féminité du Bois,1100,1900,no disponible,Otoño / Invierno,no,100,,"61,2903","35,4839",,,,,,,,3100,ninguno de su marca,,
@@ -364,7 +364,7 @@ id,marca,nombre,sin caja,con caja,disponible,temporadas,visible,ml,precio promed
 28182,Amouage,Sunshine Woman,1250,2350,no disponible,Primavera / Otoño,no,100,,"46,3085","24,6322",,,,,,,,5075,3 perfumes de Amouage,,
 15210,Mancera,Roses Vanille,1150,2000,no disponible,Primavera / Otoño,no,100,,"60,6061","34,8485",,,,,,,,3300,1 perfume de Mancera,,
 25780,Guerlain,L'Homme Idéal,1050,1850,no disponible,Primavera / Otoño,no,100,3050,"60,6557","34,4262",3050,,,"60,9081",,https://www.liverpool.com.mx/tienda/pdp/x/1074025528,,,,"34,7524",3340
-1701,Elizabeth Arden,Sunflowers,550,700,no disponible,Primavera / Verano,no,100,1039,"67,3725","52,9355",1039,,,"63,1125",,https://www.liverpool.com.mx/tienda/pdp/x/1182660155,otro,,,"37,2243",1549
+1701,Elizabeth Arden,Sunflowers,550,750,no disponible,Primavera / Verano,no,100,1039,"72,1848","52,9355",1039,,,"63,1125",,https://www.liverpool.com.mx/tienda/pdp/x/1182660155,otro,,,"37,2243",1549
 207,Guerlain,Mitsouko Eau de Toilette,1150,2050,no disponible,Otoño / Invierno,no,100,,"59,6277","33,4497",,,,,,,,3438,7 perfumes de Guerlain,,
 5226,Gucci,Flora by Gucci Eau de Toilette,1150,2050,no disponible,Primavera / Verano,no,100,,"61,0482","34,2466",,,,,,,,3358,2 perfumes de Gucci,,
 825,Ralph Lauren,Romance,1250,2200,no disponible,Primavera / Otoño,no,100,3412,"64,4689","36,63",3630,2970,"32,9545","60,9081",,https://www.liverpool.com.mx/tienda/pdp/x/1148782993,,,,"34,7524",3340
@@ -467,7 +467,7 @@ id,marca,nombre,sin caja,con caja,disponible,temporadas,visible,ml,precio promed
 50582,Swiss Arabian,Shaghaf Oud,850,1450,no disponible,Otoño / Invierno,no,75,2320,"62,5","36,6379",2320,925,0,"60,9081",,https://www.liverpool.com.mx/tienda/pdp/x/1161349859,otro,,,"34,7524",3340
 64947,Lattafa,Ameer Al Oudh Intense Oud,550,700,no disponible,Otoño / Invierno,no,100,358,"195,5307","153,6313",,358,100,,,,,,,,
 51816,Al Haramain,Amber Oud Gold Edition,550,700,no disponible,Primavera / Verano,no,100,773,"90,5563","71,1514",,773,100,,,,,,,,
-67996,Lattafa,Qaed Al Fursan,550,750,no disponible,Primavera / Verano,no,90,1200,"62,5","45,8333",1200,524,0,"63,1125",,https://www.liverpool.com.mx/tienda/pdp/x/1132736801,otro,,,"37,2243",1549
+67996,Lattafa,Qaed Al Fursan,550,850,no disponible,Primavera / Verano,no,90,1200,"70,8333","45,8333",1200,524,0,"63,1125",,https://www.liverpool.com.mx/tienda/pdp/x/1132736801,otro,,,"37,2243",1549
 27656,Armaf,Club de Nuit Intense,650,1050,no disponible,Primavera / Otoño,no,100,1710,"61,4035","38,0117",1710,,,"63,1125",,https://www.liverpool.com.mx/tienda/pdp/x/99931855594,otro,,,"37,2243",1549
 70748,Al Haramain,Detour Noir,650,1100,no disponible,Otoño / Invierno,no,100,1496,"73,5385","43,4546",1700,912,"25,9118","63,1125",,https://www.liverpool.com.mx/tienda/pdp/x/1185519020,otro,,,"37,2243",1549
 27711,Armaf,Très Nuit,550,950,no disponible,Primavera / Verano,no,100,1508,"62,9973","36,4721",1508,,,"63,1125",,https://www.liverpool.com.mx/tienda/pdp/x/1170875709,,,,"37,2243",1549
@@ -483,7 +483,7 @@ id,marca,nombre,sin caja,con caja,disponible,temporadas,visible,ml,precio promed
 27655,Armaf,Club de Nuit Woman,550,950,no disponible,Primavera / Verano,no,100,1542,"61,6083","35,668",1542,,,"63,1125",,https://www.liverpool.com.mx/tienda/pdp/x/99923761616,otro,,,"37,2243",1549
 53578,Rasasi,Shuhrah pour Homme,950,1600,no disponible,Primavera / Otoño,no,100,,"61,2323","36,3567",,,,,,,,2613,3 perfumes de Rasasi,,
 63062,Lattafa,Ana Abiyedh Rouge,600,1000,no disponible,Primavera / Verano,no,100,,"62,9663","37,7798",,,,,,,,1588,17 perfumes de Lattafa,,
-27352,Afnan,Supremacy Silver,1750,3350,no disponible,Otoño / Invierno,no,150,7179,"46,6639","24,3767",7179,3027,0,"46,593",,https://www.liverpool.com.mx/tienda/pdp/x/1174597398,otro,,,"25,0414",4890
+27352,Afnan,Supremacy Silver,1750,3500,no disponible,Otoño / Invierno,no,150,7179,"48,7533","24,3767",7179,3027,0,"46,593",,https://www.liverpool.com.mx/tienda/pdp/x/1174597398,otro,,,"25,0414",4890
 88175,Lattafa,Khamrah Qahwa,650,1150,no disponible,Otoño / Invierno,no,100,1804,"63,7472","36,031",1804,775,0,"63,1125",,https://www.liverpool.com.mx/tienda/pdp/x/1149057834,otro,,,"37,2243",1549
 64949,Lattafa,Qaa'ed,600,1000,no disponible,Otoño / Invierno,no,100,,"62,9663","37,7798",,,,,,,,1588,17 perfumes de Lattafa,,
 84302,Lattafa,Bade'e Al Oud Honor & Glory,550,700,no disponible,Otoño / Invierno,no,100,385,"181,8182","142,8571",,385,100,,,,,,,,
@@ -521,7 +521,7 @@ id,marca,nombre,sin caja,con caja,disponible,temporadas,visible,ml,precio promed
 1734,Carolina Herrera,CH,1150,2050,con y sin caja,Primavera / Otoño,si,100,3400,"60,2941","33,8235",3400,1658,0,"60,9081",si,https://www.liverpool.com.mx/tienda/pdp/x/1205196974,,,,"34,7524",3340
 66336,Paco Rabanne,Lady Million Fabulous,1050,1800,con y sin caja,Primavera / Otoño / Invierno,si,100,,"61,5279","35,8913",,,,,,,,2926,11 perfumes de Paco Rabanne,,
 4791,Halloween,Halloween Kiss,900,1550,con y sin caja,Otoño / Invierno,si,100,,"61,2648","35,5731",,,,,,,,2530,2 perfumes de Halloween,,
-43675,Guess,Guess 1981,550,750,con y sin caja,Primavera / Otoño,si,100,1200,"62,5","45,8333",1200,,,"63,1125",,https://www.liverpool.com.mx/tienda/pdp/x/1083998268,otro,,,"37,2243",1549
+43675,Guess,Guess 1981,550,850,con y sin caja,Primavera / Otoño,si,100,1200,"70,8333","45,8333",1200,,,"63,1125",,https://www.liverpool.com.mx/tienda/pdp/x/1083998268,otro,,,"37,2243",1549
 79160,Paco Rabanne,Lady Million Royal,1050,1800,con y sin caja,Primavera / Otoño,si,100,,"61,5279","35,8913",,,,,,,,2926,11 perfumes de Paco Rabanne,,
 54020,Azzaro,Wanted Girl,900,1600,con y sin caja,Primavera / Otoño / Invierno,si,100,,"62,6039","35,2147",,,,,,,,2556,5 perfumes de Azzaro,,
 1336,Versace,Versace pour Femme,1150,2050,con y sin caja,Primavera / Verano,si,100,,"59,6508","33,4627",,,,,,,,3437,12 perfumes de Versace,,
@@ -556,7 +556,7 @@ id,marca,nombre,sin caja,con caja,disponible,temporadas,visible,ml,precio promed
 83296,Yves Saint Laurent,Libre l'Absolu Platine,1200,2200,con y sin caja,Primavera / Verano,si,90,4100,"53,6585","29,2683",4100,,,"46,593",,https://www.liverpool.com.mx/tienda/pdp/x/1147896511,,,,"25,0414",4890
 78873,Dolce & Gabbana,Q by Dolce Gabbana,1200,2150,con y sin caja,Primavera / Verano,si,100,3700,"58,1081","32,4324",3700,,,"60,9081",,https://www.liverpool.com.mx/tienda/pdp/x/1149743797,,,,"34,7524",3340
 71708,Paco Rabanne,1 Million Élixir,1050,1800,con y sin caja,Primavera / Otoño,si,100,,"61,5279","35,8913",,,,,,,,2926,11 perfumes de Paco Rabanne,,
-69818,Moncler,Moncler pour Homme,1400,2600,con y sin caja,Primavera / Verano,si,150,5602,"46,412","24,9911",5602,,,"46,593",,https://www.liverpool.com.mx/tienda/pdp/x/1153913508,otro,,,"25,0414",4890
+69818,Moncler,Moncler pour Homme,1400,2650,con y sin caja,Primavera / Verano,si,150,5602,"47,3045","24,9911",5602,,,"46,593",,https://www.liverpool.com.mx/tienda/pdp/x/1153913508,otro,,,"25,0414",4890
 638,Versace,Red Jeans,1150,2050,con y sin caja,Primavera / Otoño,si,100,,"59,6508","33,4627",,,,,,,,3437,12 perfumes de Versace,,
 47511,Moschino,Gold Fresh Couture,900,1550,con y sin caja,Primavera / Otoño,si,100,,"61,447","35,6789",,,,,,,,2522,3 perfumes de Moschino,,
 81927,Paco Rabanne,Phantom Parfum,1100,1950,con y sin caja,Primavera / Otoño,si,100,3200,"60,9375","34,375",3200,,,"60,9081",,https://www.liverpool.com.mx/tienda/pdp/x/1139918979,,,,"34,7524",3340
@@ -608,14 +608,14 @@ id,marca,nombre,sin caja,con caja,disponible,temporadas,visible,ml,precio promed
 64466,Armaf,Odyssey Homme White Edition,550,700,con y sin caja,Primavera / Otoño,si,100,585,"119,6581","94,0171",,585,100,,,,,,,,
 115132,Armaf,Odyssey Marshmallow,700,1200,con y sin caja,Otoño / Invierno,si,100,1900,"63,1579","36,8421",1900,,,"63,1125",,https://www.liverpool.com.mx/tienda/pdp/x/1186991008,otro,,,"37,2243",1549
 115130,Armaf,Odyssey Go Mango,600,1050,con y sin caja,Primavera / Verano,si,100,1650,"63,6364","36,3636",1650,,,"63,1125",,https://www.liverpool.com.mx/tienda/pdp/x/1187948971,otro,,,"37,2243",1549
-98695,Armaf,Odyssey Limoni Fresh,550,850,con y sin caja,Primavera / Verano,si,100,1370,"62,0438","40,146",1370,,,"63,1125",,https://www.liverpool.com.mx/tienda/pdp/x/1186013847,,,,"37,2243",1549
-95752,Lattafa,Yara Candy,550,700,con y sin caja,Primavera / Otoño,si,100,999,"70,0701","55,0551",999,,,"63,1125",,https://www.liverpool.com.mx/tienda/pdp/x/999673005246,otro,,,"37,2243",1549
+98695,Armaf,Odyssey Limoni Fresh,550,900,con y sin caja,Primavera / Verano,si,100,1370,"65,6934","40,146",1370,,,"63,1125",,https://www.liverpool.com.mx/tienda/pdp/x/1186013847,,,,"37,2243",1549
+95752,Lattafa,Yara Candy,550,750,con y sin caja,Primavera / Otoño,si,100,999,"75,0751","55,0551",999,,,"63,1125",,https://www.liverpool.com.mx/tienda/pdp/x/999673005246,otro,,,"37,2243",1549
 12201,Le Labo,Santal 33,1100,1900,con y sin caja,Primavera / Otoño,si,100,,"61,2903","35,4839",,,,,,,,3100,ninguno de su marca,,
 132745,Bharara,King Soleil,1000,1750,con y sin caja,Primavera / Verano,si,100,2870,"60,9756","34,8432",2870,,,"60,9081",,https://www.liverpool.com.mx/tienda/pdp/x/1179805541,otro,,,"34,7524",3340
 92687,Carolina Herrera,CH Birds Of Paradise For Her,1100,1900,con y sin caja,Primavera / Otoño,si,100,,"61,0021","35,317",,,,,,,,3115,14 perfumes de Carolina Herrera,,
 9007,Ralph Lauren,Big Pony 3,1150,2050,con y sin caja,Primavera / Verano,si,100,,"61,3084","34,3925",,,,,,,,3344,5 perfumes de Ralph Lauren,,
 1197,Ralph Lauren,Polo Black,1150,2050,con y sin caja,Primavera / Verano,si,100,,"61,3084","34,3925",,,,,,,,3344,5 perfumes de Ralph Lauren,,
-10543,Katy Perry,Purr,550,700,con y sin caja,Primavera / Otoño,si,100,1100,"63,6364",50,1100,289,0,"63,1125",,https://www.liverpool.com.mx/tienda/pdp/x/89840147,,,,"37,2243",1549
+10543,Katy Perry,Purr,550,800,con y sin caja,Primavera / Otoño,si,100,1100,"72,7273",50,1100,289,0,"63,1125",,https://www.liverpool.com.mx/tienda/pdp/x/89840147,,,,"37,2243",1549
 13710,Katy Perry,Meow!,550,900,con y sin caja,Primavera / Otoño,si,100,1399,"64,3317","39,3138",1399,,,"63,1125",,https://www.liverpool.com.mx/tienda/pdp/x/1136530247,otro,,,"37,2243",1549
 31468,Miu Miu,Miu Miu,1100,1900,con y sin caja,Primavera / Verano,si,100,,"61,2903","35,4839",,,,,,,,3100,ninguno de su marca,,
 53351,Mugler,Angel Eau Croisière,1050,1800,con y sin caja,Primavera / Otoño,si,100,,"60,3546","35,2068",,,,,,,,2982,5 perfumes de Mugler,,

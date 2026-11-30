@@ -219,7 +219,9 @@
         contando también los archivados: a qué porcentaje del precio de Liverpool los vendemos con la regla del punto 3.
         Ese porcentaje se aplica a los perfumes que no tienen Amazon (o cuyo Amazon no cuenta) y a los estimados por su marca.
         Para que no haya saltos al cambiar de gama (antes 4.000 → 2.450 y 4.001 → 1.850), el porcentaje de cada gama vale exacto
-        en su precio típico (columna «Exacto en Liverpool de») y entre uno y otro cambia parejo.</p>
+        en su precio típico (columna «Exacto en Liverpool de»); en 1.000 y en 7.000 manda la regla base (75 % / 45 % y 50 % / 25 %),
+        y entre un punto y otro el porcentaje cambia parejo con cada peso: nunca dos precios con el mismo porcentaje. El precio
+        nunca baja al subir el de Liverpool (donde bajaría, se sostiene y el porcentaje sigue bajando).</p>
       <table class="gamas"><thead><tr><th>Gama</th><th>Perfumes con las dos tiendas</th><th>Se vende a (con caja)</th><th>Se vende a (sin caja)</th><th>Exacto en Liverpool de</th><th>Se aplicó a</th></tr></thead><tbody>${filas}</tbody></table>
       <p class="nota">Cada gama necesita 15 perfumes para usar su propio porcentaje. Si tiene menos, los que faltan se rellenan con el
         promedio de todas las gamas, para que un solo perfume raro no lo mueva.</p>

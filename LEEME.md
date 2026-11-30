@@ -117,7 +117,9 @@ como CSV → **Subir hoja corregida**. Antes de aplicar dice cuántos cambian y 
   sale de los perfumes con las dos tiendas: precio nuestro ÷ Liverpool, promediado (columnas `factor gama` con caja y
   `factor gama sin caja`); precio = Liverpool × ese %. Suavizado (decisión del dueño 29-nov 19:10): el % de cada gama vale
   exacto en la mediana Liverpool de sus perfumes con las dos tiendas (`ancla gama`) y entre anclas cambia parejo, para que
-  no haya saltos (antes 4.000 → 2.450 y 4.001 → 1.850); `SUAVIZAR_GAMAS = False` vuelve al % fijo. Meta, no regla: en promedio 6× el costo con caja y 4× sin caja.
+  no haya saltos (antes 4.000 → 2.450 y 4.001 → 1.850); en 1.000 y 7.000 los puntos son la regla base, así el % cambia con
+  cada peso («paulatino, nunca un mismo porcentaje», 29-nov 19:15) y el precio nunca baja al subir Liverpool (`sin_bajar`).
+  `SUAVIZAR_GAMAS = False` vuelve al % fijo por gama. Meta, no regla: en promedio 6× el costo con caja y 4× sin caja.
   Sin ninguna tienda: «referencia estimada» = promedio de su marca mezclado con la mediana general (columnas `referencia estimada` y
   `estimado de`), × el % de venta de su gama. Antes (18:15): 85 %/+250 y 50 %/+125 por cada 1.000; antes aún: 75 %→40 % desde 6.500. Redondeo de 50 en 50: si faltan
   20 pesos o menos para el siguiente múltiplo se sube, si no se baja (1.680 → 1.700; 1.670 → 1.650). Cuentas

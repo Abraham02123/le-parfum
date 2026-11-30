@@ -62,7 +62,7 @@ from pathlib import Path
 AQUI = Path(__file__).resolve().parent
 RAIZ = AQUI.parent
 # (TOPE único de 7.500 reemplazado el 29-nov 14:05 por TOPE_CAJA y TOPE_SUELTO)
-PISO = F(1000)    # solo como respaldo de la mediana; la regla de precio ya no lo usa (29-nov 18:15)
+PISO = F(1000)    # la regla base empieza aquí (75 % / 45 %) y el % de gama suavizado también parte de aquí (29-nov 19:15)
 PASO = 50         # redondeo de 50 en 50
 SUBE = 20         # si faltan 20 o menos para el siguiente múltiplo, se sube
 AMZ_MAX, AMZ_MIN = F(35), F(25)          # peso de Amazon en % (29-nov 16:15)
@@ -254,20 +254,45 @@ def main():
         v = sorted(v)
         return (v[(len(v) - 1) // 2] + v[len(v) // 2]) / 2
     ancla = {n: mediana_f(base_liv[n]) if base_liv.get(n) else F(ANCLA_SIN_DATOS[n]) for _, n in GAMAS}
-    def pct_de(l, factor):
-        """% de venta para un precio Liverpool: el de su gama, o (suavizado) el interpolado entre las anclas vecinas."""
+    def pct_de(l, factor, alto, bajo):
+        """% de venta para un precio Liverpool. 29-nov 19:15 (orden del dueño: «como el porcentaje paulatino… nunca un
+        mismo porcentaje»): puntos fijos = la regla base en 1.000 (alto) y en 7.000 (bajo) + el % de cada gama en su ancla;
+        entre puntos cambia parejo; debajo de 1.000 sigue la misma pendiente (el mínimo 700/550 manda); arriba de 7.000
+        el máximo 3.500/1.750 manda (el % sigue bajando porque el precio queda fijo)."""
         if not SUAVIZAR_GAMAS:
             return factor[gama(l)]
-        pts = sorted((ancla[n], factor[n]) for _, n in GAMAS)
-        if l <= pts[0][0]:
-            return pts[0][1]
+        pts = [(PISO, alto / 100)] + sorted((ancla[n], factor[n]) for _, n in GAMAS if PISO < ancla[n] < DESDE_MAX) + [(DESDE_MAX, bajo / 100)]
+        l = F(l)
         for (x0, y0), (x1, y1) in zip(pts, pts[1:]):
             if l <= x1:
-                return y0 + (y1 - y0) * (F(l) - x0) / (x1 - x0)
+                return y0 + (y1 - y0) * (l - x0) / (x1 - x0)
         return pts[-1][1]
+    def sin_bajar(l, factor, alto, bajo):
+        """Liverpool × % suavizado, pero nunca menos que lo que da un Liverpool más barato (el % puede caer tan rápido
+        entre anclas que el precio bajaría: sin caja entre 4.000 y 4.890). Exacto: en cada tramo el precio es una
+        parábola; se toma el máximo entre los extremos y el vértice hasta l. Ahí donde se sostiene, el % sigue bajando."""
+        l = F(l)
+        if not SUAVIZAR_GAMAS:
+            return l * pct_de(l, factor, alto, bajo)
+        xs = [F(0), PISO] + sorted(ancla[n] for _, n in GAMAS if PISO < ancla[n] < DESDE_MAX) + [DESDE_MAX]
+        cand = [l * pct_de(l, factor, alto, bajo)]
+        for x0, x1 in zip(xs, xs[1:]):
+            if x0 >= l:
+                break
+            hasta = min(l, x1)
+            y0, y1 = pct_de(max(x0, F(1)), factor, alto, bajo), pct_de(x1, factor, alto, bajo)
+            cand.append(hasta * pct_de(hasta, factor, alto, bajo))
+            if x0 > 0 and x1 > x0:
+                sl = (y1 - y0) / (x1 - x0)
+                if sl < 0:
+                    v = (sl * x0 - y0) / (2 * sl)
+                    if x0 < v < hasta:
+                        cand.append(v * pct_de(v, factor, alto, bajo))
+        return max(cand)
     def por_gama(l):
-        """(con caja, sin caja) para un precio de Liverpool sin Amazon que cuente: Liverpool × % de venta (de su gama, suavizado)."""
-        return tope(l * pct_de(l, factor_con), MIN_CAJA, MAX_CAJA), tope(l * pct_de(l, factor_sin), MIN_SUELTO, MAX_SUELTO)
+        """(con caja, sin caja) para un precio de Liverpool sin Amazon que cuente: Liverpool × % de venta suavizado."""
+        return (tope(sin_bajar(l, factor_con, CAJA_ALTO, CAJA_BAJO), MIN_CAJA, MAX_CAJA),
+                tope(sin_bajar(l, factor_sin, SUELTO_ALTO, SUELTO_BAJO), MIN_SUELTO, MAX_SUELTO))
     # Precio de tienda de cada perfume para estimar los que no tienen ninguna: Liverpool si lo tiene; si no, Amazon.
     def final(i):
         ref, ml, l, pa, a, peso = tienda[i]
