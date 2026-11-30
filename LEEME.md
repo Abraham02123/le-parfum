@@ -10,7 +10,8 @@ Costo: **0**. No se instala nada: son archivos sueltos que abre cualquier navega
 **Promoción por cantidad (30-nov, pedido del dueño: «en todo diciembre llévate 2 perfumes con 10 % de descuento, 3 con
 15 % y 4 con 20 %»).** Se configura en `config.js` → `promo` (fechas y escalones; `promo: null` la quita). Desde
 `anunciar` (30-nov) sale una banda arriba de la tienda; del `desde` al `hasta` (1 al 31 de diciembre) el carrito y el
-mensaje de WhatsApp muestran subtotal, descuento y total rebajado; cuenta perfumes (unidades), con caja o sin caja; con
+mensaje de WhatsApp muestran subtotal, descuento, «te ahorras $X (Y %)» y total rebajado (también junto al total del
+paso de pedido); antes del 1-dic el carrito ya le enseña al cliente cuánto pagaría y cuánto se ahorraría con lo que lleva; cuenta perfumes (unidades), con caja o sin caja; con
 5 o más se queda el 20 %. Pasado `hasta` todo desaparece solo. La imagen que sale al compartir el enlace también
 cambia sola (`imagen_compartir.sh`: `img/compartir_diciembre.jpg` en esas fechas, `img/compartir_fragancias.jpg` el
 resto); `reconstruir.sh` vuelve a publicar cuando la fecha la cambia. Ninguna de las dos dice ya «500 perfumes».
@@ -61,6 +62,14 @@ cambios (`git pull`) antes de armar nada. No cambiar la columna `id`; una fila c
 **Agregar, quitar y archivar (27-nov).** `precios.csv` decide QUÉ perfumes hay en la tienda:
 - **+ Agregar** (pestaña): busca entre los 24.063 perfumes de la fuente (`buscador_perfumes.json`, lo escribe
   `armar_catalogo.py`) y agrega una fila con precio y épocas sugeridos y «no disponible» hasta que el dueño diga.
+  **Desde el 30-nov 17:00 el precio sugerido es el de la regla** (antes era el escalón del 27-nov): si el perfume ya
+  está en `precios.csv`, su precio de ahí; si está en la lista de 131 marcas, la regla sobre esa referencia; si no, la
+  regla sobre la referencia estimada por su marca (`calcular_precios.estimador_por_marca`, la misma cuenta del recálculo).
+- **Herramientas del editor (30-nov)**: buscar también por número; filtros por marca (con cuántos tiene), disponibilidad,
+  «frente al precio de la regla» (igual / distinto / sin referencia) y rango del precio con caja; ordenar del más barato
+  o de la A a la Z; «Limpiar filtros». Cada perfume enseña el **precio de la regla vigente** (calculado en `precios.js`
+  con las mismas constantes que `calcular_precios.py`; `pruebas.js` comprueba que coinciden) y, si tiene otro, el botón
+  «Poner el precio de la regla», que solo cambia las casillas: se aplica al pulsar Guardar.
 - **Archivar**: `visible` = no. Deja de verse al instante y queda en la pestaña «Archivados» con sus precios.
 - **Quitar**: borra la fila (el historial de GitHub la guarda). Deja de verse al instante.
 - La tienda y las fichas esconden lo que no está en `precios.csv` o está archivado (`aplicarHoja(…, {soloHoja:true})`).
