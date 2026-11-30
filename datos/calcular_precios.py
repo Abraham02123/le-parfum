@@ -89,6 +89,15 @@ SUAVIZAR_GAMAS = True
 # Para volver a la lógica anterior (Amazon ponderado + gamas): SOLO_LIVERPOOL = False.
 # Copia previa: D:/tienda-copias/calcular_precios_20261129_1941_antes_solo_liverpool.py
 SOLO_LIVERPOOL = True
+# 29-nov 21:53, orden del dueño: «utiliza esta lista de precios para los que no tienen precios liverpool y faltan en
+# general». Trajo el precio de otras tiendas (Sears, Coppel, Sanborns, Suburbia, Bodega Aurrera…) para los 325 sin
+# Liverpool; datos/precio_otras_tiendas.py la pasa a datos/precio_otras_tiendas.csv. ANTES: todo perfume sin Liverpool
+# salía estimado por el promedio de Liverpool de su marca. AHORA: si la lista trae su precio, ese precio es la referencia
+# (regla base encima, igual que Liverpool); solo los que la lista da por «no disponible» siguen estimados por marca, y
+# ese promedio de marca ya cuenta también los precios de la lista (MARCA_CON_OTRAS). Liverpool sigue mandando siempre.
+# Para volver: USAR_OTRAS_TIENDAS = False (y MARCA_CON_OTRAS = False). Copia previa en D:/tienda-copias/*_antes_otras_tiendas*.
+USAR_OTRAS_TIENDAS = True
+MARCA_CON_OTRAS = True
 ANCLA_SIN_DATOS = {'hasta 2.000': 1500, '2.001 a 4.000': 3000, '4.001 o más': 5500}
 GAMAS = [(2000, 'hasta 2.000'), (4000, '2.001 a 4.000'), (None, '4.001 o más')]
 
@@ -218,6 +227,12 @@ def main():
         sys.exit('ninguna tienda trae precio: nada que calcular')
     print(f'con precio: Liverpool {len(liv)} · Amazon {len(amz)} · al menos uno {len(tienda)}')
     pmin = PISO
+    otras = {}
+    if USAR_OTRAS_TIENDAS and (AQUI / 'precio_otras_tiendas.csv').exists():
+        for r in csv.DictReader((AQUI / 'precio_otras_tiendas.csv').read_text(encoding='utf-8-sig').splitlines()):
+            if (r.get('precio_otra') or '').strip():
+                otras[r['id'].strip()] = (int(float(r['precio_otra'])), r['tienda_otra'].strip(), (r.get('nota') or '').strip())
+    print(f'lista de otras tiendas del dueño: {len(otras)} con precio')
 
     ruta = RAIZ / 'precios.csv'
     crudo = ruta.read_bytes().decode('utf-8')
@@ -231,7 +246,7 @@ def main():
             cab.append(nueva)
     # 29-nov 16:50: de dónde sale el precio de Liverpool, para comprobarlo desde la página: su enlace y si es un ESTUCHE
     # de regalo (Liverpool no vende el frasco solo; lo pone datos/liverpool_estuches.py).
-    for nueva in ['factor gama', 'factor gama sin caja', 'ancla gama', 'liverpool estuche', 'url liverpool', 'vendedor liverpool', 'referencia estimada', 'estimado de']:
+    for nueva in ['factor gama', 'factor gama sin caja', 'ancla gama', 'liverpool estuche', 'url liverpool', 'vendedor liverpool', 'referencia estimada', 'estimado de', 'precio otra tienda', 'otra tienda']:
         if nueva not in cab:
             cab.append(nueva)
     info_liv = {r['id'].strip(): r for r in csv.DictReader((AQUI / 'precio_tienda.csv').read_text(encoding='utf-8-sig').splitlines())}
@@ -319,12 +334,14 @@ def main():
         i = f[k['id']].strip() if len(f) > k['id'] else ''
         if not sin_liverpool(i) if SOLO_LIVERPOOL else i in tienda:
             por_marca.setdefault(f[k['marca']].strip().lower(), []).append(final(i))
+        elif MARCA_CON_OTRAS and i in otras:
+            por_marca.setdefault(f[k['marca']].strip().lower(), []).append(F(otras[i][0]))
     todas = sorted(x for v in por_marca.values() for x in v)
     mediana = todas[len(todas) // 2] if todas else PISO
     def estimar(marca):
         v = por_marca.get(marca.strip().lower(), [])
         return (sum(v, F(0)) + MEZCLA * mediana) / (len(v) + MEZCLA), len(v)
-    estimados = []
+    estimados, usadas_otras = [], []
     for f in filas[1:]:
         if not any(x.strip() for x in f):
             continue
@@ -350,6 +367,20 @@ def main():
             if i in tienda:   # solo Amazon: su precio se deja a la vista como dato, no entra en la cuenta (19:40)
                 f[k['precio amazon']] = str(tienda[i][4] or '')
                 f[k['ml']] = str(tienda[i][1])
+            f[k['precio otra tienda']] = f[k['otra tienda']] = ''
+            if SOLO_LIVERPOOL and i in otras:   # 21:53: precio de otra tienda de la lista del dueño → es la referencia
+                po, ti, nota = otras[i]
+                con, sin, pc, ps = precios(F(po), pmin)
+                antes = (f[k['sin caja']], f[k['con caja']])
+                f[k['sin caja']], f[k['con caja']] = str(sin), str(con)
+                f[k['porcentaje con caja']], f[k['porcentaje sin caja']] = pct_txt(pc), pct_txt(ps)
+                f[k['precio promedio']] = f[k['precio otra tienda']] = str(po)
+                f[k['otra tienda']] = ti + (f' ({nota})' if nota else '')
+                f[k['referencia estimada']] = f[k['estimado de']] = ''
+                if antes != (f[k['sin caja']], f[k['con caja']]):
+                    cambiados += 1
+                usadas_otras.append(f"{i} {f[k['marca']]} {f[k['nombre']]} ({f[k['visible']]}) · {ti} {po} · con caja {antes[1]}→{con} · sin caja {antes[0]}→{sin}")
+                continue
             est, n = estimar(f[k['marca']])
             if SOLO_LIVERPOOL:
                 con, sin, pc, ps = precios(est, pmin)
@@ -365,7 +396,7 @@ def main():
                 cambiados += 1
             estimados.append(f"{i} {f[k['marca']]} {f[k['nombre']]} ({f[k['visible']]}) · ref estimada {round(float(est))} ({f[k['estimado de']]}) · con caja {antes[1]}→{con} · sin caja {antes[0]}→{sin}")
             continue
-        f[k['referencia estimada']] = f[k['estimado de']] = ''
+        f[k['referencia estimada']] = f[k['estimado de']] = f[k['precio otra tienda']] = f[k['otra tienda']] = ''
         ref, ml, l, pa, a, peso = tienda[i]
         usa_gama = l and not SOLO_LIVERPOOL
         f[k['factor gama']] = pct_txt(factor_con[gama(l)] * 100) if usa_gama else ''
@@ -400,6 +431,7 @@ def main():
             detalle.append(f"{i} {f[k['marca']]} {f[k['nombre']]} ({f[k['visible']]}) · con caja {antes[1]}→{con} · sin caja {antes[0]}→{sin} · liv {l or '-'} amz {a or '-'} peso amz {pct_txt(peso)}" + (f" · gama {gama(l)} × {pct_txt(factor_con[gama(l)] * 100)} / {pct_txt(factor_sin[gama(l)] * 100)} %" if l and not (a and peso > 0) and not SOLO_LIVERPOOL else ''))
 
     print(f'regla base: con caja {pct_txt(CAJA_ALTO)} %→{pct_txt(CAJA_BAJO)} %, sin caja {pct_txt(SUELTO_ALTO)} %→{pct_txt(SUELTO_BAJO)} % (de {PISO} a {DESDE_MAX}) · mínimo {MIN_CAJA}/{MIN_SUELTO} · máximo {MAX_CAJA}/{MAX_SUELTO}')
+    print(f'sin Liverpool, con precio de otra tienda (lista del dueño): {len(usadas_otras)}')
     print(f'sin tienda, estimados por su marca: {len(estimados)} (mediana general {round(float(mediana))}, mezcla {MEZCLA})')
     pesos = [v[5] for v in tienda.values() if v[2] and v[4]]
     print(f'Amazon y Liverpool juntos: {len(pesos)} · Amazon 35 %: {sum(x == AMZ_MAX for x in pesos)} · entre 25 y 35 %: {sum(0 < x < AMZ_MAX for x in pesos)} · descartado (<50 %): {sum(x == 0 for x in pesos)}')
@@ -413,6 +445,7 @@ def main():
     if probar:
         for x in perdidos: print('  SIN REF', x)
         for x in detalle: print('  CAMBIA', x)
+        for x in usadas_otras: print('  OTRA', x)
         for x in estimados: print('  ESTIMA', x)
         return
     out = io.StringIO()

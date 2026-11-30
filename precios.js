@@ -60,7 +60,9 @@
     // LEEN (si faltan no se crean): las escribe datos/calcular_precios.py.
     Object.assign(k, { liv: col(d, 'precio_liverpool'), amz: col(d, 'precio_amazon'), prom: col(d, 'precio_promedio'),
       pcc: col(d, 'porcentaje_con_caja'), psc: col(d, 'porcentaje_sin_caja'), pam: col(d, 'peso_amazon'), fg: col(d, 'factor_gama'), fgs: col(d, 'factor_gama_sin_caja'), anc: col(d, 'ancla_gama'), est: col(d, 'liverpool_estuche'), url: col(d, 'url_liverpool'), vend: col(d, 'vendedor_liverpool'),
-      rest: col(d, 'referencia_estimada'), rde: col(d, 'estimado_de') });
+      rest: col(d, 'referencia_estimada'), rde: col(d, 'estimado_de'),
+      // 29-nov 21:53: precio de otra tienda (lista del dueño) para los que Liverpool no tiene.
+      otra: col(d, 'precio_otra_tienda'), otn: col(d, 'otra_tienda') });
     return k;
   }
 
@@ -113,7 +115,7 @@
         vis: !['no', '0', 'false', 'oculto', 'ocultar'].includes(L.norm(f[k.vis] || '').trim()),
         ml: String(f[k.ml] || '').replace(/[^0-9]/g, '') };
       const celda = (i) => (i >= 0 ? f[i] || '' : '');
-      o.ref = { liv: celda(k.liv), amz: celda(k.amz), prom: celda(k.prom), pcc: celda(k.pcc), psc: celda(k.psc), pam: celda(k.pam), fg: celda(k.fg), fgs: celda(k.fgs), anc: celda(k.anc), est: celda(k.est), url: celda(k.url), vend: celda(k.vend), rest: celda(k.rest), rde: celda(k.rde) };   // fuera de huella: no es editable
+      o.ref = { liv: celda(k.liv), amz: celda(k.amz), prom: celda(k.prom), pcc: celda(k.pcc), psc: celda(k.psc), pam: celda(k.pam), fg: celda(k.fg), fgs: celda(k.fgs), anc: celda(k.anc), est: celda(k.est), url: celda(k.url), vend: celda(k.vend), rest: celda(k.rest), rde: celda(k.rde), otra: celda(k.otra), otn: celda(k.otn) };   // fuera de huella: no es editable
       o.orig = huella(o); o.estado = 'normal';   // estado: normal · nuevo (agregado, aún sin guardar) · quitar
       return o;
     }).filter((o) => o.id);
@@ -199,13 +201,14 @@
     // 29-nov 19:40 (orden del dueño: «es el 100% liverpool… dejalo en la pagina el costo de amazon, pero que el calculo
     // no se base en eso»). Lo de antes (peso de Amazon y % por gama) sigue en datos/calcular_precios.py con SOLO_LIVERPOOL.
     const conLiv = items.filter((o) => num(o.ref.liv) > 0), conAmz = conLiv.filter((o) => num(o.ref.amz) > 0).length;
-    const soloAmz = items.filter((o) => diag(o).fuente === 'soloamz').length;
+    const soloAmz = items.filter((o) => diag(o).fuente === 'soloamz').length, deOtra = items.filter((o) => diag(o).fuente === 'otra').length;
     $('#reglas-datos').innerHTML = `
       <p><b>1 · Precio de referencia = 100 % Liverpool</b> (regla del 29-nov 19:40):</p>
       <ul>
         <li>El precio de tu tienda sale solo del precio de Liverpool, en el mismo tamaño.</li>
         <li>El precio de Amazon se muestra en cada perfume como dato, para comparar, pero no entra en la cuenta.</li>
-        <li>Si Liverpool no lo tiene (aunque Amazon sí): el precio sale del promedio de Liverpool de su marca, mezclado con la mediana general, y se marca para revisarlo.</li>
+        <li>Si el sistema no encontró el precio de Liverpool: se usa el precio de tu lista (29-nov 21:53), que a veces es de Liverpool y si no de otra tienda, en este orden: Sears, Suburbia, Sanborns, Coppel, Soriana, Sam's, Costco, Bodega Aurrera. Mismo cálculo que con Liverpool.</li>
+        <li>Si tampoco está en tu lista: el precio sale del promedio de su marca (Liverpool y tu lista), mezclado con la mediana general, y se marca para revisarlo.</li>
       </ul>
       <p><b>2 · Tu precio, sobre Liverpool</b> (costo 350 con caja y 280 sin caja; regla del 29-nov):</p>
       <ul>
@@ -219,7 +222,8 @@
       <p><b>4 · De dónde salen los datos</b> (${items.length} perfumes, en la tienda y archivados):</p>
       <ul>
         <li>${conLiv.length} con precio de Liverpool (${conAmz} de ellos también con Amazon, solo como dato).</li>
-        <li>${soloAmz} solo con Amazon: Liverpool no lo tiene; precio estimado por su marca. Se marcan en rojo para revisarlos.</li>
+        <li>${deOtra} con precio de tu lista (Liverpool, Sears, Coppel, Sanborns…): se ven en ámbar; el sistema no comprobó ese precio.</li>
+        <li>${soloAmz} solo con Amazon y sin precio en tu lista: precio estimado por su marca. Se marcan en rojo para revisarlos.</li>
         <li>${items.filter((o) => o.ref.est === 'si').length} donde Liverpool solo vende el estuche de regalo (frasco con extras):
           se usa el precio del estuche, porque en Liverpool cuesta lo mismo que el frasco solo (CH Men: 2.850 los dos).</li>
         <li>${items.filter((o) => o.ref.vend === 'otro').length} con precio de otro vendedor dentro de la página de Liverpool (no de Liverpool): se marcan para revisarlos.</li>
@@ -240,18 +244,21 @@
     const r = o.ref || {}, p = num(r.prom), liv = num(r.liv), amz = num(r.amz), w = num(r.pam);
     // 29-nov 19:40: 100 % Liverpool. «liverpool» = tiene Liverpool (Amazon, si está, solo es dato) · «soloamz» = Liverpool no
     // lo tiene y Amazon sí: precio estimado por su marca.
-    const fuente = !(p > 0) ? (num(r.rest) > 0 ? (amz > 0 ? 'soloamz' : 'estimado') : 'sinref') : !(liv > 0) ? 'soloamz' : 'liverpool';
+    // 29-nov 21:53: «otra» = Liverpool no lo tiene y el precio sale de otra tienda (Sears, Suburbia, Sanborns, Coppel…) de la
+    // lista que trajo el dueño; sin esto esos perfumes salían como «soloamz» (alerta roja equivocada).
+    const fuente = !(p > 0) ? (num(r.rest) > 0 ? (amz > 0 ? 'soloamz' : 'estimado') : 'sinref') : liv > 0 ? 'liverpool' : num(r.otra) > 0 ? 'otra' : 'soloamz';
     const lado = (actual, regla) => { const a = L.pesos(actual), rg = num(regla); return a > 0 && rg > 0 && p > 0 ? Math.abs(a - redondear((p * rg) / 100)) : NaN; };
     const dc = lado(o.con, r.pcc), ds = lado(o.sin, r.psc), dif = Math.max(isFinite(dc) ? dc : 0, isFinite(ds) ? ds : 0);
     const lejos = dif > 50, estuche = r.est === 'si', otro = r.vend === 'otro', amzcara = liv > 0 && amz > liv;
     const arriba = p > 0 && L.pesos(o.con) > p, sinmarca = fuente === 'estimado' && /^ninguno/.test(r.rde || '');
-    return { fuente, estuche, otro, amzcara, lejos, dif, arriba, sinmarca, gama: liv > 0 ? gama(liv) : '', razon: liv > 0 && amz > 0 ? (amz / liv) * 100 : NaN,
+    return { fuente, otn: r.otn || '', estuche, otro, amzcara, lejos, dif, arriba, sinmarca, gama: liv > 0 ? gama(liv) : '', razon: liv > 0 && amz > 0 ? (amz / liv) * 100 : NaN,
       pctCon: p > 0 && L.pesos(o.con) > 0 ? (L.pesos(o.con) / p) * 100 : NaN,
       revisar: lejos || estuche || otro || arriba || fuente === 'soloamz' || fuente === 'sinref' || fuente === 'estimado' };
   }
   function marcas(d) {
     const m = [];
     if (d.fuente === 'soloamz') m.push(['alerta', 'Liverpool no lo tiene: precio estimado por su marca (Amazon solo es dato)']);
+    if (d.fuente === 'otra') m.push(['aviso', `Precio de ${esc(d.otn || 'otra tienda')}, de tu lista: el sistema no lo encontró y no lo comprobó`]);
     if (d.fuente === 'sinref') m.push(['alerta', 'Sin precio de referencia']);
     if (d.sinmarca) m.push(['alerta', 'Estimado sin ningún perfume de su marca en tiendas: revisar a mano']);
     else if (d.fuente === 'estimado') m.push(['aviso', 'Precio estimado: ninguna tienda lo tiene, sale del promedio de su marca']);
@@ -274,11 +281,12 @@
     const liv = num(r.liv), amz = num(r.amz);
     // 29-nov 19:40: 100 % Liverpool; Amazon se muestra con su razón frente a Liverpool, solo como dato.
     const razon = liv > 0 && amz > 0 ? pct((amz / liv) * 100) : '';
-    const como = liv > 0 ? `100 % Liverpool${amz > 0 ? `; Amazon cuesta el ${razon} de Liverpool: solo dato, no entra en la cuenta` : ''}` : 'solo Amazon: Liverpool no lo tiene';
+    const como = liv > 0 ? `100 % Liverpool${amz > 0 ? `; Amazon cuesta el ${razon} de Liverpool: solo dato, no entra en la cuenta` : ''}`
+      : num(r.otra) > 0 ? `precio de ${esc(r.otn || 'otra tienda')}, de tu lista (el sistema no lo encontró)${amz > 0 ? '; Amazon solo es dato' : ''}` : 'solo Amazon: Liverpool no lo tiene';
     const lado = (nombre, actual, regla) => {
       const a = L.pesos(actual), real = a > 0 ? (a / p) * 100 : NaN, rg = num(regla), deRegla = rg > 0 ? redondear((p * rg) / 100) : NaN;
       const lejos = isFinite(real) && isFinite(deRegla) && Math.abs(a - deRegla) > 50;
-      return `<span class="${lejos ? 'lejos' : ''}">${nombre}: ${a > 0 ? dinero(a) : '—'} = ${isFinite(real) ? pct(real) : '—'} de Liverpool${
+      return `<span class="${lejos ? 'lejos' : ''}">${nombre}: ${a > 0 ? dinero(a) : '—'} = ${isFinite(real) ? pct(real) : '—'} de ${liv > 0 ? 'Liverpool' : 'la referencia'}${
         isFinite(deRegla) ? ` · la regla da ${pct(rg)} → ${dinero(deRegla)}${lejos ? ' (no sigue la regla)' : ''}` : ''}</span>`;
     };
     const enlace = liv > 0 && /^https:\/\/www\.liverpool\.com\.mx\//.test(r.url || '')
