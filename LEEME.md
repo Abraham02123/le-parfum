@@ -164,3 +164,5 @@ como CSV → **Subir hoja corregida**. Antes de aplicar dice cuántos cambian y 
 
 Volver a correr `supabase/esquema.sql` entero: añade las columnas nuevas (acordes, votos, año) y permite el
 pago por transferencia. No borra nada.
+
+**29-nov 21:53 · Precio de la lista del dueño.** Si el sistema no encontró el precio de Liverpool, se usa el de la lista que trajo el dueño (`datos/otras_tiendas_lista_dueno_20261129.txt` → `datos/precio_otras_tiendas.py` → `datos/precio_otras_tiendas.csv`; orden Liverpool > Sears > Suburbia > Sanborns > Coppel > Soriana > Sam's > Costco > Bodega Aurrera), con la misma regla 70→45 / 40→25. «Pack de 2» = precio entre 2. Si la lista no tiene precio, sigue estimado por marca (el promedio de marca ya cuenta esos precios). Columnas `precio otra tienda` y `otra tienda`; filtro «Precio de tu lista». Volver atrás: `USAR_OTRAS_TIENDAS = False` y `MARCA_CON_OTRAS = False` en calcular_precios.py.
