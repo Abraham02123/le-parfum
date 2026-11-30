@@ -209,10 +209,10 @@
       </ul>
       <p><b>2 · Tu precio, sobre Liverpool</b> (costo 350 con caja y 280 sin caja; regla del 29-nov):</p>
       <ul>
-        <li>Con caja: 75 % de Liverpool en 1.000 o menos, bajando parejo hasta 50 % en 7.000 (3.500); de ahí para arriba, 3.500.</li>
-        <li>Sin caja: 45 % de Liverpool en 1.000 o menos, bajando parejo hasta 25 % en 7.000 (1.750); de ahí para arriba, 1.750.</li>
-        <li>Ejemplos: Liverpool 2.000 → 1.400 / 850 · 4.000 → 2.500 / 1.400 · 6.000 → 3.250 / 1.700.</li>
-        <li>Nunca menos de 700 con caja ni 550 sin caja (el doble del costo), ni más de 3.500 / 1.750.</li>
+        <li>Con caja: 70 % de Liverpool en 1.000 o menos, bajando parejo hasta 45 % en 7.000 (3.150); de ahí para arriba, 3.150 (desde 29-nov 20:06; antes 75 % → 50 %).</li>
+        <li>Sin caja: 40 % de Liverpool en 1.000 o menos, bajando parejo hasta 25 % en 7.000 (1.750); de ahí para arriba, 1.750 (antes 45 % → 25 %).</li>
+        <li>Ejemplos: Liverpool 2.000 → 1.300 / 750 · 4.000 → 2.300 / 1.300 · 6.000 → 2.950 / 1.650.</li>
+        <li>Nunca menos de 700 con caja ni 550 sin caja (el doble del costo), ni más de 3.150 / 1.750.</li>
         <li>Meta (no regla): en promedio 6 veces el costo con caja (2.100) y 4 veces sin caja (1.120).</li>
       </ul>
       <p><b>3 · Redondeo:</b> de 50 en 50; si faltan 20 pesos o menos para el siguiente, sube (1.680 → 1.700; 1.670 → 1.650).</p>

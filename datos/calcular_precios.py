@@ -115,10 +115,13 @@ def gama(liv):
 # Para volver a la regla de 18:15: D:/tienda-copias/calcular_precios_20261129_1852_antes_gama_venta.py.
 COSTO_CAJA, COSTO_SUELTO = 350, 280
 MIN_CAJA, MIN_SUELTO = 700, 550           # el doble del costo, redondeado
-MAX_CAJA, MAX_SUELTO = 3500, 1750         # desde una referencia de 7.000
+# 29-nov 20:06, orden del dueño: «baja el porcentaje de ambos en un 5%. seria caja 70 a 45, y 40% a 25%». El máximo
+# con caja sigue siendo «lo que da 7.000»: 7.000 × 45 % = 3.150 (antes 3.500). Sin caja abajo queda 25 % (lo dijo así): 1.750.
+# Para volver: 75/50, 45/25 y MAX_CAJA 3500 (copia D:/tienda-copias/calcular_precios_*_antes_70_40.py).
+MAX_CAJA, MAX_SUELTO = 3150, 1750         # desde una referencia de 7.000
 DESDE_MAX = F(7000)
-CAJA_ALTO, CAJA_BAJO = F(75), F(50)       # % en 1.000 o menos · % en 7.000 o más
-SUELTO_ALTO, SUELTO_BAJO = F(45), F(25)
+CAJA_ALTO, CAJA_BAJO = F(70), F(45)       # % en 1.000 o menos · % en 7.000 o más
+SUELTO_ALTO, SUELTO_BAJO = F(40), F(25)
 # 29-nov 18:15: perfume sin ninguna tienda → referencia estimada = promedio de su marca, mezclado con la mediana
 # general como si hubiera MEZCLA perfumes más de la mediana (una marca con 1 solo perfume no decide sola).
 MEZCLA = 3

@@ -110,6 +110,8 @@ como CSV → **Subir hoja corregida**. Antes de aplicar dice cuántos cambian y 
   MISMO tamaño (el de Liverpool; si no, 100 ml). No entran: Palacio de Hierro (descartado 29-nov 13:20, responde
   «prohibido» a los programas; `precio_palacio.py` queda guardado), tienda oficial, Mercado Libre, Walmart, Sam's
   (bloquean) y Google Shopping (exige JavaScript, no trae precios en la página).
+  🔴 29-nov 20:06 («baja el porcentaje de ambos en un 5%»): con caja 70 % → 45 % (máx 3.150), sin caja 40 % → 25 % (máx 1.750);
+  mín 700/550 igual. Reemplaza los 75→50 / 45→25 citados abajo.
   🔴 VIGENTE DESDE 29-nov 19:40 (orden del dueño: «mejor solo precio Liverpool… es el 100% liverpool»): la referencia es
   SOLO Liverpool; Amazon se guarda en `precio amazon` y la página lo muestra como dato, pero NO entra en la cuenta
   (`SOLO_LIVERPOOL = True` en `datos/calcular_precios.py`; en False vuelve todo lo de abajo: peso de Amazon y % por gama).
