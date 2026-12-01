@@ -91,8 +91,11 @@
   function enlaces(texto) {
     const t = encodeURIComponent(texto.trim()), g = (sitio) => `https://www.google.com/search?q=${encodeURIComponent(texto.trim() + ' site:' + sitio)}`;
     const ml = 'https://listado.mercadolibre.com.mx/' + encodeURIComponent(norm(texto).replace(/ /g, '-'));
+    // 1-dic: Sephora ya se lee sola (sale en la lista de precios); se agregan las tiendas físicas que pidió el dueño
+    // y que bloquean la lectura automática (Suburbia, Bodega Aurrera, Soriana, Sam's, Costco).
     return [['Mercado Libre', ml], ['Google Shopping', `https://www.google.com/search?tbm=shop&q=${t}`], ['Walmart', g('walmart.com.mx')],
-      ['Sephora', g('sephora.com.mx')], ['Palacio de Hierro', g('elpalaciodehierro.com')], ['Coppel', g('coppel.com')]]
+      ['Palacio de Hierro', g('elpalaciodehierro.com')], ['Coppel', g('coppel.com')], ['Suburbia', g('suburbia.com.mx')],
+      ['Bodega Aurrera', g('bodegaaurrera.com.mx')], ['Soriana', g('soriana.com')], ["Sam's", g('sams.com.mx')], ['Costco', g('costco.com.mx')]]
       .map(([n, u]) => `<a href="${esc(u)}" target="_blank" rel="noopener">${esc(n)}</a>`).join(' · ');
   }
 
@@ -106,24 +109,35 @@
     let h = '<div class="inet">';
     h += '<h3>Ficha del perfume <small>(Fragrantica, la enciclopedia de perfumes)</small></h3>';
     h += fichas.length ? fichas.map((f) => {
-      const notas = [['Salida', f.salida], ['Corazón', f.corazon], ['Fondo', f.fondo]].filter(([, v]) => v && v.length)
-        .map(([n, v]) => `<b>${n}:</b> ${esc(v.slice(0, 5).join(', '))}`).join('<br>');
+      // Notas en español como en el catálogo (notas_*, desde 1-dic); las búsquedas viejas solo traen la lista en inglés.
+      const lista = (es, en) => es || (en && en.length ? en.slice(0, 5).join(', ') : '');
+      const notas = [['Salida', lista(f.notas_salida, f.salida)], ['Corazón', lista(f.notas_corazon, f.corazon)], ['Fondo', lista(f.notas_fondo, f.fondo)]]
+        .filter(([, v]) => v).map(([n, v]) => `<b>${n}:</b> ${esc(v)}`).join('<br>');
+      const datos = [f.familia && 'Familia ' + f.familia.toLowerCase(), f.concentracion, (f.temporadas || []).length && f.temporadas.join(', ')]
+        .filter(Boolean).join(' · ');
+      const acordes = (f.acordes_es || []).slice(0, 5).join(', ');
       return `<div class="inet-ficha"><img src="${esc(f.foto || '')}" alt="" loading="lazy" onerror="this.remove()">
         <div class="que"><b>${esc(f.nombre)}</b><small>${esc(f.marca)}${f.anio ? ' · ' + esc(f.anio) : ''}${GEN[f.genero] ? ' · ' + GEN[f.genero] : ''} · <a href="${esc(f.fuente)}" target="_blank" rel="noopener">ver ficha</a></small>
         <small>${f.ya_en_base ? '✓ Ya está en tu lista de perfumes (búscalo arriba por su nombre)' : '🆕 No está en tu lista: es nuevo o la lista no lo tenía'}${f.exacto === false ? ' · ⚠ el nombre no coincide del todo con lo que escribiste' : ''}</small>
-        ${notas ? `<small class="notas-inet">${notas}</small>` : ''}${botonesFicha(f)}</div></div>`;
+        ${datos ? `<small>${esc(datos)}</small>` : ''}${notas ? `<small class="notas-inet">${notas}</small>` : ''}
+        ${acordes ? `<small><b>Lo que más se siente:</b> ${esc(acordes)}</small>` : ''}
+        ${f.descripcion ? `<small class="desc-inet">${esc(f.descripcion)}</small>` : ''}${botonesFicha(f)}</div></div>`;
     }).join('') : '<p class="notas">No se encontró su ficha. Prueba escribiendo la marca y el nombre completo (por ejemplo «Lattafa Khamrah Dukhan»).</p>';
     h += '<h3>Precios en tiendas <small>(leídos ahora, en pesos)</small></h3>';
     h += of.length ? '<ul class="inet-precios">' + of.map((o) => `<li><span class="tienda">${esc(o.tienda)}</span>
         <a href="${esc(o.enlace)}" target="_blank" rel="noopener">${esc(o.titulo)}</a>
         <span class="cifra">${esc(pesos(o.precio))}${o.ml ? ' · ' + esc(o.ml) + ' ml' : ''}${(o.coincide || 0) < mejor ? ' · <i>parecido, no igual</i>' : ''}</span></li>`).join('') + '</ul>'
-      : '<p class="notas">Ni Liverpool ni Amazon México lo tienen con ese nombre.</p>';
+      : '<p class="notas">Ninguna de las tiendas que se leen solas (Liverpool, Sephora y Amazon México) lo tiene con ese nombre.</p>';
     const s = r.sugerido;
     if (s) {
+      // s.aviso lo escribe la computadora desde el 1-dic (tiendas físicas antes que Amazon); las búsquedas viejas no lo traen.
       const ojo = [s.kit && 'la referencia es un set o kit (Liverpool lo cobra casi igual que el frasco)', s.exacto === false && 'ninguna tienda lo tiene con todas las palabras que escribiste: revisa que sea el mismo perfume',
-        s.de !== 'Liverpool' && 'Liverpool no lo tiene: se usó el precio de Amazon, que suele ser más bajo'].filter(Boolean);
-      h += `<div class="inet-sug"><b>Precio sugerido por tu regla:</b> con caja <b>${esc(pesos(s.con))}</b> · sin caja <b>${esc(pesos(s.sin))}</b>
-        <small>calculado sobre ${esc(pesos(s.referencia))} de ${esc(s.de)}${s.ml ? ' (' + esc(s.ml) + ' ml)' : ''}${ojo.length ? ' · ⚠ ' + esc(ojo.join('; ')) : ''}</small>${botonSugerido(r)}</div>`;
+        s.aviso !== undefined ? s.aviso : (s.de !== 'Liverpool' && 'Liverpool no lo tiene: se usó el precio de Amazon, que suele ser más bajo')].filter(Boolean);
+      const base = s.referencia ? `calculado sobre ${esc(pesos(s.referencia))} de ${esc(s.de)}${s.ml ? ' (' + esc(s.ml) + ' ml)' : ''}` : `es ${esc(s.de)}`;
+      const m = s.mercado;
+      const merc = m ? `<small>Con tu regla sobre el mercado de hoy saldría con caja ${esc(pesos(m.con))} · sin caja ${esc(pesos(m.sin))}${m.referencia ? ` (sobre ${esc(pesos(m.referencia))} de ${esc(m.de)})` : ''}</small>` : '';
+      h += `<div class="inet-sug"><b>Precio sugerido:</b> con caja <b>${esc(pesos(s.con))}</b> · sin caja <b>${esc(pesos(s.sin))}</b>
+        <small>${base}${ojo.length ? ' · ⚠ ' + esc(ojo.join('; ')) : ''}</small>${merc}${botonSugerido(r)}</div>`;
     }
     if ((r.avisos || []).length) h += `<p class="notas">Avisos: ${esc(r.avisos.join(' · '))}</p>`;
     h += `<p class="notas inet-mano">Otras tiendas (no se dejan leer solas; abren la búsqueda ya escrita): ${enlaces(texto)}</p></div>`;
@@ -137,7 +151,7 @@
 .inet-ficha{display:flex;gap:10px;align-items:flex-start;padding:8px 0;border-top:1px solid var(--niebla,#ddd)}
 .inet-ficha img{width:64px;height:auto;flex:none;border-radius:6px;background:#fff}
 .inet-ficha .que{flex:1 1 auto;min-width:0;font-size:14px}.inet-ficha small{display:block;color:var(--suave,#777);font-size:12px;margin-top:2px}
-.inet-ficha .notas-inet{line-height:1.35}.inet-ficha .btn{min-height:36px;padding:0 10px;font-size:13px;margin:6px 6px 0 0}
+.inet-ficha .notas-inet,.inet-ficha .desc-inet{line-height:1.35}.inet-ficha .btn{min-height:36px;padding:0 10px;font-size:13px;margin:6px 6px 0 0}
 .inet-precios{list-style:none;margin:0;padding:0}.inet-precios li{padding:6px 0;border-top:1px solid var(--niebla,#ddd);font-size:13px;overflow-wrap:anywhere}
 .inet-precios .tienda{display:inline-block;font-weight:600;margin-right:6px}.inet-precios .cifra{display:block;color:var(--suave,#777)}
 .inet-sug{margin:10px 0;padding:10px;border-radius:8px;background:rgba(0,0,0,.04);font-size:14px}.inet-sug small{display:block;color:var(--suave,#777);font-size:12px;margin-top:4px}

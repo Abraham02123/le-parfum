@@ -30,6 +30,7 @@ sys.path.insert(0, str(AQUI))
 import precio_tienda as L      # noqa: E402  L.pedir (petición simple con reintentos), L.json_tras, L._ficha (Liverpool)
 import calcular_precios as CP  # noqa: E402  CP.precios(referencia) → (con caja, sin caja, %, %): la regla vigente
 from fotos_pedidos import gh, palabras, REPO, RAMA   # noqa: E402  mismo repositorio privado y misma sesión de GitHub
+import presentar as P          # noqa: E402  notas en español, familia, épocas, concentración y descripción (= catálogo)
 
 ARCHIVO = 'busquedas.json'
 POR_VUELTA = 2          # búsquedas por vuelta: cada una tarda ~30-60 s (pausas para que Amazon y Bing no corten)
@@ -228,40 +229,195 @@ def amazon(texto, cuantos=6):
     return out[:cuantos]
 
 
-def sugerido(ofertas, texto):
-    """La regla de la tienda sobre la mejor referencia. Orden: Liverpool con TODAS las palabras buscadas → Amazon con
-    todas → Liverpool parecido → Amazon parecido (marcado «exacto: no»). Dentro de una tienda manda el parecido; a igual
-    parecido, el frasco solo gana al kit (Armaf 1-dic: quitar el kit primero hacía saltar a OTRO perfume, «Odyssey para
-    hombre»), y después el tamaño más cercano a 100 ml. Liverpool cobra el estuche como el frasco (mediana 1,00, 29-nov)."""
+SEPHORA = 'https://www.sephora.com.mx'
+# Palabras que no distinguen una marca de Sephora («jo-malone-london» = Jo Malone) y nombres que la gente escribe
+# distinto del de Sephora (la página corta los acentos: Lancôme → «lanc»).
+SEPH_GENERICAS = {'london', 'paris', 'perfumes', 'fragrances', 'beauty', 'cosmetics', 'collection', '1'}
+SEPH_ALIAS = {'lancome': 'lanc', 'armani': 'giorgio-armani', 'dolce': 'dolceandgabbana', 'gabbana': 'dolceandgabbana',
+              'zadig': 'zadigandvoltaire', 'ysl': 'yves-saint-laurent', 'boss': 'hugo-boss', 'kiehls': 'kiehl',
+              'paco': 'rabanne', 'gaultier': 'jean-paul-gaultier', 'kilian': 'kilian-paris', 'jacobs': 'marc-jacobs-perfumes'}
+ES_FRAGANCIA = re.compile(r'eau de|parfum|perfume|cologne|colonia|elixir|extrait|toilette|fragancia|\bedp\b|\bedt\b', re.I)
+
+
+def _cache(nombre, dias, traer):
+    """Lo leído de Sephora se guarda en cache_fragrantica/ (ignorada por git): la lista de marcas 7 días, los productos
+    de una marca 1 día (los precios cambian poco y la página de una marca pesa 1-2 MB)."""
+    CACHE_MARCAS.mkdir(exist_ok=True)
+    arch = CACHE_MARCAS / nombre
+    if arch.exists() and time.time() - arch.stat().st_mtime < dias * 86400:
+        return json.loads(arch.read_text(encoding='utf-8'))
+    v = traer()
+    arch.write_text(json.dumps(v, ensure_ascii=False), encoding='utf-8')
+    return v
+
+
+def sephora(texto, pistas=(), cuantos=3):
+    """Sephora México (1-dic, pedido del dueño: «una tienda física tiene más peso» que Amazon). Medido 1-dic: es la
+    ÚNICA de las tiendas que nombró que se deja leer (Coppel 403, Suburbia manda a iniciar sesión, Bodega Aurrera y
+    Sam's devuelven una página de bloqueo, Costco necesita un navegador completo, Soriana no tiene búsqueda legible).
+    Su buscador no trae productos legibles, pero la página de cada MARCA sí (hasta 300 productos con nombre y precio).
+    Solo tiene 127 marcas, casi todas de diseñador (Dior, Carolina Herrera, YSL, Valentino…): ninguna árabe.
+    Cómo: se reconoce la marca (en el texto o en las pistas: marca de la ficha y de Liverpool), se leen sus productos,
+    se eligen los perfumes con las palabras buscadas y se abre la página de los mejores para el precio de CADA tamaño
+    (el de la lista es el del tamaño más chico: Born in Roma 930 = 10 ml; 100 ml = 4.100)."""
+    marcas = _cache('_sephora_marcas.json', 7, lambda: sorted(
+        {s for s in re.findall(r'categories/marcas/([a-z0-9-]+)', pedir(SEPHORA + '/categories/marcas/')) if len(s) >= 3}))
+    crudas = lambda s: re.sub(r'[^a-z0-9 ]', ' ', s.lower()).split()
+    esenciales = lambda s: [w for w in s.split('-') if w not in SEPH_GENERICAS] or s.split('-')
+    elegidas = []
+    for fuente in list(pistas) + [texto]:                 # primero la marca de la ficha y de Liverpool, después el texto
+        ws = crudas(fuente)
+        for s in [SEPH_ALIAS[w] for w in ws if w in SEPH_ALIAS] + [s for s in marcas if all(w in ws for w in esenciales(s))]:
+            if s in marcas and s not in elegidas: elegidas.append(s)
+    out = []
+    for slug in elegidas[:2]:
+        def traer():
+            t = pedir(f'{SEPHORA}/categories/marcas/{slug}?listview=true&sz=300&start=0')
+            vistos = {}
+            for ch in t.split('data-cnstrc-item-id="')[1:]:
+                pid = ch[:ch.find('"')]
+                nm = re.search(r'data-cnstrc-item-name="([^"]+)"', ch[:400])
+                br = re.search(r'data-brand="([^"]*)"', ch)
+                if nm and pid.isdigit() and pid not in vistos:
+                    vistos[pid] = [pid, html.unescape(nm.group(1)), html.unescape(br.group(1)) if br else '']
+            return list(vistos.values())
+        prods = _cache(f'sephora_{slug}.json', 1, traer)
+        time.sleep(1)
+        # Las 3 primeras fichas de CADA página de marca son de otras marcas (un carrusel de anuncios): se queda la marca
+        # que más se repite en la página, que es la de la página.
+        from collections import Counter
+        dueña = Counter(b for _, _, b in prods).most_common(1)
+        prods = [x for x in prods if dueña and x[2] == dueña[0][0]]
+        de_marca = set(crudas(slug.replace('-', ' ')) + crudas(dueña[0][0] if dueña else ''))
+        resto = [w for w in palabras(texto) if w not in de_marca] or palabras(texto)
+        total = len(set(palabras(texto)))
+        cands = []
+        for pid, nombre, marca in prods:
+            if not ES_FRAGANCIA.search(nombre) or NO_FRASCO.search(nombre): continue
+            p, n = parecido(texto, nombre + ' ' + marca)
+            if not n or p * 2 < n: continue
+            cubiertas, largo = cubre(resto, nombre)
+            cands.append((-p, -cubiertas, largo - cubiertas, pid, nombre, marca, p))
+        cands.sort()
+        for _, _, sobra, pid, nombre, marca, p in cands[:cuantos]:
+            time.sleep(1.5)
+            try: t = pedir(f'{SEPHORA}/products-{pid}.html')
+            except Exception: continue
+            tam = {a: re.sub(r'\s+', ' ', b).strip() for a, b in
+                   re.findall(r'data-pid="(\d+)"[^>]*>\s*([^<]{1,30}?)\s*</option>', t)}
+            precios = []
+            for ch in t.split('data-carouselpid="')[1:]:
+                pr = re.search(r'itemprop="price" content="([\d.]+)"', ch[:1500])
+                # El tamaño: en la lista desplegable (varios tamaños) o al final del nombre («… BY DIOR - 100 ML»).
+                nm = re.search(r'itemprop="name" content="[^"]*?-\s*([\d.,]+\s*ML)"', ch[:1500], re.I)
+                medida = tam.get(ch[:ch.find('"')]) or (nm.group(1) if nm else '')
+                agotado = 'OutOfStock' in ch[:1500]
+                if pr: precios.append((medida + (' (agotado)' if agotado else ''), float(pr.group(1))))
+            if not precios:                                # producto de un solo tamaño
+                pr = re.search(r'itemprop="price" content="([\d.]+)"', t)
+                d = re.search(r'"dimension":"([^"]*)"', t)
+                if pr: precios.append((d.group(1) if d else '', float(pr.group(1))))
+            for medida, precio in precios:
+                pre = '' if nombre.lower().startswith(marca.lower()) else marca.title() + ' '   # «Valentino Valentino Born…»
+                o = {'tienda': 'Sephora México', 'titulo': f'{pre}{nombre.title()} {medida}'.strip(),
+                     'ml': ml_de(medida), 'precio': precio, 'coincide': p, 'sobra': sobra,
+                     'enlace': f'{SEPHORA}/products-{pid}.html'}
+                if precio > 0 and not any((x['titulo'], x['precio']) == (o['titulo'], o['precio']) for x in out):
+                    out.append(o)
+        if out: break
+    return out
+
+
+def precios_propios(ruta_csv=AQUI.parent / 'precios.csv'):
+    """Lo que la TIENDA ya sabe del precio, con la misma cuenta que el catálogo (armar_catalogo.precio_buscador):
+    su precio en precios.csv, la lista de 131 marcas del dueño y el estimado por su marca."""
+    import csv
+    from fractions import Fraction
+    en_tienda, lista = {}, {}
+    if ruta_csv.exists():
+        for r in csv.DictReader(ruta_csv.read_text(encoding='utf-8-sig').splitlines()):
+            try: en_tienda[int(str(r.get('id', '')).strip())] = (int(float(r['sin caja'])), int(float(r['con caja'])))
+            except (ValueError, KeyError, TypeError): pass
+    arch = AQUI / 'precio_lista_131_marcas.csv'
+    if CP.USAR_LISTA_131 and arch.exists():
+        for r in csv.DictReader(arch.read_text(encoding='utf-8-sig').splitlines()):
+            try: lista[int(r['id'].strip())] = (int(round(float(r['precio']))), (r.get('tienda') or '').strip(), r['tipo'].strip())
+            except (ValueError, KeyError): pass
+    estimar = CP.estimador_por_marca(ruta_csv)[0] if ruta_csv.exists() else None
+    desconocida = estimar('\x00 marca que no existe') if estimar else None
+    return {'en_tienda': en_tienda, 'lista': lista, 'estimar': estimar, 'desconocida': desconocida, 'Fraction': Fraction}
+
+
+FISICAS = ('Liverpool', 'Sephora México')
+
+
+def _elegir(ofertas, tienda, total, exacto, conc=None):
+    cand = [o for o in ofertas if o['tienda'] == tienda and o.get('precio')]
+    if not cand: return None
+    mejor = max(o.get('coincide', 0) for o in cand)
+    if exacto and mejor < total: return None
+    cand = [o for o in cand if o.get('coincide', 0) == mejor]
+    cand = [o for o in cand if not NO_FRASCO.search(o['titulo'])] or cand
+    if conc:   # la ficha dice la concentración (Sauvage Eau de Parfum): el precio de ESA, no el del Parfum ni el del EDT
+        cand = [o for o in cand if P.concentracion_de(o['titulo']) == conc] or cand
+    return min(cand, key=lambda o: (o.get('sobra', 0), abs((o.get('ml') or 100) - 100)))
+
+
+def sugerido(ofertas, texto, ficha=None, propios=None):
+    """El precio sugerido, en este orden (1-dic, dueño: «amazon no es fiable como fuente de información, una tienda física
+    tiene más peso»; y la regla del catálogo del 29-nov: sin Liverpool → lista del dueño → estimado por marca):
+      1. el precio que la tienda YA tiene para ese perfume (precios.csv) — si ya lo vende, no se inventa otro;
+      2. Liverpool con todas las palabras buscadas;   3. Sephora México con todas;
+      4. la lista de 131 marcas del dueño (precio de otras tiendas que él juntó);
+      5. el estimado por su marca (promedio de lo que la tienda cobra de esa marca), solo si la marca ya tiene precios;
+      6. Amazon con todas las palabras (se avisa: poco fiable);   7. tienda física parecida;   8. Amazon parecido.
+    Dentro de una tienda manda el parecido; a igual parecido, el frasco solo gana al kit (Armaf 1-dic: quitar el kit
+    primero hacía saltar a OTRO perfume), la concentración de la ficha, menos palabras de sobra y el tamaño más cercano
+    a 100 ml. Liverpool cobra el estuche como el frasco (mediana 1,00, 29-nov)."""
     total = len(set(palabras(texto)))
-    for exacto in (True, False):
-        for tienda in ('Liverpool', 'Amazon México'):
-            cand = [o for o in ofertas if o['tienda'] == tienda and o.get('precio')]
-            if not cand: continue
-            mejor = max(o.get('coincide', 0) for o in cand)
-            if exacto and mejor < total: continue
-            cand = [o for o in cand if o.get('coincide', 0) == mejor]
-            cand = [o for o in cand if not NO_FRASCO.search(o['titulo'])] or cand
-            o = min(cand, key=lambda o: abs((o.get('ml') or 100) - 100))
-            break
-        else:
-            continue
-        break
-    else:
-        return None
-    con, sin, _, _ = CP.precios(int(round(o['precio'])))
-    return {'con': int(con), 'sin': int(sin), 'referencia': int(round(o['precio'])), 'de': tienda,
-            'exacto': o.get('coincide', 0) >= total, 'ml': o.get('ml'), 'titulo': o['titulo'], 'enlace': o['enlace'],
-            'kit': bool(NO_FRASCO.search(o['titulo']))}
+    conc = P.concentracion_de(ficha['nombre']) if ficha else None
+    fid = ficha.get('fid') if ficha else None
+    pr = propios or {}
+
+    def con_regla(ref, de, aviso=None, o=None, exacto=True):
+        con, sin, _, _ = CP.precios(pr['Fraction'](int(round(ref))) if pr.get('Fraction') else int(round(ref)))
+        r = {'con': int(con), 'sin': int(sin), 'referencia': int(round(ref)), 'de': de, 'exacto': exacto, 'aviso': aviso}
+        if o: r.update({'ml': o.get('ml'), 'titulo': o['titulo'], 'enlace': o['enlace'], 'kit': bool(NO_FRASCO.search(o['titulo']))})
+        return r
+
+    if fid and fid in pr.get('en_tienda', {}):
+        sin, con = pr['en_tienda'][fid]
+        # Además, lo que daría la regla con el mercado de hoy, para ver si el precio guardado quedó viejo.
+        mercado = sugerido(ofertas, texto, ficha, {**pr, 'en_tienda': {}})
+        return {'con': con, 'sin': sin, 'referencia': None, 'de': 'tu lista de precios', 'exacto': True,
+                'aviso': 'ya lo tienes con precio en tu lista: es el tuyo, no se recalculó', 'mercado': mercado}
+    for tienda in FISICAS:
+        o = _elegir(ofertas, tienda, total, True, conc)
+        if o: return con_regla(o['precio'], tienda, None, o)
+    if fid and fid in pr.get('lista', {}):
+        ref, tienda, tipo = pr['lista'][fid]
+        return con_regla(ref, f'tu lista de marcas ({tienda or "otras tiendas"})',
+                         None if tipo == 'real' else 'ese precio de tu lista es aproximado')
+    if ficha and pr.get('estimar'):
+        ref = pr['estimar'](ficha['marca'])
+        if ref != pr['desconocida']:
+            return con_regla(ref, f'el promedio de {ficha["marca"]} en tu tienda',
+                             'ninguna tienda física lo tiene con ese nombre: es un estimado por su marca')
+    o = _elegir(ofertas, 'Amazon México', total, True, conc)
+    if o: return con_regla(o['precio'], 'Amazon México',
+                           'ninguna tienda física lo tiene: se usó Amazon, que no es fuente fiable (suele ser más barato o de importación)', o)
+    for tienda in FISICAS + ('Amazon México',):
+        o = _elegir(ofertas, tienda, total, False, conc)
+        if o: return con_regla(o['precio'], tienda, None, o, exacto=False)
+    return None
 
 
-def buscar(texto, base_fids=None, arabes=None):
+def buscar(texto, base_fids=None, arabes=None, propios=None):
     res = {'fichas': [], 'ofertas': [], 'avisos': []}
     for nombre, fn in (('Liverpool', liverpool), ('Amazon México', amazon)):
         try: res['ofertas'] += fn(texto)
         except Exception as e: res['avisos'].append(f'{nombre} no respondió: {str(e)[:80]}')
         time.sleep(2)
-    res['sugerido'] = sugerido(res['ofertas'], texto)
     # Formas de pedirle a Bing la ficha, de la más literal a la más ayudada. Bing cambia lo que devuelve (Khamrah Dukhan,
     # 1-dic: «Khamrah Dukhan» no trajo su ficha y «Lattafa Khamrah Dukhan» sí): si el texto no trae la marca, se la
     # toma de la primera palabra de un producto de tienda que coincide entero.
@@ -311,23 +467,55 @@ def buscar(texto, base_fids=None, arabes=None):
             res['avisos'].append(f'Fragrantica no respondió para {url}: {str(e)[:80]}')
     for f in res['fichas']:
         f['exacto'] = bool(entero(f['fuente']))
+        try: f.update(como_catalogo(f))
+        except Exception as e: res['avisos'].append(f'No se pudo preparar la ficha {f.get("fid")}: {str(e)[:60]}')
+    ficha = next((f for f in res['fichas'] if f['exacto']), None)
+    # Sephora, después de la ficha: su marca (Dior, Carolina Herrera…) ayuda a encontrar la página de la marca.
+    pistas = [f['marca'] for f in res['fichas'] if f.get('exacto')]
+    pistas += [o['titulo'] for o in res['ofertas'] if o['tienda'] == 'Liverpool' and o.get('coincide', 0) >= len(tw)][:1]
+    try: res['ofertas'] += sephora(texto, pistas)
+    except Exception as e: res['avisos'].append(f'Sephora no respondió: {str(e)[:80]}')
+    res['sugerido'] = sugerido(res['ofertas'], texto, ficha, propios)
     return res
 
 
+def como_catalogo(f):
+    """La ficha con lo MISMO que muestra el catálogo (1-dic, dueño: «si busco uno en internet, automáticamente tener ya
+    foto, fragancias y todo lo que mostramos en el catálogo»): notas y acordes en español, familia, épocas del año,
+    concentración y descripción, hechas con presentar.py, el mismo código que arma el catálogo."""
+    x = {k: list(f.get(k) or []) for k in ('salida', 'corazon', 'fondo', 'acordes')}
+    fam = next((P.FAMILIA[a] for a in x['acordes'] if a in P.FAMILIA), None)
+    gen = f.get('genero') if f.get('genero') in P.PARA else 'unisex'
+    p = {'nombre': f.get('nombre') or '', 'marca': f.get('marca') or '', 'genero': gen, 'familia': fam, 'anio': f.get('anio')}
+    return {'familia': fam, 'concentracion': P.concentracion_de(p['nombre']),
+            'notas_salida': ', '.join(P.lista_es(x['salida'])) or None,
+            'notas_corazon': ', '.join(P.lista_es(x['corazon'])) or None,
+            'notas_fondo': ', '.join(P.lista_es(x['fondo'])) or None,
+            'acordes_es': [P.cap(P.tr(a)) for a in x['acordes']], 'temporadas': P.temporadas(x['acordes']),
+            'descripcion': P.descripcion(p, x) if p['nombre'] else None}
+
+
 def base_local():
-    """fid → marca/nombre de los 24.063 + extra, para decir «ya está en tu lista» en vez de ofrecerlo como nuevo; y las
-    marcas árabes (la tienda las separa)."""
+    """fid → ficha de los 24.063 + extra, para decir «ya está en tu lista» en vez de ofrecerlo como nuevo y mostrarlo
+    con sus notas, acordes, año y género (1-dic: antes solo marca y nombre); las marcas árabes (la tienda las separa);
+    y lo que la tienda ya sabe de su precio (precios_propios)."""
     with gzip.open(AQUI / 'todos.json.gz', 'rt', encoding='utf-8') as fh:
         todos = json.load(fh)
     nombres = json.loads((AQUI / 'nombres.json').read_text(encoding='utf-8')) if (AQUI / 'nombres.json').exists() else {}
-    fids = {x['fid']: {'marca': nombres.get(str(x['fid']), {}).get('marca', x.get('marca_slug')),
-                       'nombre': nombres.get(str(x['fid']), {}).get('nombre', x.get('nombre_slug'))} for x in todos}
+    campos = ('genero', 'anio', 'acordes', 'salida', 'corazon', 'fondo', 'votos', 'nota')
+    fids = {int(x['fid']): {'marca': nombres.get(str(x['fid']), {}).get('marca', x.get('marca_slug')),
+                            'nombre': nombres.get(str(x['fid']), {}).get('nombre', x.get('nombre_slug')),
+                            **{k: x.get(k) for k in campos}} for x in todos}
     for arch in ('extra.json', 'extra_internet.json'):
         if (AQUI / arch).exists():
             for x in json.loads((AQUI / arch).read_text(encoding='utf-8')):
-                fids[x['fid']] = {'marca': x['marca'], 'nombre': x['nombre']}
+                fids[int(x['fid'])] = {'marca': x['marca'], 'nombre': x['nombre'], **{k: x.get(k) for k in campos}}
     arabes = {x['marca_slug'] for x in todos if x.get('arabe')}
-    return fids, arabes
+    try: propios = precios_propios()
+    except Exception as e:
+        print('buscar en internet: no se leyeron los precios propios (el sugerido saldrá solo de las tiendas):', e)
+        propios = None
+    return fids, arabes, propios
 
 
 def main():
@@ -344,11 +532,11 @@ def main():
     if not isinstance(datos, dict): datos = {'busquedas': datos if isinstance(datos, list) else []}   # archivo con otra forma: no reventar
     pend = [b for b in datos.get('busquedas', []) if b.get('estado') == 'pendiente'][:POR_VUELTA]
     if not pend: return
-    fids, arabes = base_local()
+    fids, arabes, propios = base_local()
     hechas = {}
     for b in pend:
         t0 = time.time()
-        r = buscar(b.get('texto', ''), fids, arabes)
+        r = buscar(b.get('texto', ''), fids, arabes, propios)
         hechas[b['id']] = {'estado': 'lista', 'resultado': r, 'hecha': datetime.now(timezone.utc).isoformat(timespec='seconds')}
         print(f'buscar en internet: «{b.get("texto")}» → {len(r["fichas"])} fichas, {len(r["ofertas"])} precios, '
               f'{len(r["avisos"])} avisos ({time.time() - t0:.0f} s)')

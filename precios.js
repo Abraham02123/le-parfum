@@ -459,9 +459,12 @@
     if (items.some((o) => o.id === id && o.estado !== 'quitar')) return;
     if (f.ya_en_base) { cargarIndice().then(() => { agregar(id); pintarInternet(); }); return; }
     const s = inet.r.sugerido;
-    const { foto, ya_en_base, exacto, ...ficha } = f;   // lo que va a extra_internet.json: el mismo formato que extra.json
+    // Lo que va a extra_internet.json: el mismo formato que extra.json. Lo ya traducido para mostrar (familia, notas en
+    // español, épocas, descripción; 1-dic) no se guarda: el catálogo lo vuelve a hacer con la misma cuenta (presentar.py).
+    const { foto, ya_en_base, exacto, familia, concentracion, notas_salida, notas_corazon, notas_fondo, acordes_es,
+      temporadas, descripcion, ...ficha } = f;
     const o = { id, marca: f.marca, nombre: f.nombre, sin: s ? String(s.sin) : '', con: s ? String(s.con) : '', disp: 'no',
-      temp: L.TEMPORADAS.slice(), vis: true, estado: 'nuevo', orig: '', ml: '100', _ficha: ficha };
+      temp: (temporadas || []).length ? temporadas.slice() : L.TEMPORADAS.slice(), vis: true, estado: 'nuevo', orig: '', ml: '100', _ficha: ficha };
     items.push(o); anotar(o);
     aviso(`«${f.nombre}» agregado${s ? ` con el precio sugerido (${L.dinero(s.con, C)} con caja, ${L.dinero(s.sin, C)} sin caja)` : ' sin precio: ponle uno'}. Revísalo en «En la tienda» y pulsa Guardar.`, 'ok');
     pintarInternet();
