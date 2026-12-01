@@ -27,6 +27,15 @@ fi
 trap 'rmdir reconstruir.lock 2>/dev/null' EXIT
 export TIENDA_CANDADO_TOMADO=1   # publicar.sh no vuelve a pedirlo (30-nov)
 
+# 1-dic: foto para los perfumes de los pedidos que se escribieron a mano (pedidos.html). Trabaja sobre el repositorio
+# PRIVADO de pedidos y no toca esta carpeta, por eso va antes de la comprobación de «cambios sin publicar». Sin nada
+# pendiente es una consulta de ~1 s; un fallo aquí no frena la reconstrucción de la tienda.
+for c in python py /d/trading-ai-system/venv/Scripts/python.exe; do
+  if command -v "$c" >/dev/null 2>&1; then
+    FOTOS=$("$c" -I datos/fotos_pedidos.py 2>&1 | tail -n 12); [ -n "$FOTOS" ] && anotar "$FOTOS"; break
+  fi
+done
+
 if [ -n "$(git status --porcelain)" ]; then
   # Sin anotar cada 5 minutos lo mismo: solo si cambió el motivo.
   grep -q "cambios sin publicar" <(tail -n 1 "$LOG" 2>/dev/null) || anotar "la carpeta tiene cambios sin publicar: no se toca hasta que se publiquen"

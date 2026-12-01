@@ -42,6 +42,9 @@ window.TIENDA_CONFIG = {
   // Dónde guarda precios.html los cambios: tu repositorio de GitHub (usuario/nombre). Si mueves la tienda a otra
   // cuenta, cambia esto y crea una clave nueva para esa cuenta.
   repoGithub: 'Abraham02123/le-parfum',
+  // Pedidos (1-dic): van en OTRO repositorio, PRIVADO, porque llevan nombres y teléfonos de clientes (la tienda es
+  // pública). Lo abre pedidos.html con la misma clave del teléfono; la clave debe tener acceso también a este.
+  repoPedidos: 'Abraham02123/le-parfum-pedidos',
 
   // Promoción por cantidad (30-nov). El aviso sale arriba de la tienda desde «anunciar»; el descuento se aplica solo en
   // el carrito y en el mensaje de WhatsApp entre «desde» y «hasta» (ambos días incluidos); pasado «hasta» todo

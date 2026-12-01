@@ -1,0 +1,176 @@
+<!doctype html>
+<html lang="es-MX">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="robots" content="noindex">
+  <meta name="theme-color" content="#FBFAF8">
+  <title>Pedidos · Le Parfum</title>
+  <link rel="icon" type="image/png" href="img/logo_icono.png">
+  <link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:ital,wght@0,600;1,600&family=Jost:wght@300;400;500&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="estilos.css?v=0d81eaae">
+  <style>
+    /* Libreta de pedidos para el celular (1-dic, pedido del dueño): los de la página, los de WhatsApp y los de en
+       persona, con cualquier perfume (también los que no están en la lista) y un botón por cada paso del pedido. */
+    body { padding-bottom: 40px; }
+    .ed { max-width: 760px; margin: 0 auto; padding: 18px 16px 40px; }
+    .ed h1 { font: 400 30px/1.15 var(--serif); margin: 6px 0 4px; }
+    .ed .sub { color: var(--suave); margin: 0 0 14px; font-size: 15px; }
+    .arriba { display: flex; justify-content: space-between; gap: 10px; flex-wrap: wrap; margin: 0; }
+    .clave { background: var(--blanco); border: 1px solid var(--linea); border-radius: var(--r); padding: 14px 16px; margin-bottom: 14px; }
+    .clave summary { cursor: pointer; font-weight: 500; }
+    .clave p, .clave ol { margin: 8px 0; font-size: 14px; color: var(--suave); }
+    .clave ol { padding-left: 20px; } .clave li { margin: 4px 0; }
+    .clave input { width: 100%; box-sizing: border-box; padding: 12px; border: 1px solid var(--linea); border-radius: var(--r); background: var(--papel); margin: 6px 0 10px; }
+    .fila-btn { display: flex; gap: 10px; flex-wrap: wrap; }
+    .fila-btn a.btn { text-decoration: none; }
+    .estado-clave { font-size: 14px; margin: 0 0 12px; }
+    .estado-clave.ok { color: var(--salvia); } .estado-clave.mal { color: var(--error); }
+    .mensaje { padding: 10px 12px; border-radius: var(--r); margin: 0 0 12px; font-size: 14px; }
+    .mensaje.ok { background: #E8F1EA; color: #234A31; } .mensaje.mal { background: #FBEDEB; color: #7A2419; } .mensaje.info { background: var(--niebla); }
+    .resumen { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 8px; margin: 0 0 14px; }
+    .resumen div { background: var(--blanco); border: 1px solid var(--linea); border-radius: var(--r); padding: 10px; text-align: center; }
+    .resumen b { display: block; font: 500 20px/1.2 var(--sans); }
+    .resumen span { font-size: 12px; color: var(--suave); }
+    .chips { display: flex; gap: 6px; overflow-x: auto; padding-bottom: 4px; margin: 0 0 10px; }
+    .chips button { flex: none; border: 1px solid var(--linea); background: var(--blanco); border-radius: 999px; padding: 8px 12px; font-size: 14px; cursor: pointer; white-space: nowrap; }
+    .chips button[aria-pressed=true] { background: var(--oud); border-color: var(--oud); color: #fff; }
+    .buscar-lista { width: 100%; box-sizing: border-box; padding: 12px; border: 1px solid var(--linea); border-radius: var(--r); background: var(--blanco); font-size: 16px; margin: 0 0 12px; }
+    .nuevo-btn { width: 100%; margin: 0 0 14px; }
+    .pedido { background: var(--blanco); border: 1px solid var(--linea); border-radius: var(--r); padding: 12px 14px; margin-bottom: 12px; }
+    .pedido.e-entregado, .pedido.e-cancelado { opacity: .72; }
+    .pedido header { display: flex; justify-content: space-between; gap: 8px; align-items: baseline; flex-wrap: wrap; margin: 0 0 6px; }
+    .pedido h2 { font: 500 17px/1.3 var(--sans); margin: 0; }
+    .pedido .cuando { font-size: 13px; color: var(--suave); }
+    .insignia { display: inline-block; font-size: 13px; padding: 4px 10px; border-radius: 999px; margin: 0 0 8px; font-weight: 500; }
+    .linea { display: flex; gap: 10px; align-items: center; padding: 6px 0; border-top: 1px solid var(--niebla); }
+    .linea:first-of-type { border-top: 0; }
+    .foto { width: 56px; height: 56px; object-fit: contain; flex: none; background: var(--papel); border-radius: var(--r); }
+    .sin-foto { width: 56px; height: 56px; flex: none; background: var(--niebla); border-radius: var(--r); display: flex; align-items: center; justify-content: center; text-align: center; font-size: 10px; line-height: 1.2; color: var(--suave); padding: 2px; box-sizing: border-box; }
+    .linea .que { flex: 1 1 auto; min-width: 0; font-size: 14px; }
+    .linea .que small { display: block; color: var(--suave); font-size: 12px; }
+    .linea .cuanto { font-size: 14px; white-space: nowrap; }
+    .cuentas { font-size: 14px; margin: 8px 0 0; display: flex; gap: 4px 14px; flex-wrap: wrap; }
+    .cuentas .cobrar { color: var(--error); font-weight: 500; }
+    .notas { font-size: 13px; color: var(--suave); margin: 6px 0 0; white-space: pre-wrap; }
+    .pasos { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 6px; margin: 12px 0 0; }
+    .pasos button { border: 1px solid var(--linea); background: var(--papel); border-radius: var(--r); padding: 9px 6px; font-size: 13px; line-height: 1.25; cursor: pointer; text-align: left; }
+    .pasos button[aria-pressed=true] { border-width: 2px; font-weight: 500; }
+    .acciones { display: flex; gap: 8px; flex-wrap: wrap; margin-top: 10px; }
+    .acciones .btn { padding: 0 14px; min-height: 40px; font-size: 14px; text-decoration: none; }
+    .btn.peligro { color: var(--error); border-color: var(--error); }
+    .historial { font-size: 12px; color: var(--suave); margin: 8px 0 0; }
+    /* Colores de cada paso: rojo = no se sabe, ámbar = falta algo, verde = cobrado o entregado. */
+    .e-no_sabemos .insignia, .pasos [data-e=no_sabemos][aria-pressed=true] { background: #FBEDEB; color: #7A2419; border-color: #E3B4AC; }
+    .e-por_pedir .insignia, .pasos [data-e=por_pedir][aria-pressed=true] { background: #F6EBD9; color: #6A4A14; border-color: #E2C99A; }
+    .e-en_camino .insignia, .pasos [data-e=en_camino][aria-pressed=true] { background: #ECE6F3; color: #4B3466; border-color: #C9B9DD; }
+    .e-listo .insignia, .pasos [data-e=listo][aria-pressed=true] { background: #E3EEF6; color: #1F4766; border-color: #AFCBE0; }
+    .e-pagado .insignia, .pasos [data-e=pagado][aria-pressed=true] { background: #E8F1EA; color: #234A31; border-color: #B9D3BF; }
+    .e-entregado .insignia, .pasos [data-e=entregado][aria-pressed=true] { background: #DCEBDF; color: #1A3D27; border-color: #9DC2A6; }
+    .e-cancelado .insignia, .pasos [data-e=cancelado][aria-pressed=true] { background: var(--niebla); color: var(--suave); border-color: #CFCACD; }
+    /* Formulario de pedido nuevo o editado */
+    .form { background: var(--blanco); border: 1px solid var(--oud); border-radius: var(--r); padding: 14px; margin: 0 0 16px; }
+    .form h2 { font: 400 24px/1.2 var(--serif); margin: 0 0 10px; }
+    .campos { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 10px; }
+    .campos label { font-size: 13px; color: var(--suave); display: flex; flex-direction: column; gap: 4px; }
+    .campos input, .campos select, .campos textarea, .form textarea { width: 100%; min-width: 0; box-sizing: border-box; padding: 10px; border: 1px solid var(--linea); border-radius: var(--r); background: var(--papel); font-size: 16px; color: var(--tinta); font-family: inherit; }
+    .campos .ancho2 { grid-column: 1 / -1; }
+    .bloque { margin: 14px 0 0; }
+    .bloque > b { display: block; font-weight: 500; margin: 0 0 6px; }
+    .pegar summary { cursor: pointer; font-size: 14px; color: var(--oud); margin: 0 0 6px; }
+    .pegar textarea { min-height: 110px; }
+    .resultados .res { display: flex; gap: 10px; align-items: center; padding: 8px 0; border-top: 1px solid var(--niebla); }
+    .resultados .res .que { flex: 1 1 auto; min-width: 0; font-size: 14px; }
+    .resultados .res .que small { display: block; color: var(--suave); font-size: 12px; }
+    .resultados .res .botones { display: flex; flex-direction: column; gap: 4px; flex: none; }
+    .resultados .res .btn, .resultados .libre .btn { min-height: 36px; padding: 0 10px; font-size: 13px; }
+    .resultados .libre { padding: 10px 0 0; border-top: 1px solid var(--niebla); font-size: 14px; }
+    .item-form { display: grid; grid-template-columns: 56px minmax(0, 1fr); gap: 8px 10px; padding: 10px 0; border-top: 1px solid var(--niebla); }
+    .item-form .nombre { font-size: 14px; } .item-form .nombre small { display: block; color: var(--suave); font-size: 12px; }
+    .item-form .ajustes { grid-column: 1 / -1; display: grid; grid-template-columns: 1.3fr .8fr 1fr auto; gap: 6px; align-items: end; }
+    .item-form .ajustes label { font-size: 12px; color: var(--suave); display: flex; flex-direction: column; gap: 3px; }
+    .item-form .ajustes input, .item-form .ajustes select { width: 100%; min-width: 0; box-sizing: border-box; padding: 8px; border: 1px solid var(--linea); border-radius: var(--r); background: var(--papel); font-size: 16px; }
+    .item-form .quitar { border: 1px solid var(--linea); background: var(--blanco); border-radius: var(--r); height: 40px; width: 40px; font-size: 18px; cursor: pointer; }
+    .item-form .foto-btn { grid-column: 1 / -1; font-size: 13px; }
+    .total-form { font-size: 16px; margin: 12px 0 0; }
+    .form .fila-btn { margin-top: 14px; }
+    .form .fila-btn .btn { flex: 1 1 140px; }
+    .vacio { color: var(--suave); text-align: center; padding: 30px 10px; }
+  </style>
+</head>
+<body>
+  <main class="ed">
+    <p class="arriba"><a href="./">← Volver a la tienda</a><a href="precios.html">Perfumes y precios →</a></p>
+    <h1>Pedidos</h1>
+    <p class="sub">Los pedidos de la página, de WhatsApp y de en persona, en un solo lugar. Cualquier perfume, aunque no esté en la tienda: escribe su nombre y se guarda para conseguirlo. Solo lo ven ustedes: se guarda en un archivo privado, no en la tienda.</p>
+
+    <details class="clave" id="caja-clave">
+      <summary id="titulo-clave">Clave para ver y guardar pedidos</summary>
+      <p>Es la misma clave de GitHub de «Perfumes y precios». Si ya la pusiste en este teléfono, aquí ya está.</p>
+      <p><b>Solo la primera vez:</b> tu clave tiene que poder abrir también el archivo privado de los pedidos (<b>le-parfum-pedidos</b>).</p>
+      <ol>
+        <li>Mantén apretado el botón de abajo y elige <b>Abrir en Chrome</b>. Entra con la cuenta <b>Abraham02123</b> si te lo pide.</li>
+        <li>Toca el nombre de tu clave (por ejemplo «precios tienda»). Si hay dos claves, una por cada teléfono, haz esto con las dos.</li>
+        <li>En <b>Repository access</b> toca <b>Edit</b>, abre la lista y marca también <b>le-parfum-pedidos</b> (deja marcado <b>le-parfum</b>).</li>
+        <li>Toca <b>Save</b> (o <b>Update</b>) y vuelve aquí. La clave sigue siendo la misma: no hay que volver a pegarla.</li>
+      </ol>
+      <p class="fila-btn"><a class="btn btn-borde" href="https://github.com/settings/personal-access-tokens" target="_blank" rel="noopener">Abrir mis claves en GitHub</a></p>
+      <p>Si este teléfono todavía no tiene clave, pégala aquí:</p>
+      <input id="token" type="password" autocomplete="off" spellcheck="false" placeholder="github_pat_…">
+      <div class="fila-btn">
+        <button class="btn btn-tinta" id="guardar-clave" type="button">Guardar en este teléfono</button>
+        <button class="btn btn-borde" id="olvidar-clave" type="button">Olvidar clave</button>
+      </div>
+    </details>
+    <p class="estado-clave" id="estado-clave" role="status"></p>
+    <div class="mensaje" id="mensaje" role="status" hidden></div>
+
+    <div id="app" hidden>
+      <div class="resumen" id="resumen"></div>
+      <button class="btn btn-tinta nuevo-btn" id="nuevo" type="button">+ Nuevo pedido</button>
+
+      <section class="form" id="form" hidden>
+        <h2 id="form-titulo">Nuevo pedido</h2>
+        <div class="campos">
+          <label>Cliente<input id="f-cliente" autocomplete="off" placeholder="Nombre"></label>
+          <label>Teléfono (WhatsApp)<input id="f-telefono" type="tel" inputmode="tel" autocomplete="off" placeholder="81 1234 5678"></label>
+          <label>Cómo llegó<select id="f-origen"></select></label>
+          <label>Cómo va<select id="f-estado"></select></label>
+        </div>
+
+        <div class="bloque">
+          <b>Perfumes</b>
+          <div id="f-items"></div>
+          <details class="pegar" id="pegar">
+            <summary>¿Llegó por la página? Pega aquí el mensaje de WhatsApp y se llena solo</summary>
+            <textarea id="f-mensaje" placeholder="Hola, quiero hacer este pedido:&#10;- 1 × Lattafa · Khamrah, con caja: $1,200&#10;Total: $1,200"></textarea>
+            <div class="fila-btn"><button class="btn btn-borde" id="leer-mensaje" type="button">Leer el mensaje</button></div>
+          </details>
+          <div class="campos" style="margin-top:8px"><label class="ancho2">Agregar un perfume: escribe la marca o el nombre<input id="f-buscar" type="search" autocomplete="off" placeholder="Ej.: khamrah, sauvage, 212 vip"></label></div>
+          <div class="resultados" id="f-resultados"></div>
+        </div>
+
+        <div class="campos bloque">
+          <label>Descuento (pesos)<input id="f-descuento" inputmode="numeric" placeholder="0"></label>
+          <label>Ya dio de anticipo (pesos)<input id="f-anticipo" inputmode="numeric" placeholder="0"></label>
+          <label class="ancho2">Notas<textarea id="f-notas" rows="2" placeholder="Dirección, día de entrega, a quién se lo encargamos…"></textarea></label>
+        </div>
+        <p class="total-form" id="f-total"></p>
+        <div class="fila-btn">
+          <button class="btn btn-tinta" id="f-guardar" type="button">Guardar pedido</button>
+          <button class="btn btn-borde" id="f-cancelar" type="button">Cancelar</button>
+        </div>
+        <input id="f-archivo" type="file" accept="image/*" hidden>
+      </section>
+
+      <div class="chips" id="chips" role="tablist" aria-label="Qué pedidos ver"></div>
+      <input class="buscar-lista" id="buscar" type="search" placeholder="Buscar por cliente o perfume" autocomplete="off">
+      <div id="lista"></div>
+    </div>
+  </main>
+
+  <script src="config.js?v=b3cbcd14"></script>
+  <script src="logica.js?v=0344991d"></script>
+  <script src="pedidos.js?v=89e08891"></script>
+</body>
+</html>
