@@ -46,6 +46,10 @@ window.TIENDA_CONFIG = {
   // pública). Lo abre pedidos.html con la misma clave del teléfono; la clave debe tener acceso también a este.
   repoPedidos: 'Abraham02123/le-parfum-pedidos',
 
+  // Contador propio de visitas (1-dic): dirección del contador en Cloudflare (contador/worker.js). Vacío = no se cuenta nada.
+  // Lo que junta se ve en estadisticas.html. Los teléfonos con la clave de GitHub puesta no se cuentan (ver contar.js).
+  contadorUrl: '',
+
   // Promoción por cantidad (30-nov). El aviso sale arriba de la tienda desde «anunciar»; el descuento se aplica solo en
   // el carrito y en el mensaje de WhatsApp entre «desde» y «hasta» (ambos días incluidos); pasado «hasta» todo
   // desaparece solo. escalones = [perfumes, % de descuento]: con 5 o más se queda el último. null = sin promoción.

@@ -72,6 +72,7 @@
   }
   function alternarFav(id) {
     id = String(id);
+    if (window.Contar) { const p = catalogo.find((x) => String(x.id) === id); Contar('favorito', p ? nombreCompleto(p) : id, favs.has(id) ? 'quitado' : 'guardado'); }
     if (favs.has(id)) { favs.delete(id); aviso('Quitado de tus guardados'); } else { favs.add(id); aviso('Guardado: lo encuentras en la pestaña ♥ Guardados'); }
     try { localStorage.setItem('tienda_favoritos', JSON.stringify([...favs])); } catch { /* sin espacio: siguen en memoria */ }
     $$(`[data-fav="${id}"]`).forEach((b) => b.setAttribute('aria-pressed', favs.has(id)));
@@ -118,12 +119,25 @@
       </div></article>`;
   }
 
+  // Para el contador (contar.js): los filtros elegidos, en palabras; vacío si no hay ninguno.
+  const describirFiltros = () => [
+    f.categoria !== 'todos' && `categoría: ${f.categoria}`,
+    f.marcas.length && `marca: ${f.marcas.join(', ')}`,
+    f.familias.length && `olor: ${f.familias.join(', ')}`,
+    f.temporadas.length && `temporada: ${f.temporadas.join(', ')}`,
+    f.concentraciones.length && `concentración: ${f.concentraciones.join(', ')}`,
+    f.tamanos.length && `tamaño: ${f.tamanos.join(', ')}`,
+    (f.min || f.max) && `precio: ${f.min || 0} a ${f.max || 'más'}`,
+    f.soloDisponibles && 'solo disponibles',
+    f.orden !== 'destacados' && `orden: ${f.orden}`,
+  ].filter(Boolean).join(' · ');
   function pintar() {
     const lista = f.categoria === 'favoritos'
       ? L.filtrar(catalogo, { ...f, categoria: 'todos' }).filter((p) => favs.has(String(p.id)))
       : L.filtrar(catalogo, f);
     $('#conteo').textContent = `${lista.length} ${lista.length === 1 ? 'perfume' : 'perfumes'}`;
     $('#ver-resultados').textContent = `Ver ${lista.length} ${lista.length === 1 ? 'perfume' : 'perfumes'}`;
+    if (window.Contar) { Contar.buscar(f.q, lista.length); Contar.filtros(describirFiltros(), lista.length); }
     $('#rejilla').innerHTML = lista.slice(0, visibles).map(tarjeta).join('');
     const quedan = lista.length - visibles;
     $('#mas').hidden = quedan <= 0;
@@ -142,6 +156,7 @@
   const piramide = (t, notas) => notas ? `<div class="capa-nota"><h4>${t}</h4><p>${notas.split(',').map((n) => `<span>${esc(n.trim())}</span>`).join('')}</p></div>` : '';
   function abrirFicha(id) {
     const p = catalogo.find((x) => String(x.id) === String(id)); if (!p) return;
+    window.Contar && Contar('ficha', nombreCompleto(p), p.id);
     const d = L.disponibilidad(p);
     const acordes = (p.acordes || []).slice(0, 5);
     const parecidos = catalogo.filter((x) => x.id !== p.id && x.familia === p.familia && x.genero === p.genero)
@@ -198,6 +213,7 @@
   function agregar(id, caja) {
     caja = caja === 'con' ? 'con' : 'sin';
     const p = catalogo.find((x) => String(x.id) === String(id)); if (!p) return;
+    window.Contar && Contar('carrito', nombreCompleto(p), caja + ' caja', L.precioDe(p, caja));
     const l = carrito.find((x) => mismaLinea(x, id, caja));
     if (l) l.cantidad = Math.min(50, l.cantidad + 1); else carrito.push({ perfume_id: p.id, caja, cantidad: 1 });
     guardarCarrito(); pintarCarrito();
@@ -278,6 +294,7 @@
     const ahorro = r.descuento > 0 ? [`Me ahorro: ${dinero(r.descuento)} (${r.pct} % de descuento)`] : [];
     return ['Hola, quiero hacer este pedido:', ...lin, ...promo, `Total: ${dinero(r.total)}`, ...ahorro, ...(extra.length ? ['', ...extra] : [])].join('\n').trim();
   }
+  let ultimoPedido = null;   // para contar «pedido_enviado» al pulsar el botón de WhatsApp
   async function confirmar(e) {
     e.preventDefault();
     // «Omitir esto y hacer mi pedido»: se manda solo el pedido, sin nada de lo escrito en el formulario.
@@ -285,8 +302,11 @@
     const datos = omitir ? {} : Object.fromEntries([...new FormData(e.target).entries()].map(([k, v]) => [k, String(v).trim()]));
     const btn = $('#confirmar'); btn.disabled = true; $('#error-pedido').hidden = true;
     try {
+      const lineasContador = lineasValidas();
       const r = await D.crearPedido({ ...datos, items: lineasValidas().map((l) => ({ perfume_id: l.perfume_id, caja: l.caja, cantidad: l.cantidad })) });
       const enc = r.items.reduce((s, l) => s + (l.por_encargo || 0), 0);
+      ultimoPedido = { resumen: lineasContador.map((l) => `${l.cantidad} × ${nombreCompleto(l.p)} (${l.caja} caja)`).join(' · '), total: r.total };
+      window.Contar && Contar('pedido', ultimoPedido.resumen, D.modo, r.total);
       cerrar('#capa-pedido');
       if (D.modo === 'whatsapp') {
         $('#titulo-listo').textContent = 'Falta un paso: envíalo';
@@ -346,6 +366,7 @@
     $('#quiz-atras').hidden = quiz.paso === 0;
   }
   function responderQuiz(q, v) {
+    window.Contar && Contar('quiz', q, q === 'olor' ? (OLORES[+v] || [])[0] : q === 'precio' ? (PRESUPUESTOS[+v] || [])[0] : String(v || 'me da igual'));
     if (q === 'categoria') quiz.categoria = v;
     if (q === 'olor') quiz.familias = OLORES[+v][2];
     if (q === 'temporada') quiz.temporadas = v ? [v] : [];
@@ -442,6 +463,7 @@
       if (ver) { if (ver.tagName === 'A' && (e.ctrlKey || e.metaKey || e.shiftKey)) return; e.preventDefault(); abrirFicha(ver.dataset.ver); return; }
       if (e.target.closest('[data-abrir-quiz]')) { $('#abrir-quiz').click(); return; }
       if (comp) {
+        window.Contar && Contar('compartir', comp.dataset.compartir);
         const url = new URL('p/' + comp.dataset.compartir + '.html', location.href).href;
         (navigator.clipboard ? navigator.clipboard.writeText(url) : Promise.reject()).then(() => aviso('Enlace copiado'), () => prompt('Copia este enlace:', url));
       }
@@ -454,14 +476,14 @@
       l.cantidad = Math.min(50, l.cantidad + +b.dataset.c);
       carrito = carrito.filter((x) => x.cantidad > 0); guardarCarrito(); pintarCarrito();
     });
-    $('#abrir-carrito').addEventListener('click', () => abrir('#capa-carrito'));
-    $('#abrir-quiz').addEventListener('click', () => { quiz.paso = 0; pintarQuiz(); abrir('#capa-quiz'); });
+    $('#abrir-carrito').addEventListener('click', () => { window.Contar && Contar('abrir_carrito', null, null, lineasValidas().length); abrir('#capa-carrito'); });
+    $('#abrir-quiz').addEventListener('click', () => { window.Contar && Contar('quiz', 'abrió el test'); quiz.paso = 0; pintarQuiz(); abrir('#capa-quiz'); });
     $('#quiz-opciones').addEventListener('click', (e) => { const b = e.target.closest('[data-q]'); if (b) responderQuiz(b.dataset.q, b.dataset.v); });
     $('#quiz-atras').addEventListener('click', () => { quiz.paso = Math.max(0, quiz.paso - 1); pintarQuiz(); });
-    $('#ir-pagar').addEventListener('click', () => { cerrar('#capa-carrito'); abrir('#capa-pedido'); });
+    $('#ir-pagar').addEventListener('click', () => { window.Contar && Contar('ir_pagar', null, null, lineasValidas().reduce((s, l) => s + l.cantidad * L.precioDe(l.p, l.caja), 0)); cerrar('#capa-carrito'); abrir('#capa-pedido'); });
     $('#form-pedido').addEventListener('submit', confirmar);
     // Enviar por WhatsApp NO vacía el carrito (27-nov): el cliente puede volver, cambiar algo o no haberlo mandado.
-    $('#whatsapp-listo').addEventListener('click', () => { if (D.modo === 'whatsapp') setTimeout(() => cerrar('#capa-listo'), 400); });
+    $('#whatsapp-listo').addEventListener('click', () => { if (ultimoPedido) window.Contar && Contar('pedido_enviado', ultimoPedido.resumen, null, ultimoPedido.total); if (D.modo === 'whatsapp') setTimeout(() => cerrar('#capa-listo'), 400); });
     $('#vaciar-carrito').addEventListener('click', () => {
       if (!confirm('¿Quitar todos los perfumes de tu carrito?')) return;
       carrito = []; guardarCarrito(); pintarCarrito(); aviso('Carrito vacío');

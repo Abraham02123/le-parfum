@@ -1,0 +1,137 @@
+<!doctype html>
+<html lang="es-MX">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="robots" content="noindex">
+  <meta name="theme-color" content="#FBFAF8">
+  <title>Estadísticas · Le Parfum</title>
+  <link rel="icon" type="image/png" href="img/logo_icono.png">
+  <link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:ital,wght@0,600;1,600&family=Jost:wght@300;400;500&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="estilos.css?v=0d81eaae">
+  <style>
+    /* Estadísticas propias de la tienda (1-dic, pedido del dueño): quién entra, cuántas veces, qué mira, qué busca,
+       qué agrega al carrito y qué pide. Los datos los junta contar.js y los guarda el contador de Cloudflare. */
+    body { padding-bottom: 40px; }
+    .ed { max-width: 760px; margin: 0 auto; padding: 18px 16px 40px; }
+    .ed h1 { font: 400 30px/1.15 var(--serif); margin: 6px 0 4px; }
+    .ed h2 { font: 500 17px/1.3 var(--sans); margin: 0 0 2px; }
+    .ed .sub { color: var(--suave); margin: 0 0 14px; font-size: 15px; }
+    .arriba { display: flex; justify-content: space-between; gap: 10px; flex-wrap: wrap; margin: 0; }
+    .clave { background: var(--blanco); border: 1px solid var(--linea); border-radius: var(--r); padding: 14px 16px; margin-bottom: 14px; }
+    .clave summary { cursor: pointer; font-weight: 500; }
+    .clave p { margin: 8px 0; font-size: 14px; color: var(--suave); }
+    .clave input { width: 100%; box-sizing: border-box; padding: 12px; border: 1px solid var(--linea); border-radius: var(--r); background: var(--papel); margin: 6px 0 10px; }
+    .fila-btn { display: flex; gap: 10px; flex-wrap: wrap; }
+    .estado-clave { font-size: 14px; margin: 0 0 12px; }
+    .estado-clave.ok { color: var(--salvia); } .estado-clave.mal { color: var(--error); }
+    .chips { display: flex; gap: 6px; overflow-x: auto; padding-bottom: 4px; margin: 0 0 12px; }
+    .chips button { flex: none; border: 1px solid var(--linea); background: var(--blanco); border-radius: 999px; padding: 8px 14px; font-size: 14px; cursor: pointer; }
+    .chips button[aria-pressed=true] { background: var(--azul-marca); border-color: var(--azul-marca); color: #fff; }
+    .fichas { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 8px; margin: 0 0 14px; }
+    .fichas div { background: var(--blanco); border: 1px solid var(--linea); border-radius: var(--r); padding: 10px 8px; text-align: center; }
+    .fichas b { display: block; font: 500 22px/1.2 var(--sans); color: var(--tinta); }
+    .fichas span { font-size: 12px; color: var(--suave); line-height: 1.25; display: block; }
+    .bloque { background: var(--blanco); border: 1px solid var(--linea); border-radius: var(--r); padding: 14px; margin-bottom: 12px; }
+    .bloque .nota { font-size: 13px; color: var(--suave); margin: 0 0 10px; }
+    /* Barras horizontales: una sola tinta (cada barra es «cuántas»), el número siempre escrito al lado. */
+    .barras { list-style: none; margin: 0; padding: 0; }
+    .barras li { display: grid; grid-template-columns: minmax(0, 1fr) auto; gap: 2px 10px; padding: 5px 0; font-size: 14px; }
+    .barras .nom { overflow: hidden; text-overflow: ellipsis; white-space: nowrap; }
+    .barras .num { color: var(--tinta); font-variant-numeric: tabular-nums; text-align: right; }
+    .barras .num small { color: var(--suave); }
+    .barras .pista { grid-column: 1 / -1; height: 8px; background: var(--niebla); border-radius: 4px; overflow: hidden; }
+    .barras .pista i { display: block; height: 100%; background: #3A4A8C; border-radius: 0 4px 4px 0; min-width: 2px; }
+    .barras.alerta .pista i { background: var(--ambar); }
+    .vacio-lista { color: var(--suave); font-size: 14px; margin: 4px 0; }
+    /* Columnas por día y por hora */
+    .columnas { display: flex; align-items: flex-end; gap: 2px; height: 120px; border-bottom: 1px solid var(--linea); padding-top: 18px; position: relative; }
+    .columnas button { flex: 1 1 0; min-width: 0; height: 100%; display: flex; align-items: flex-end; background: none; border: 0; padding: 0; cursor: pointer; }
+    .columnas button i { display: block; width: 100%; background: #3A4A8C; border-radius: 4px 4px 0 0; min-height: 0; }
+    .columnas button:hover i, .columnas button[aria-pressed=true] i { background: var(--azul-marca); }
+    .columnas button.cero i { background: none; }
+    .ejes { display: flex; justify-content: space-between; font-size: 11px; color: var(--suave); margin-top: 4px; }
+    .lectura { font-size: 14px; min-height: 20px; margin: 8px 0 0; color: var(--tinta); }
+    .tope { position: absolute; top: 0; left: 0; font-size: 11px; color: var(--suave); }
+    /* Actividad reciente: una tarjeta por visita, con lo que hizo en orden */
+    .sesion { border-top: 1px solid var(--linea); padding: 10px 0; font-size: 14px; }
+    .sesion:first-child { border-top: 0; }
+    .sesion .quien { color: var(--suave); font-size: 13px; margin: 0 0 4px; }
+    .sesion ol { margin: 0; padding-left: 18px; } .sesion li { margin: 2px 0; }
+    .sesion .pedido-ok { color: var(--salvia); font-weight: 500; }
+    .mas-btn { width: 100%; margin-top: 8px; }
+    .mensaje { padding: 10px 12px; border-radius: var(--r); margin: 0 0 12px; font-size: 14px; background: var(--niebla); }
+    .mensaje.mal { background: #FBEDEB; color: #7A2419; }
+    .pie-nota { font-size: 13px; color: var(--suave); }
+    @media (max-width: 420px) { .fichas b { font-size: 20px; } }
+  </style>
+</head>
+<body>
+  <main class="ed">
+    <p class="arriba"><a href="./">← Volver a la tienda</a><a href="pedidos.html">Pedidos →</a></p>
+    <h1>Estadísticas</h1>
+    <p class="sub">Quién entra a la tienda, cuántas veces, qué mira, qué busca, qué agrega al carrito y qué pide. No se cuentan ustedes dos (los teléfonos que tienen puesta la clave). Solo lo ven ustedes.</p>
+
+    <details class="clave" id="caja-clave">
+      <summary id="titulo-clave">Clave para ver las estadísticas</summary>
+      <p>Es la misma clave de GitHub de «Pedidos» y de «Perfumes y precios». Si ya la pusiste en este teléfono, aquí ya está.</p>
+      <p>Si este teléfono todavía no tiene clave, pégala aquí:</p>
+      <input id="token" type="password" autocomplete="off" spellcheck="false" placeholder="github_pat_…">
+      <div class="fila-btn">
+        <button class="btn btn-tinta" id="guardar-clave" type="button">Guardar en este teléfono</button>
+      </div>
+      <p><b>Para que no te cuente en otro navegador</b> (por ejemplo cuando abres la tienda desde Instagram): abre una vez la tienda con <b>?nocontar</b> al final de la dirección, desde ese navegador. Ejemplo: <span id="ej-nocontar"></span></p>
+    </details>
+    <p class="estado-clave" id="estado-clave" role="status"></p>
+    <p class="mensaje" id="mensaje" hidden></p>
+
+    <div id="app" hidden>
+      <div class="chips" id="rangos" role="group" aria-label="Periodo">
+        <button type="button" data-r="hoy">Hoy</button>
+        <button type="button" data-r="7" aria-pressed="true">7 días</button>
+        <button type="button" data-r="30">30 días</button>
+        <button type="button" data-r="todo">Desde el inicio</button>
+      </div>
+      <div class="fichas" id="fichas"></div>
+
+      <section class="bloque">
+        <h2>Del que entra al que pide</h2>
+        <p class="nota">Cuántas personas llegaron a cada paso. El porcentaje es contra las que entraron.</p>
+        <ul class="barras" id="embudo"></ul>
+      </section>
+
+      <section class="bloque">
+        <h2 id="titulo-dias">Personas por día</h2>
+        <p class="nota">Toca una barra para ver el número.</p>
+        <div class="columnas" id="dias"></div><div class="ejes" id="dias-ejes"></div>
+        <p class="lectura" id="dias-lectura"></p>
+      </section>
+
+      <section class="bloque">
+        <h2>A qué hora entran</h2>
+        <p class="nota">Hora de Monterrey. Toca una barra para ver el número.</p>
+        <div class="columnas" id="horas"></div><div class="ejes"><span>0 h</span><span>6 h</span><span>12 h</span><span>18 h</span><span>23 h</span></div>
+        <p class="lectura" id="horas-lectura"></p>
+      </section>
+
+      <section class="bloque"><h2>Pedidos mandados por WhatsApp</h2><p class="nota">Lo que la persona tenía en el carrito cuando tocó «Enviar por WhatsApp». Si al final no lo mandó en WhatsApp, aquí no se puede saber.</p><div id="pedidos"></div></section>
+      <section class="bloque"><h2>Perfumes que más abren</h2><p class="nota">La ficha del perfume, en la tienda o en su página propia.</p><ul class="barras" id="top-ficha"></ul></section>
+      <section class="bloque"><h2>Perfumes que más agregan al carrito</h2><ul class="barras" id="top-carrito"></ul></section>
+      <section class="bloque"><h2>Lo que buscan</h2><ul class="barras" id="top-busqueda"></ul></section>
+      <section class="bloque"><h2>Lo que buscan y no encuentran</h2><p class="nota">Búsquedas que no dieron ningún perfume: lo que la gente quiere y la tienda no tiene (o lo escribió distinto).</p><ul class="barras alerta" id="top-sin"></ul></section>
+      <section class="bloque"><h2>De dónde llegan</h2><p class="nota">«Directo / WhatsApp» = escribieron la dirección o tocaron un enlace mandado por WhatsApp (WhatsApp no dice que viene de ahí).</p><ul class="barras" id="top-origen"></ul></section>
+      <section class="bloque"><h2>Ciudad</h2><p class="nota">Aproximada, según su conexión a internet.</p><ul class="barras" id="top-ciudad"></ul></section>
+      <section class="bloque"><h2>Aparato</h2><ul class="barras" id="top-aparato"></ul></section>
+      <section class="bloque"><h2>Navegador</h2><ul class="barras" id="top-navegador"></ul></section>
+      <section class="bloque"><h2>Filtros que usan</h2><ul class="barras" id="top-filtro"></ul></section>
+      <section class="bloque"><h2>Respuestas del test «¿Qué perfume me va?»</h2><ul class="barras" id="top-quiz"></ul></section>
+      <section class="bloque"><h2>Guardados en favoritos</h2><ul class="barras" id="top-favorito"></ul></section>
+      <section class="bloque"><h2>Clics a WhatsApp e Instagram</h2><p class="nota">Fuera del botón final del pedido.</p><ul class="barras" id="top-contacto"></ul></section>
+      <section class="bloque"><h2>Lo que hizo cada visita</h2><p class="nota">Las más recientes primero.</p><div id="sesiones"></div><button class="btn btn-borde mas-btn" id="mas-sesiones" type="button" hidden>Ver más visitas</button></section>
+      <p class="pie-nota" id="pie"></p>
+    </div>
+  </main>
+  <script src="config.js?v=7baee59a"></script>
+  <script src="estadisticas.js?v=69be3054"></script>
+</body>
+</html>

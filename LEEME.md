@@ -101,8 +101,32 @@ conseguir o cobrar. Se abre desde `precios.html` («Pedidos →») o en `…/le-
 - **Estados (un botón cada uno):** ❓ no sabemos si lo conseguimos · 📝 sí se consigue, falta pedirlo · 🚚 ya viene
   en camino · 📦 lo tenemos, falta que pague · 💵 pagado, falta entregar · ✅ entregado · ✖ cancelado. Arriba: cuántos
   pendientes, cuánto falta cobrar y cuántos sin saber. «Avisarle por WhatsApp» arma el mensaje según el estado.
-- **Límite:** el estado es del pedido entero, no de cada perfume; si un perfume ya está y otro no, partirlo en dos.
+- **Varios perfumes en un pedido, cada uno con su estado (1-dic):** cada perfume tiene su propia lista «Cómo va»; el
+  pedido entero va según el perfume más atrasado (los cancelados no cuentan). Los 7 botones cambian TODOS los perfumes
+  del pedido a la vez. «Falta cobrar» descuenta lo que ya está pagado o entregado. Los pedidos guardados antes de este
+  cambio se leen poniendo a cada perfume el estado que tenía el pedido. Antes: un solo estado por pedido (volver:
+  `git revert aa982bb`).
 - Si dos personas guardan a la vez, la página relee y vuelve a aplicar el cambio (hasta 4 veces): no se pisan.
+
+## Estadísticas (`estadisticas.html`, 1-dic)
+
+Quién entra a la tienda, cuántas veces, de dónde llega, qué perfumes abre, qué busca (y qué busca y no encuentra), qué
+agrega al carrito y qué pedidos manda por WhatsApp. Se abre desde `pedidos.html` («Estadísticas →»).
+
+- **Cómo se junta:** `contar.js` (en la tienda y en cada página de perfume) manda cada acción al **contador**, un
+  programa gratis en Cloudflare (`contador/worker.js`) que la guarda en una base de datos de Cloudflare (D1). No guarda
+  nombres, teléfonos ni nada de lo que la persona escribe en el formulario; a cada navegador le da un número al azar.
+- **No los cuenta a ustedes:** el navegador que tiene puesta la clave de GitHub (la de precios/pedidos) no manda nada.
+  En otro navegador (por ejemplo el de Instagram), abrir una vez la tienda con `?nocontar` al final de la dirección;
+  `?contar` lo vuelve a encender.
+- **Quién lo ve:** `estadisticas.html` pide los datos con la misma clave de GitHub; el contador pregunta a GitHub si
+  esa clave puede abrir `le-parfum-pedidos` y, si no, no da nada.
+- **Encenderlo / apagarlo:** `contadorUrl` en `config.js`. Vacío = la tienda no manda nada (así estaba antes del 1-dic).
+- **Publicar el contador** (una vez, desde esta computadora; la herramienta está en `D:/ai-tools/wrangler`):
+  `wrangler login` → `wrangler d1 create leparfum-contador` (poner el `database_id` en `contador/wrangler.toml`) →
+  `wrangler d1 execute leparfum-contador --remote --file contador/schema.sql` → `wrangler deploy` (dentro de
+  `contador/`) → poner la dirección `https://leparfum-contador.<cuenta>.workers.dev` en `contadorUrl`.
+- **Límites gratis de Cloudflare:** 100.000 acciones por día y 5 GB guardados; la tienda está muy lejos de eso.
 
 ## Lo de antes: el panel
 

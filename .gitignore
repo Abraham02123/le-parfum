@@ -18,3 +18,7 @@ datos/mas_vendidos_paginas/
 # Logo original del dueño (1-dic): se publica solo lo recortado en img/logo_*.png
 logo1.jpeg
 logo2.jpeg
+
+# contador de Cloudflare (1-dic): archivos locales de la herramienta wrangler, no se publican
+contador/.wrangler/
+contador/node_modules/

@@ -1,0 +1,10 @@
+# Configuración para publicar el contador en Cloudflare (ver LEEME.md §Estadísticas).
+name = "leparfum-contador"
+main = "worker.js"
+compatibility_date = "2026-11-01"
+workers_dev = true
+
+[[d1_databases]]
+binding = "DB"
+database_name = "leparfum-contador"
+database_id = "PENDIENTE"   # lo escribe `wrangler d1 create` al publicar por primera vez
