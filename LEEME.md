@@ -133,7 +133,7 @@ cada 5 minutos, con su propio candado `buscar.lock`) y el teléfono pregunta cad
 búsqueda en los últimos 2 días sale al instante. **La computadora tiene que estar prendida.** Para respuestas en
 ~1 minuto: doble clic a `CREAR_TAREA_BUSCAR.bat` (crea la tarea `LeParfum_Buscar`; se quita con
 `schtasks /delete /tn LeParfum_Buscar /f`). Probar a mano: `python datos/buscar_internet.py --probar "texto"`.
-Registro: `datos/buscar_internet.log`. Volver atrás: `git revert 532fc85 ab161f0`.
+Registro: `datos/buscar_internet.log`. Volver atrás: `git revert f97a83b ab161f0` (después `bash publicar.sh`).
 
 ## Estadísticas (`estadisticas.html`, 1-dic)
 
