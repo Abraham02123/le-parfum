@@ -9,6 +9,8 @@
 // Fotos: los perfumes de la lista (buscador_perfumes.json, 24.063) usan la foto de la tienda o la de la fuente
 // (fimgs.net); los escritos a mano reciben una foto de Amazon que busca la computadora (datos/fotos_pedidos.py, cada
 // 5 minutos dentro de reconstruir.sh), o una que se toma o sube desde el teléfono (fotos/ en el mismo repositorio).
+// Cada perfume lleva SU estado (1-dic, «que se puedan agregar varios perfumes en un mismo pedido»: uno puede estar ya y
+// otro venir en camino). El estado del pedido se calcula: el del perfume más atrasado (los cancelados no cuentan).
 // Cada botón guarda en el momento: se baja la versión más reciente, se le aplica SOLO ese cambio y se sube; así dos
 // teléfonos a la vez no se pisan.
 (function () {
@@ -43,7 +45,6 @@
   let tienda = new Map();      // id → perfume de precios.csv (precios de la tienda, si está visible y disponible)
   let indice = null;           // buscador_perfumes.json, se baja al abrir el formulario
   let editando = null;         // copia del pedido que está en el formulario
-  let estadoTocado = false;    // si el dueño eligió «Cómo va» a mano, ya no se sugiere solo
   const fotosRepo = new Map(); // ruta en el repositorio privado → imagen ya bajada (data:…)
 
   // ── GitHub ──
@@ -67,6 +68,7 @@
     const j = await r.json();
     const d = JSON.parse(deBase64(j.content));
     if (!Array.isArray(d.pedidos)) d.pedidos = [];
+    d.pedidos.forEach(normalizar);
     return { d, sha: j.sha };
   }
   async function subirArchivo(ruta, base64, mensaje, sha) {
@@ -182,9 +184,32 @@
   }
 
   // ── Cuentas de un pedido ──
-  const subtotal = (p) => (p.items || []).reduce((s, it) => s + num(it.precio) * Math.max(1, +it.cantidad || 1), 0);
+  const ORDEN = ESTADOS.map(([e]) => e);
+  const nuevaK = () => Math.random().toString(36).slice(2, 9);
+  // Pedidos guardados antes del 1-dic (estado solo del pedido): cada perfume hereda el del pedido. «k» = marca fija de
+  // cada perfume, para que un botón cambie ESE perfume aunque alguien haya reordenado la lista entretanto.
+  function normalizar(p) {
+    for (const it of p.items || []) { if (!ORDEN.includes(it.estado)) it.estado = ORDEN.includes(p.estado) ? p.estado : 'no_sabemos'; if (!it.k) it.k = nuevaK(); }
+    p.estado = estadoPedido(p);
+    return p;
+  }
+  function estadoPedido(p) {
+    const items = p.items || [], vivos = items.map((it) => it.estado || 'no_sabemos').filter((e) => e !== 'cancelado');
+    if (!vivos.length) return items.length ? 'cancelado' : (p.estado || 'no_sabemos');
+    return vivos.reduce((a, b) => (ORDEN.indexOf(a) <= ORDEN.indexOf(b) ? a : b));
+  }
+  const vivos = (p) => (p.items || []).filter((it) => it.estado !== 'cancelado');
+  const valor = (it) => num(it.precio) * Math.max(1, +it.cantidad || 1);
+  const subtotal = (p) => vivos(p).reduce((s, it) => s + valor(it), 0);
   const total = (p) => Math.max(0, subtotal(p) - num(p.descuento));
-  const porCobrar = (p) => (SIN_COBRAR.includes(p.estado) ? Math.max(0, total(p) - num(p.anticipo)) : 0);
+  // Falta cobrar = total − anticipo − lo de los perfumes ya pagados o entregados; 0 si ya no queda ninguno sin pagar.
+  function porCobrar(p) {
+    const v = vivos(p); if (!v.some((it) => SIN_COBRAR.includes(it.estado))) return 0;
+    const pagado = v.filter((it) => !SIN_COBRAR.includes(it.estado)).reduce((s, it) => s + valor(it), 0);
+    return Math.max(0, total(p) - num(p.anticipo) - pagado);
+  }
+  const tieneEstado = (p, e) => (p.items || []).some((it) => it.estado === e);
+  const pendiente = (p) => (p.items || []).some((it) => PENDIENTES.includes(it.estado));
   const nuevoId = () => 'p' + Date.now().toString(36) + Math.random().toString(36).slice(2, 5);
   const fecha = (iso) => { try { return new Date(iso).toLocaleString('es-MX', { day: 'numeric', month: 'short', hour: '2-digit', minute: '2-digit' }); } catch (_) { return ''; } };
   function telWa(t) {
@@ -192,10 +217,17 @@
     if (d.length === 10) d = '52' + d;
     return d.length >= 11 ? d : '';
   }
-  const listaPerfumes = (p) => (p.items || []).map((it) => `${it.cantidad > 1 ? it.cantidad + ' × ' : ''}${[it.marca, it.nombre].filter(Boolean).join(' ')}`).join(', ');
+  const listaPerfumes = (items) => items.map((it) => `${it.cantidad > 1 ? it.cantidad + ' × ' : ''}${[it.marca, it.nombre].filter(Boolean).join(' ')}`).join(', ');
   // Mensaje ya escrito para avisarle al cliente, según cómo va el pedido.
   function textoCliente(p) {
-    const hola = `¡Hola${p.cliente ? ' ' + p.cliente.split(' ')[0] : ''}!`, que = listaPerfumes(p), resta = Math.max(0, total(p) - num(p.anticipo));
+    const hola = `¡Hola${p.cliente ? ' ' + p.cliente.split(' ')[0] : ''}!`, v = vivos(p), resta = porCobrar(p);
+    const grupos = ORDEN.map((e) => [e, v.filter((it) => it.estado === e)]).filter(([, xs]) => xs.length);
+    if (grupos.length > 1) {   // perfumes en distinta situación: una línea por cada una
+      const frase = { no_sabemos: 'Todavía estamos buscando', por_pedir: 'Sí los conseguimos y los vamos a pedir', en_camino: 'Ya vienen en camino',
+        listo: 'Ya los tenemos', pagado: 'Ya pagados, falta entregarte', entregado: 'Ya entregados' };
+      return `${hola} Así va tu pedido:\n` + grupos.map(([e, xs]) => `• ${frase[e]}: ${listaPerfumes(xs)}`).join('\n') + (resta ? `\nQuedan ${dinero(resta)} por pagar.` : '');
+    }
+    const que = listaPerfumes(v.length ? v : (p.items || []));
     return {
       no_sabemos: `${hola} Estamos buscando tu ${que}. En cuanto sepamos si lo conseguimos te avisamos.`,
       por_pedir: `${hola} Sí podemos conseguir tu ${que}. Lo pedimos y te avisamos cuando venga en camino.`,
@@ -210,16 +242,17 @@
   // ── Lista de pedidos ──
   function pintar() {
     const ps = datos.pedidos;
-    const pend = ps.filter((p) => PENDIENTES.includes(p.estado));
+    const pend = ps.filter(pendiente);
     $('#resumen').innerHTML = `<div><b>${pend.length}</b><span>pendientes</span></div>
       <div><b>${esc(dinero(ps.reduce((s, p) => s + porCobrar(p), 0)))}</b><span>por cobrar</span></div>
-      <div><b>${ps.filter((p) => p.estado === 'no_sabemos').length}</b><span>sin saber si se consiguen</span></div>`;
+      <div><b>${ps.reduce((s, p) => s + (p.items || []).filter((it) => it.estado === 'no_sabemos').length, 0)}</b><span>perfumes sin saber si se consiguen</span></div>`;
     const cuenta = (f) => ps.filter(f).length;
-    const chips = [['pendientes', 'Pendientes', cuenta((p) => PENDIENTES.includes(p.estado))],
-      ...ESTADOS.map(([e, n]) => [e, n, cuenta((p) => p.estado === e)]), ['todos', 'Todos', ps.length]];
+    // Un pedido aparece en cada grupo en el que tenga al menos un perfume.
+    const chips = [['pendientes', 'Pendientes', cuenta(pendiente)],
+      ...ESTADOS.map(([e, n]) => [e, n, cuenta((p) => tieneEstado(p, e))]), ['todos', 'Todos', ps.length]];
     $('#chips').innerHTML = chips.map(([v, n, c]) => `<button type="button" data-f="${v}" aria-pressed="${filtro === v}">${esc(n)} (${c})</button>`).join('');
     const q = norm($('#buscar').value);
-    const lista = ps.filter((p) => (filtro === 'todos' ? true : filtro === 'pendientes' ? PENDIENTES.includes(p.estado) : p.estado === filtro))
+    const lista = ps.filter((p) => (filtro === 'todos' ? true : filtro === 'pendientes' ? pendiente(p) : tieneEstado(p, filtro)))
       .filter((p) => !q || norm([p.cliente, p.telefono, p.notas, ...(p.items || []).map((it) => it.marca + ' ' + it.nombre)].join(' ')).includes(q))
       .sort((a, b) => String(b.creado).localeCompare(String(a.creado)));
     $('#lista').innerHTML = lista.length ? lista.map(tarjeta).join('')
@@ -227,24 +260,41 @@
     bajarFotosRepo();
   }
   function tarjeta(p) {
-    const lineas = (p.items || []).map((it) => `<div class="linea">${fotoHtml(it)}<div class="que">${esc(it.nombre)}<small>${esc(it.marca || (it.id ? '' : 'escrito a mano'))}${it.caja ? ' · ' + (it.caja === 'con' ? 'con caja' : 'sin caja') : ''}${+it.cantidad > 1 ? ' · ' + it.cantidad + ' piezas' : ''}</small></div><span class="cuanto">${num(it.precio) ? esc(dinero(num(it.precio) * Math.max(1, +it.cantidad || 1))) : 'sin precio'}</span></div>`).join('');
+    const varios = (p.items || []).length > 1;
+    const cuantos = ORDEN.map((e) => [e, (p.items || []).filter((it) => it.estado === e).length]).filter(([, n]) => n);
+    const insignia = cuantos.length > 1 ? cuantos.map(([e, n]) => `${n} ${NOMBRE_ESTADO[e].split(' ')[0]}`).join(' · ') + ' — va según el más atrasado: ' + NOMBRE_ESTADO[p.estado] : NOMBRE_ESTADO[p.estado] || p.estado;
+    const lineas = (p.items || []).map((it) => `<div class="linea">${fotoHtml(it)}<div class="que">${esc(it.nombre)}<small>${esc(it.marca || (it.id ? '' : 'escrito a mano'))}${it.caja ? ' · ' + (it.caja === 'con' ? 'con caja' : 'sin caja') : ''}${+it.cantidad > 1 ? ' · ' + it.cantidad + ' piezas' : ''}</small></div><span class="cuanto">${num(it.precio) ? esc(dinero(valor(it))) : 'sin precio'}</span>${varios ? `<select class="paso-item e-${esc(it.estado)}" data-k="${esc(it.k)}" aria-label="Cómo va ${esc(it.nombre)}">${ESTADOS.map(([e, n]) => `<option value="${e}"${it.estado === e ? ' selected' : ''}>${esc(n)}</option>`).join('')}</select>` : ''}</div>`).join('');
     const ult = (p.historial || []).slice(-1)[0];
     const tel = telWa(p.telefono);
     return `<article class="pedido e-${esc(p.estado)}" data-id="${esc(p.id)}">
       <header><h2>${esc(p.cliente || 'Sin nombre')}</h2><span class="cuando">${esc(fecha(p.creado))} · ${esc(NOMBRE_ORIGEN[p.origen] || 'Otro')}</span></header>
-      <span class="insignia">${esc(NOMBRE_ESTADO[p.estado] || p.estado)}</span>
+      <span class="insignia">${esc(insignia)}</span>
       ${lineas}
       <p class="cuentas"><span>Total <b>${esc(dinero(total(p)))}</b>${num(p.descuento) ? ` (descuento ${esc(dinero(num(p.descuento)))})` : ''}</span>${num(p.anticipo) ? `<span>Anticipo ${esc(dinero(num(p.anticipo)))}</span>` : ''}${porCobrar(p) ? `<span class="cobrar">Falta cobrar ${esc(dinero(porCobrar(p)))}</span>` : ''}</p>
       ${p.telefono ? `<p class="notas">Tel. ${esc(p.telefono)}</p>` : ''}${p.notas ? `<p class="notas">${esc(p.notas)}</p>` : ''}
-      <div class="pasos">${ESTADOS.map(([e, n]) => `<button type="button" data-e="${e}" aria-pressed="${p.estado === e}">${esc(n)}</button>`).join('')}</div>
+      ${varios ? '<p class="pasos-titulo">Cambiar todos los perfumes del pedido a la vez:</p>' : ''}
+      <div class="pasos">${ESTADOS.map(([e, n]) => `<button type="button" data-e="${e}" aria-pressed="${(p.items || []).length > 0 && (p.items || []).every((it) => it.estado === e)}">${esc(n)}</button>`).join('')}</div>
       <div class="acciones">
         ${tel ? `<a class="btn btn-whatsapp" href="https://wa.me/${tel}?text=${encodeURIComponent(textoCliente(p))}" target="_blank" rel="noopener">Avisarle por WhatsApp</a>` : ''}
         <button class="btn btn-borde" type="button" data-a="editar">Editar</button>
         <button class="btn btn-borde peligro" type="button" data-a="borrar">Borrar</button>
       </div>
-      ${ult ? `<p class="historial">Último cambio: ${esc(NOMBRE_ESTADO[ult.estado] || ult.estado)} · ${esc(fecha(ult.fecha))}</p>` : ''}
+      ${ult ? `<p class="historial">Último cambio: ${ult.perfume ? esc(ult.perfume) + ' → ' : ''}${esc(NOMBRE_ESTADO[ult.estado] || ult.estado)} · ${esc(fecha(ult.fecha))}</p>` : ''}
     </article>`;
   }
+  $('#lista').addEventListener('change', async (e) => {
+    const s = e.target.closest('.paso-item'); if (!s) return;
+    const art = s.closest('.pedido'), id = art.dataset.id, k = s.dataset.k, est = s.value;
+    const p = datos.pedidos.find((x) => x.id === id), it = p && (p.items || []).find((y) => y.k === k); if (!it) return;
+    art.querySelectorAll('.pasos button, .paso-item').forEach((b) => { b.disabled = true; });
+    const ok = await guardarCambio((d) => {
+      const x = d.pedidos.find((y) => y.id === id); if (!x) throw new Error('ese pedido ya no existe (lo borró alguien más)');
+      const y = (x.items || []).find((z) => z.k === k); if (!y) throw new Error('ese perfume ya no está en el pedido (lo editó alguien más)');
+      y.estado = est; x.estado = estadoPedido(x); x.actualizado = new Date().toISOString();
+      (x.historial = x.historial || []).push({ estado: est, fecha: x.actualizado, perfume: y.nombre });
+    }, `Pedido de ${p.cliente || 'sin nombre'}: ${it.nombre} → ${NOMBRE_ESTADO[est]}`);
+    if (ok) aviso(`✓ ${it.nombre}: ${NOMBRE_ESTADO[est]}.`, 'ok'); else pintar();
+  });
   $('#chips').addEventListener('click', (e) => { const b = e.target.closest('[data-f]'); if (b) { filtro = b.dataset.f; pintar(); } });
   $('#buscar').addEventListener('input', pintar);
   $('#lista').addEventListener('click', async (e) => {
@@ -252,11 +302,12 @@
     const id = art.dataset.id, p = datos.pedidos.find((x) => x.id === id); if (!p) return;
     const paso = e.target.closest('[data-e]');
     if (paso) {
-      const est = paso.dataset.e; if (p.estado === est) return;
-      art.querySelectorAll('.pasos button').forEach((b) => { b.disabled = true; });
+      const est = paso.dataset.e; if ((p.items || []).every((it) => it.estado === est)) return;
+      art.querySelectorAll('.pasos button, .paso-item').forEach((b) => { b.disabled = true; });
       const ok = await guardarCambio((d) => {
         const x = d.pedidos.find((y) => y.id === id); if (!x) throw new Error('ese pedido ya no existe (lo borró alguien más)');
-        x.estado = est; x.actualizado = new Date().toISOString(); (x.historial = x.historial || []).push({ estado: est, fecha: x.actualizado });
+        (x.items || []).forEach((it) => { it.estado = est; });
+        x.estado = estadoPedido(x); x.actualizado = new Date().toISOString(); (x.historial = x.historial || []).push({ estado: est, fecha: x.actualizado });
       }, `Pedido de ${p.cliente || 'sin nombre'}: ${NOMBRE_ESTADO[est]}`);
       if (ok) aviso(`✓ ${p.cliente || 'Pedido'}: ${NOMBRE_ESTADO[est]}.`, 'ok');
       else pintar();
@@ -273,10 +324,10 @@
   // ── Formulario ──
   function abrirForm(p) {
     editando = p ? JSON.parse(JSON.stringify(p)) : { id: '', cliente: '', telefono: '', origen: 'whatsapp', estado: 'no_sabemos', items: [], descuento: 0, anticipo: 0, notas: '' };
-    estadoTocado = !!p;
+    if (p) editando.items.forEach((it) => { it._tocado = true; });
     $('#form-titulo').textContent = p ? 'Editar pedido' : 'Nuevo pedido';
     $('#f-cliente').value = editando.cliente || ''; $('#f-telefono').value = editando.telefono || '';
-    $('#f-origen').value = editando.origen || 'otro'; $('#f-estado').value = editando.estado;
+    $('#f-origen').value = editando.origen || 'otro'; $('#f-estado').value = '';
     $('#f-descuento').value = num(editando.descuento) || ''; $('#f-anticipo').value = num(editando.anticipo) || ''; $('#f-notas').value = editando.notas || '';
     $('#f-buscar').value = ''; $('#f-resultados').innerHTML = ''; $('#f-mensaje').value = ''; $('#pegar').open = false;
     $('#form').hidden = false; $('#nuevo').hidden = true;
@@ -284,10 +335,11 @@
     cargarIndice().catch((e) => aviso(e.message, 'mal'));
   }
   function cerrarForm() { editando = null; $('#form').hidden = true; $('#nuevo').hidden = false; }
+  // Estado sugerido de cada perfume nuevo: si está en la tienda y disponible en esa versión, «lo tenemos»; si no, «no
+  // sabemos». En cuanto el dueño lo elige a mano (_tocado), se respeta.
   function sugerirEstado() {
-    if (estadoTocado || !editando || !editando.items.length) return;
-    editando.estado = editando.items.every((it) => it.id && hayEnTienda(it.id, it.caja)) ? 'listo' : 'no_sabemos';
-    $('#f-estado').value = editando.estado;
+    if (!editando) return;
+    for (const it of editando.items) if (!it._tocado) it.estado = it.id && hayEnTienda(it.id, it.caja) ? 'listo' : 'no_sabemos';
   }
   function pintarItems() {
     $('#f-items').innerHTML = editando.items.length ? editando.items.map((it, i) => `<div class="item-form" data-i="${i}">${fotoHtml(it)}
@@ -298,8 +350,9 @@
         <label>Precio c/u<input data-c="precio" inputmode="numeric" value="${num(it.precio) || ''}" placeholder="0"></label>
         <button type="button" class="quitar" data-quitar="${i}" aria-label="Quitar">×</button>
       </div>
+      <label class="estado-item">Cómo va este perfume<select data-c="estado">${ESTADOS.map(([e, n]) => `<option value="${e}"${it.estado === e ? ' selected' : ''}>${esc(n)}</option>`).join('')}</select></label>
       ${it.id ? '' : `<button type="button" class="btn btn-borde foto-btn" data-foto="${i}">${it._fotoNueva || it.foto ? 'Cambiar la foto' : '📷 Tomar o subir una foto'}</button>`}
-    </div>`).join('') : '<p class="notas">Todavía sin perfumes: búscalos abajo o pega el mensaje de WhatsApp.</p>';
+    </div>`).join('') : '<p class="notas">Todavía sin perfumes: búscalos abajo (puedes agregar varios) o pega el mensaje de WhatsApp.</p>';
     pintarTotal(); bajarFotosRepo();
   }
   function pintarTotal() {
@@ -310,12 +363,14 @@
   }
   function leerCamposForm() {
     Object.assign(editando, { cliente: $('#f-cliente').value.trim(), telefono: $('#f-telefono').value.trim(), origen: $('#f-origen').value,
-      estado: $('#f-estado').value, descuento: num($('#f-descuento').value), anticipo: num($('#f-anticipo').value), notas: $('#f-notas').value.trim() });
+      descuento: num($('#f-descuento').value), anticipo: num($('#f-anticipo').value), notas: $('#f-notas').value.trim() });
   }
   function agregarItem(it) {
-    editando.items.push({ cantidad: 1, ...it });
+    editando.items.push({ cantidad: 1, k: nuevaK(), ...it });
     sugerirEstado(); pintarItems();
     $('#f-buscar').value = ''; $('#f-resultados').innerHTML = '';
+    const n = editando.items.length;
+    aviso(`✓ Agregado: ${it.nombre}. Van ${n} perfume${n === 1 ? '' : 's'} en este pedido; para agregar otro, búscalo de nuevo.`, 'ok');
   }
   function buscarPerfume() {
     const texto = $('#f-buscar').value.trim(), q = norm(texto);
@@ -344,7 +399,7 @@
     if (e.target.closest('[data-libre]')) {
       const texto = $('#f-buscar').value.trim(); if (!texto) return;
       agregarItem({ id: '', marca: '', nombre: texto, caja: 'con', precio: 0 });
-      aviso('Agregado tal como lo escribiste. Ponle el precio; la foto la busca la computadora en unos minutos (o tómala tú).', 'info');
+      aviso(`Agregado «${texto}» tal como lo escribiste (van ${editando.items.length} en este pedido). Ponle el precio; la foto la busca la computadora en unos minutos (o tómala tú).`, 'info');
     }
   });
   $('#f-items').addEventListener('input', (e) => {
@@ -355,7 +410,9 @@
     pintarTotal();
   });
   $('#f-items').addEventListener('change', (e) => {
-    const box = e.target.closest('.item-form'); if (!box || e.target.dataset.c !== 'caja') return;
+    const box = e.target.closest('.item-form'); if (!box) return;
+    if (e.target.dataset.c === 'estado') { const x = editando.items[+box.dataset.i]; x.estado = e.target.value; x._tocado = true; return; }
+    if (e.target.dataset.c !== 'caja') return;
     const it = editando.items[+box.dataset.i]; const antes = it.caja; it.caja = e.target.value;
     // Si el precio era el sugerido para la otra versión, se cambia al de esta; si lo escribieron a mano, se respeta.
     if (it.id && num(it.precio) === precioSugerido(it.id, antes)) it.precio = precioSugerido(it.id, it.caja);
@@ -373,7 +430,11 @@
     try { editando.items[fotoPara]._fotoNueva = await achicar(a); pintarItems(); } catch (e) { aviso(e.message, 'mal'); }
   });
   ['#f-descuento', '#f-anticipo'].forEach((s) => $(s).addEventListener('input', pintarTotal));
-  $('#f-estado').addEventListener('change', () => { estadoTocado = true; });
+  // «Poner todos los perfumes en…»: cambia todos los del formulario y vuelve a quedar en blanco.
+  $('#f-estado').addEventListener('change', () => {
+    const v = $('#f-estado').value; if (!v || !editando) return;
+    editando.items.forEach((it) => { it.estado = v; it._tocado = true; }); $('#f-estado').value = ''; pintarItems();
+  });
 
   // Mensaje que manda la tienda por WhatsApp (tienda.js, textoWhatsApp):
   //   «- 2 × Marca · Nombre, con caja: $2,400 (no disponible ahora: …)» · «Total: $2,160» · «Nombre: Ana».
@@ -389,7 +450,7 @@
       const nm = norm(marca), nn = norm(nombre);
       const x = [...tienda.values()].find((p) => norm(p.marca) === nm && norm(p.nombre) === nn) || indice.find((p) => norm(p.marca) === nm && norm(p.nombre) === nn);
       if (!x) sinEncontrar++;
-      editando.items.push({ id: x ? x.id : '', marca: x ? x.marca : marca, nombre: x ? x.nombre : nombre, caja, cantidad: cant, precio: unit });
+      editando.items.push({ id: x ? x.id : '', marca: x ? x.marca : marca, nombre: x ? x.nombre : nombre, caja, cantidad: cant, precio: unit, k: nuevaK() });
       leidos++;
     }
     const cli = t.match(/^\s*Nombre:\s*(.+)$/mi); if (cli && !$('#f-cliente').value) $('#f-cliente').value = cli[1].trim();
@@ -415,8 +476,16 @@
     const b = $('#f-guardar'); b.disabled = true; b.textContent = 'Guardando…';
     try {
       const ahora = new Date().toISOString(), p = JSON.parse(JSON.stringify(editando));
+      p.items.forEach((it) => { delete it._tocado; if (!it.k) it.k = nuevaK(); if (!ORDEN.includes(it.estado)) it.estado = 'no_sabemos'; });
+      p.estado = estadoPedido(p);
       if (!p.id) { p.id = nuevoId(); p.creado = ahora; p.historial = [{ estado: p.estado, fecha: ahora }]; }
-      else { const viejo = datos.pedidos.find((x) => x.id === p.id); if (viejo && viejo.estado !== p.estado) (p.historial = p.historial || []).push({ estado: p.estado, fecha: ahora }); }
+      else {
+        const viejo = datos.pedidos.find((x) => x.id === p.id);
+        for (const it of p.items) {
+          const v = viejo && (viejo.items || []).find((y) => y.k === it.k);
+          if (v && v.estado !== it.estado) (p.historial = p.historial || []).push({ estado: it.estado, fecha: ahora, perfume: it.nombre });
+        }
+      }
       p.actualizado = ahora;
       // Fotos tomadas en el teléfono: se suben primero como archivos aparte (fotos/<pedido>_<n>.jpg).
       for (let i = 0; i < p.items.length; i++) {
@@ -442,7 +511,7 @@
           d.pedidos[i] = p;
         } else d.pedidos.push(p);
       }, `Pedido de ${p.cliente || 'sin nombre'}: ${p.items.length} perfume${p.items.length === 1 ? '' : 's'}`);
-      if (ok) { cerrarForm(); aviso(`✓ Pedido de ${p.cliente || 'sin nombre'} guardado.`, 'ok'); filtro = PENDIENTES.includes(p.estado) ? 'pendientes' : p.estado; pintar(); }
+      if (ok) { cerrarForm(); aviso(`✓ Pedido de ${p.cliente || 'sin nombre'} guardado.`, 'ok'); filtro = pendiente(p) ? 'pendientes' : p.estado; pintar(); }
     } catch (e) { aviso('No se guardó: ' + e.message, 'mal'); }
     b.disabled = false; b.textContent = 'Guardar pedido';
   });
@@ -471,7 +540,7 @@
   $('#olvidar-clave').addEventListener('click', () => { localStorage.removeItem(CLAVE); cargar(); aviso('Clave borrada de este teléfono.', 'info'); });
 
   $('#f-origen').innerHTML = ORIGENES.map(([v, n]) => `<option value="${v}">${n}</option>`).join('');
-  $('#f-estado').innerHTML = ESTADOS.map(([v, n]) => `<option value="${v}">${n}</option>`).join('');
+  $('#f-estado').innerHTML = '<option value="">— elegir —</option>' + ESTADOS.map(([v, n]) => `<option value="${v}">${n}</option>`).join('');
   if (!REPO) { aviso('Falta «repoPedidos» en config.js: sin eso no se sabe dónde están los pedidos.', 'mal'); return; }
   cargarTienda().catch(() => {}).then(cargar);
 })();

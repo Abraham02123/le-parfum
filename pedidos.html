@@ -50,6 +50,11 @@
     .linea .que { flex: 1 1 auto; min-width: 0; font-size: 14px; }
     .linea .que small { display: block; color: var(--suave); font-size: 12px; }
     .linea .cuanto { font-size: 14px; white-space: nowrap; }
+    .linea { flex-wrap: wrap; }
+    .linea .paso-item { flex: 1 1 100%; margin: 2px 0 2px 66px; max-width: calc(100% - 66px); box-sizing: border-box; padding: 7px 8px; border: 1px solid var(--linea); border-radius: var(--r); background: var(--papel); font-size: 13px; }
+    .pasos-titulo { font-size: 12px; color: var(--suave); margin: 12px 0 -6px; }
+    .item-form .estado-item { grid-column: 1 / -1; font-size: 12px; color: var(--suave); display: flex; flex-direction: column; gap: 3px; }
+    .item-form .estado-item select { padding: 8px; border: 1px solid var(--linea); border-radius: var(--r); background: var(--papel); font-size: 14px; }
     .cuentas { font-size: 14px; margin: 8px 0 0; display: flex; gap: 4px 14px; flex-wrap: wrap; }
     .cuentas .cobrar { color: var(--error); font-weight: 500; }
     .notas { font-size: 13px; color: var(--suave); margin: 6px 0 0; white-space: pre-wrap; }
@@ -61,13 +66,13 @@
     .btn.peligro { color: var(--error); border-color: var(--error); }
     .historial { font-size: 12px; color: var(--suave); margin: 8px 0 0; }
     /* Colores de cada paso: rojo = no se sabe, ámbar = falta algo, verde = cobrado o entregado. */
-    .e-no_sabemos .insignia, .pasos [data-e=no_sabemos][aria-pressed=true] { background: #FBEDEB; color: #7A2419; border-color: #E3B4AC; }
-    .e-por_pedir .insignia, .pasos [data-e=por_pedir][aria-pressed=true] { background: #F6EBD9; color: #6A4A14; border-color: #E2C99A; }
-    .e-en_camino .insignia, .pasos [data-e=en_camino][aria-pressed=true] { background: #ECE6F3; color: #4B3466; border-color: #C9B9DD; }
-    .e-listo .insignia, .pasos [data-e=listo][aria-pressed=true] { background: #E3EEF6; color: #1F4766; border-color: #AFCBE0; }
-    .e-pagado .insignia, .pasos [data-e=pagado][aria-pressed=true] { background: #E8F1EA; color: #234A31; border-color: #B9D3BF; }
-    .e-entregado .insignia, .pasos [data-e=entregado][aria-pressed=true] { background: #DCEBDF; color: #1A3D27; border-color: #9DC2A6; }
-    .e-cancelado .insignia, .pasos [data-e=cancelado][aria-pressed=true] { background: var(--niebla); color: var(--suave); border-color: #CFCACD; }
+    .e-no_sabemos .insignia, .pasos [data-e=no_sabemos][aria-pressed=true], select.paso-item.e-no_sabemos { background: #FBEDEB; color: #7A2419; border-color: #E3B4AC; }
+    .e-por_pedir .insignia, .pasos [data-e=por_pedir][aria-pressed=true], select.paso-item.e-por_pedir { background: #F6EBD9; color: #6A4A14; border-color: #E2C99A; }
+    .e-en_camino .insignia, .pasos [data-e=en_camino][aria-pressed=true], select.paso-item.e-en_camino { background: #ECE6F3; color: #4B3466; border-color: #C9B9DD; }
+    .e-listo .insignia, .pasos [data-e=listo][aria-pressed=true], select.paso-item.e-listo { background: #E3EEF6; color: #1F4766; border-color: #AFCBE0; }
+    .e-pagado .insignia, .pasos [data-e=pagado][aria-pressed=true], select.paso-item.e-pagado { background: #E8F1EA; color: #234A31; border-color: #B9D3BF; }
+    .e-entregado .insignia, .pasos [data-e=entregado][aria-pressed=true], select.paso-item.e-entregado { background: #DCEBDF; color: #1A3D27; border-color: #9DC2A6; }
+    .e-cancelado .insignia, .pasos [data-e=cancelado][aria-pressed=true], select.paso-item.e-cancelado { background: var(--niebla); color: var(--suave); border-color: #CFCACD; }
     /* Formulario de pedido nuevo o editado */
     .form { background: var(--blanco); border: 1px solid var(--oud); border-radius: var(--r); padding: 14px; margin: 0 0 16px; }
     .form h2 { font: 400 24px/1.2 var(--serif); margin: 0 0 10px; }
@@ -135,7 +140,7 @@
           <label>Cliente<input id="f-cliente" autocomplete="off" placeholder="Nombre"></label>
           <label>Teléfono (WhatsApp)<input id="f-telefono" type="tel" inputmode="tel" autocomplete="off" placeholder="81 1234 5678"></label>
           <label>Cómo llegó<select id="f-origen"></select></label>
-          <label>Cómo va<select id="f-estado"></select></label>
+          <label>Poner todos los perfumes en<select id="f-estado"></select></label>
         </div>
 
         <div class="bloque">
@@ -146,7 +151,7 @@
             <textarea id="f-mensaje" placeholder="Hola, quiero hacer este pedido:&#10;- 1 × Lattafa · Khamrah, con caja: $1,200&#10;Total: $1,200"></textarea>
             <div class="fila-btn"><button class="btn btn-borde" id="leer-mensaje" type="button">Leer el mensaje</button></div>
           </details>
-          <div class="campos" style="margin-top:8px"><label class="ancho2">Agregar un perfume: escribe la marca o el nombre<input id="f-buscar" type="search" autocomplete="off" placeholder="Ej.: khamrah, sauvage, 212 vip"></label></div>
+          <div class="campos" style="margin-top:8px"><label class="ancho2">Agregar perfumes (puedes poner varios, uno por uno): escribe la marca o el nombre<input id="f-buscar" type="search" autocomplete="off" placeholder="Ej.: khamrah, sauvage, 212 vip"></label></div>
           <div class="resultados" id="f-resultados"></div>
         </div>
 
@@ -171,6 +176,6 @@
 
   <script src="config.js?v=b3cbcd14"></script>
   <script src="logica.js?v=0344991d"></script>
-  <script src="pedidos.js?v=89e08891"></script>
+  <script src="pedidos.js?v=27060a42"></script>
 </body>
 </html>
