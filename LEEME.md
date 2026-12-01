@@ -83,6 +83,27 @@ cambios (`git pull`) antes de armar nada. No cambiar la columna `id`; una fila c
 
 El panel (`admin.html`) descarga y sube la misma tabla en CSV, con las mismas columnas.
 
+## Pedidos (`pedidos.html`, 1-dic)
+
+Para anotar los pedidos que les hacen **en persona, por WhatsApp directo o desde la página**, y no perder cuál falta
+conseguir o cobrar. Se abre desde `precios.html` («Pedidos →») o en `…/le-parfum/pedidos.html`.
+
+- **Dónde se guardan:** en el repositorio **privado** `Abraham02123/le-parfum-pedidos` (`pedidos.json`; las fotos
+  tomadas con el teléfono en `fotos/`). No en la tienda, que es pública: ahí cualquiera vería nombres y teléfonos.
+- **La clave:** la misma de `precios.html`, pero hay que darle permiso UNA vez sobre el repositorio nuevo:
+  github.com/settings/personal-access-tokens → la clave → Edit → Repository access → agregar `le-parfum-pedidos`
+  → Contents: Read and write → Update. La clave no cambia; se hace con la de cada teléfono.
+- **Cualquier perfume:** se busca entre los de la tienda (con su precio) y entre los 24.063 del buscador (con su
+  foto); si no aparece, «Agregar tal como lo escribiste». A esos la computadora les busca foto en Amazon México
+  cada 5 minutos (`datos/fotos_pedidos.py`, lo llama `reconstruir.sh`); también se puede tomar una con el teléfono.
+- **Pedidos de la página:** se copia el mensaje de WhatsApp que manda el cliente y «Leer mensaje» llena perfumes,
+  caja, precios, nombre y descuento solo. No se capturan automáticamente (la página no tiene servidor).
+- **Estados (un botón cada uno):** ❓ no sabemos si lo conseguimos · 📝 sí se consigue, falta pedirlo · 🚚 ya viene
+  en camino · 📦 lo tenemos, falta que pague · 💵 pagado, falta entregar · ✅ entregado · ✖ cancelado. Arriba: cuántos
+  pendientes, cuánto falta cobrar y cuántos sin saber. «Avisarle por WhatsApp» arma el mensaje según el estado.
+- **Límite:** el estado es del pedido entero, no de cada perfume; si un perfume ya está y otro no, partirlo en dos.
+- Si dos personas guardan a la vez, la página relee y vuelve a aplicar el cambio (hasta 4 veces): no se pisan.
+
 ## Lo de antes: el panel
 
 Panel (`admin.html`) → «Perfumes e inventario» → **Descargar hoja de precios y disponibilidad** → abrirla en
