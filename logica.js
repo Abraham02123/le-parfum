@@ -66,9 +66,11 @@
   const PLAZO = 'te lo conseguimos en 2 días a 1 semana';
 
   const ORDENES = {
-    // «Destacados»: primero los marcados a mano, después los disponibles ya y después los más votados.
-    destacados: (a, b) => (b.destacado - a.destacado) || (hayAlgo(b) - hayAlgo(a)) || ((b.votos || 0) - (a.votos || 0)) || a.nombre.localeCompare(b.nombre),
-    populares: (a, b) => ((b.votos || 0) - (a.votos || 0)) || a.nombre.localeCompare(b.nombre),
+    // «Destacados» (1-dic, pedido del dueño): primero los que más se venden en México y el mundo (ventas = su mejor puesto
+    // en las listas de más vendidos de Amazon México, Sephora México y Amazon Estados Unidos; 1 = el más vendido), después
+    // los más gustados por la gente (gusto = calificaciones de Fragrantica pesadas por su nota). Antes iban primero los
+    // disponibles y luego los más votados; la opción «Más populares» se quitó por repetir esto.
+    destacados: (a, b) => (b.destacado - a.destacado) || ((a.ventas || 1e9) - (b.ventas || 1e9)) || ((b.gusto ?? b.votos ?? 0) - (a.gusto ?? a.votos ?? 0)) || a.nombre.localeCompare(b.nombre),
     precio_asc: (a, b) => a.precio - b.precio,
     precio_desc: (a, b) => b.precio - a.precio,
     nombre: (a, b) => a.nombre.localeCompare(b.nombre),

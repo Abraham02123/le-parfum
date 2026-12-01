@@ -145,7 +145,7 @@
     const d = L.disponibilidad(p);
     const acordes = (p.acordes || []).slice(0, 5);
     const parecidos = catalogo.filter((x) => x.id !== p.id && x.familia === p.familia && x.genero === p.genero)
-      .sort(L.ORDENES.populares).slice(0, 4);
+      .sort(L.ORDENES.destacados).slice(0, 4);
     const detalles = [p.concentracion, p.ml && p.ml + ' ml', PARA[p.genero], L.textoTemporadas(p), p.anio && `Lanzado en ${p.anio}`].filter(Boolean);
     $('#ficha-contenido').innerHTML = `
       <div class="ficha-foto">${imagen(p, true)}${corazon(p)}</div>
@@ -354,19 +354,19 @@
     // Se aplica como filtros normales, para que el visitante vea por qué salen esos y pueda cambiarlos.
     const familias = quiz.familias.filter((x) => catalogo.some((p) => p.familia === x));
     Object.assign(f, { q: '', categoria: quiz.categoria, marcas: [], familias, temporadas: quiz.temporadas.slice(), concentraciones: [], tamanos: [],
-      min: String(quiz.min), max: String(quiz.max), soloDisponibles: false, orden: 'populares' });
+      min: String(quiz.min), max: String(quiz.max), soloDisponibles: false, orden: 'destacados' });
     // Si la combinación no da ninguno, se suelta primero el precio y después la época (el olor es lo que más pesa).
     let n = L.filtrar(catalogo, f).length, relajado = '';
     if (!n && (f.min || f.max)) { f.min = f.max = ''; n = L.filtrar(catalogo, f).length; relajado = 'En ese precio'; }
     if (!n && f.temporadas.length) { f.temporadas = []; n = L.filtrar(catalogo, f).length; relajado = relajado ? 'En ese precio y época' : 'Para esa época'; }
-    $('#buscar').value = ''; $('#orden').value = 'populares'; $('#solo-disponibles').checked = false;
+    $('#buscar').value = ''; $('#orden').value = 'destacados'; $('#solo-disponibles').checked = false;
     $('#precio-min').value = f.min; $('#precio-max').value = f.max;
     $$('#filtros input[type=checkbox][data-campo]').forEach((i) => (i.checked = (i.dataset.campo === 'familias' && familias.includes(i.value))
       || (i.dataset.campo === 'temporadas' && f.temporadas.includes(i.value))));
     cerrar('#capa-quiz'); repintar();
     $('#catalogo').scrollIntoView({ behavior: 'smooth' });
-    aviso(relajado ? `${relajado} no hay ninguno: te muestro los ${n} de ese olor, los más populares primero`
-      : `${n} perfumes van contigo, los más populares primero`);
+    aviso(relajado ? `${relajado} no hay ninguno: te muestro los ${n} de ese olor, los más vendidos y gustados primero`
+      : `${n} perfumes van contigo, los más vendidos y gustados primero`);
   }
 
   // ── Ventanas ────────────────────────────────────────────────────────────

@@ -48,7 +48,7 @@ const cabeza = ({ titulo, desc, url, imagen, tipo, extra = '' }) => `<!doctype h
   <meta property="og:description" content="${esc(desc)}">
   <meta property="og:image" content="${esc(imagen)}">
   <meta name="twitter:card" content="summary_large_image">
-  <link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'%3E%3Crect x='11' y='3' width='10' height='6' rx='1.5' fill='%234A2340'/%3E%3Crect x='6' y='10' width='20' height='19' rx='5' fill='%23B97A2B'/%3E%3C/svg%3E">
+  <link rel="icon" type="image/png" href="../img/logo_icono.png"><link rel="apple-touch-icon" href="../img/logo_icono_180.png">
   <link rel="preconnect" href="https://fonts.googleapis.com">
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
   <link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:ital,wght@0,600;1,600&family=Jost:wght@300;400;500&display=swap" rel="stylesheet" media="print" onload="this.media='all'">

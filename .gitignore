@@ -12,3 +12,9 @@ datos/precio_palacio_busq/
 datos/*.log
 datos/precio_amazon_busq/
 datos/precio_amazon_edge/
+
+# Páginas de «más vendidos» bajadas por datos/mas_vendidos.py (copia local, no se publica)
+datos/mas_vendidos_paginas/
+# Logo original del dueño (1-dic): se publica solo lo recortado en img/logo_*.png
+logo1.jpeg
+logo2.jpeg

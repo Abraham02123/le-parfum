@@ -222,6 +222,16 @@ if (RAIZ / 'catalogo.js').exists():
 
 salida, sin_foto, sin_familia, fotos_nuevas = [], [], [], []
 hoy = datetime.date.today().isoformat()
+# «Destacados» (1-dic, pedido del dueño: «por los perfumes más populares (cuáles se venden más a nivel México o mundial,
+# no de mi tienda) y más gustado… ponlas en ese orden»): «ventas» = mejor puesto del perfume en las listas públicas de más
+# vendidos (datos/mas_vendidos.py → mas_vendidos.json; None si no aparece) y «gusto» = cuánta gente lo calificó en
+# Fragrantica pesado por la nota que le dio (votos × (nota − 1) / 4: 1 estrella no suma, 5 suman el voto entero).
+# Antes: «destacado» = los 12 con más votos; ahora False en todos (lo ordena ventas → gusto en logica.js).
+_mv = AQUI / 'mas_vendidos.json'
+PUESTOS = json.loads(_mv.read_text(encoding='utf-8'))['puestos'] if _mv.exists() else {}
+def gusto_de(x):
+    v, n = x.get('votos') or 0, x.get('nota')
+    return round(v * (max(1.0, min(5.0, float(n))) - 1) / 4) if n else round(v * 0.75)   # sin nota: como un 4 de 5
 for orden, fid in enumerate(miembros):
     x = todos[fid]
     nm = nombre_de(x)
@@ -241,7 +251,8 @@ for orden, fid in enumerate(miembros):
          'notas_fondo': ', '.join(lista_es(x['fondo'])) or None,
          'acordes': [cap(tr(a)) for a in x['acordes']], 'votos': x['votos'], 'anio': x['anio'],
          'imagen_url': f"img/{x['fid']}.webp" if foto.exists() else None,
-         'destacado': orden < 12, 'visible': True, 'creado': creado_antes.get(x['fid'], hoy)}
+         'ventas': (PUESTOS.get(str(x['fid'])) or {}).get('puesto'), 'gusto': gusto_de(x),
+         'destacado': False, 'visible': True, 'creado': creado_antes.get(x['fid'], hoy)}
     p['descripcion'] = descripcion(p, x)
     ref = int(a_pesos(precio_de(x, t)))
     p['precio_sin_caja'], p['precio_con_caja'] = escalon(ref)
