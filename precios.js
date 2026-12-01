@@ -389,7 +389,8 @@
     const porId = new Map(items.map((o) => [o.id, o]));
     const hall = indice.filter((x) => coincideTexto(q, x.texto + ' ' + x.id)), lista = hall.slice(0, 30);
     $('#cuenta-agregar').textContent = hall.length ? `${hall.length} encontrado${hall.length === 1 ? '' : 's'}` + (hall.length > 30 ? ' · se ven los 30 más conocidos; escribe más para afinar' : '') : 'Ninguno coincide. Prueba solo con la marca o con una palabra del nombre.';
-    $('#resultados').innerHTML = lista.map((x) => {
+    const botonInternet = window.BuscarInternet ? `<div class="libre-inet">${hall.length ? '¿No es ninguno?' : '¿No está?'} <button type="button" class="btn btn-tinta inet-boton" data-internet="1"${permiso ? '' : ' disabled'}>🌐 Buscar «${esc($('#buscar-nuevo').value.trim())}» en internet: ficha, precios y dónde lo venden</button></div>` : '';
+    $('#resultados').innerHTML = botonInternet + lista.map((x) => {
       const ya = porId.get(x.id);
       const estado = !ya ? `<button type="button" class="btn btn-tinta" data-agregar="${x.id}"${permiso ? '' : ' disabled'}>Agregar</button>`
         : ya.estado === 'quitar' ? '<span class="ya">Marcado para quitar</span>'
@@ -410,10 +411,79 @@
   }
   $('#resultados').addEventListener('click', (e) => {
     const a = e.target.closest('[data-agregar]'), r = e.target.closest('[data-restaurar]');
+    if (e.target.closest('[data-internet]')) { buscarEnInternet($('#buscar-nuevo').value.trim()); return; }
     if (a) agregar(a.dataset.agregar);
     if (r) { const o = items.find((x) => x.id === r.dataset.restaurar); if (o) { o.vis = true; anotar(o); aviso(`«${o.nombre}» vuelve a la tienda al guardar.`, 'ok'); pintarAgregar(); } }
   });
   $('#buscar-nuevo').addEventListener('input', () => pintarAgregar());
+
+  // ── Buscar en internet (1-dic): para agregar perfumes que la lista de 24.063 no tiene (la lista termina en 2024).
+  // La computadora trae la ficha de Fragrantica (foto, notas, año) y los precios de Liverpool y Amazon. Un perfume
+  // nuevo se agrega con el id de Fragrantica (así la foto se baja sola, como los demás) y su ficha se guarda en
+  // datos/extra_internet.json al pulsar Guardar, para que la computadora arme su página igual que la de los demás.
+  let inet = null;   // { texto, r }
+  function cajaInternet() {
+    let d = document.getElementById('p-internet');
+    if (!d) { d = document.createElement('div'); d.id = 'p-internet'; $('#resultados').insertAdjacentElement('beforebegin', d); }
+    return d;
+  }
+  async function buscarEnInternet(texto) {
+    if (!texto || !window.BuscarInternet) return;
+    if (!permiso) { aviso('Para buscar en internet hace falta la clave (arriba).', 'mal'); return; }
+    const d = cajaInternet(); inet = null;
+    d.innerHTML = '<p class="notas">Anotando la búsqueda…</p>';
+    try {
+      const r = await window.BuscarInternet.pedir(texto, (m) => { if (!inet) d.innerHTML = `<p class="notas">${esc(m)}</p>`; });
+      inet = { texto, r }; pintarInternet();
+    } catch (e) { d.innerHTML = `<p class="notas">No se pudo buscar en internet: ${esc(e.message)}</p>`; }
+  }
+  // Se repinta también tras agregar, para que el botón pase a «Agregado (falta guardar)».
+  function pintarInternet() {
+    if (!inet) return;
+    const { texto, r } = inet;
+    cajaInternet().innerHTML = window.BuscarInternet.html(r, texto, {
+      botonesFicha: (f) => {
+        const ya = items.find((o) => o.id === String(f.fid) && o.estado !== 'quitar');
+        return ya ? `<span class="ya">${ya.estado === 'nuevo' ? 'Agregado (falta guardar)' : 'Ya está en la tienda'}</span>`
+          : `<button type="button" class="btn btn-tinta" data-ificha="${f.fid}">Agregar a la tienda${!f.ya_en_base && r.sugerido ? ` (${esc(L.dinero(r.sugerido.con, C))} con caja)` : ''}</button>`;
+      },
+      botonSugerido: () => (r.fichas || []).some((f) => !f.ya_en_base) ? '' : '<small>Sin ficha de Fragrantica no se puede agregar a la tienda (no hay foto ni notas). Para un cliente, agrégalo en Pedidos; o prueba escribiendo la marca y el nombre completo.</small>',
+    }) + '<button type="button" class="btn btn-borde" data-icerrar="1">Cerrar la búsqueda de internet</button>';
+  }
+  document.addEventListener('click', (e) => {
+    if (!e.target.closest('#p-internet')) return;
+    if (e.target.closest('[data-icerrar]')) { cajaInternet().innerHTML = ''; inet = null; return; }
+    const b = e.target.closest('[data-ificha]'); if (!b || !inet) return;
+    const f = (inet.r.fichas || []).find((x) => String(x.fid) === b.dataset.ificha); if (!f) return;
+    const id = String(f.fid);
+    if (items.some((o) => o.id === id && o.estado !== 'quitar')) return;
+    if (f.ya_en_base) { cargarIndice().then(() => { agregar(id); pintarInternet(); }); return; }
+    const s = inet.r.sugerido;
+    const { foto, ya_en_base, exacto, ...ficha } = f;   // lo que va a extra_internet.json: el mismo formato que extra.json
+    const o = { id, marca: f.marca, nombre: f.nombre, sin: s ? String(s.sin) : '', con: s ? String(s.con) : '', disp: 'no',
+      temp: L.TEMPORADAS.slice(), vis: true, estado: 'nuevo', orig: '', ml: '100', _ficha: ficha };
+    items.push(o); anotar(o);
+    aviso(`«${f.nombre}» agregado${s ? ` con el precio sugerido (${L.dinero(s.con, C)} con caja, ${L.dinero(s.sin, C)} sin caja)` : ' sin precio: ponle uno'}. Revísalo en «En la tienda» y pulsa Guardar.`, 'ok');
+    pintarInternet();
+  });
+
+  // Guarda en datos/extra_internet.json (repositorio de la tienda) las fichas de los perfumes nuevos traídos de
+  // internet. Va ANTES de precios.csv: así la computadora nunca ve en la lista un perfume sin su ficha.
+  async function guardarFichasInternet(nuevos, intento = 1) {
+    const url = `https://api.github.com/repos/${REPO}/contents/datos/extra_internet.json`, rama = C.ramaGithub || 'master';
+    const r = await fetch(url + '?ref=' + encodeURIComponent(rama) + '&t=' + Date.now(), { headers: cabeceras(), cache: 'no-store' });
+    if (!r.ok && r.status !== 404) throw new Error(errorGithub(r.status));
+    const j = r.ok ? await r.json() : null;
+    const lista = j ? JSON.parse(deBase64(j.content)) : [];
+    const hay = new Set(lista.map((x) => x.fid));
+    const nuevas = nuevos.filter((f) => !hay.has(f.fid)); if (!nuevas.length) return;
+    const cuerpo = { message: `Fichas de internet: ${nuevas.map((f) => f.nombre).join(', ').slice(0, 80)}`, branch: rama,
+      content: aBase64(JSON.stringify([...lista, ...nuevas], null, 1) + '\n'), committer: FIRMA, author: FIRMA };
+    if (j) cuerpo.sha = j.sha;
+    const w = await fetch(url, { method: 'PUT', headers: { ...cabeceras(), 'Content-Type': 'application/json' }, body: JSON.stringify(cuerpo) });
+    if ((w.status === 409 || w.status === 422) && intento < 3) return guardarFichasInternet(nuevos, intento + 1);
+    if (!w.ok) throw new Error('no se guardó la ficha del perfume nuevo: ' + errorGithub(w.status));
+  }
   document.querySelector('.pestanas').addEventListener('click', (e) => {
     const b = e.target.closest('button[data-p]'); if (!b) return;
     pestana = b.dataset.p; mostrar = POR_PAGINA; aviso(''); pintar();
@@ -480,6 +550,8 @@
     const n = cambios.size; if (!n) return;
     $('#guardar').disabled = true; $('#guardar').textContent = 'Guardando…';
     try {
+      const fichas = [...cambios.values()].filter((o) => o._ficha && o.estado === 'nuevo').map((o) => o._ficha);
+      if (fichas.length && intento === 1) await guardarFichasInternet(fichas);
       const { texto, sha, rama } = await leerDeGithub();
       const d = partirCsv(texto), k = columnas(d);
       const porId = new Map(d.filas.map((f) => [String(f[k.id]).trim(), f]));

@@ -17,6 +17,11 @@ anotar() { echo "$(date '+%Y-%m-%d %H:%M:%S') $*" >> "$LOG"; }
 # Que el registro no crezca sin fin: si pasa de 500 KB se queda con las últimas 2.000 líneas.
 [ -f "$LOG" ] && [ "$(wc -c < "$LOG")" -gt 500000 ] && { tail -n 2000 "$LOG" > "$LOG.tmp" && mv "$LOG.tmp" "$LOG"; }
 
+# 1-dic: las búsquedas por internet pedidas desde el celular (buscar_internet.sh). Van aparte y en segundo plano, con
+# su propio candado, para que una búsqueda (~30 s) no frene la tienda ni la tienda frene la búsqueda. Si existe la
+# tarea LeParfum_Buscar (cada minuto) esto sobra pero no estorba: el candado buscar.lock impide que corran dos.
+[ -f buscar_internet.sh ] && { nohup bash buscar_internet.sh >/dev/null 2>&1 & }
+
 if ! mkdir reconstruir.lock 2>/dev/null; then
   if [ -n "$(find reconstruir.lock -maxdepth 0 -mmin +30 2>/dev/null)" ]; then
     anotar "candado de más de 30 minutos: se libera (la vuelta anterior murió)"; rmdir reconstruir.lock; mkdir reconstruir.lock || exit 0

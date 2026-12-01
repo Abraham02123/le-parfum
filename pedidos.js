@@ -128,8 +128,10 @@
     return indice;
   }
   const hayEnTienda = (id, caja) => { const p = tienda.get(String(id)); return !!p && p.vis && (p.disp === 'ambas' || p.disp === (caja === 'con' ? 'con_caja' : 'sin_caja')); };
+  const sugInternet = new Map();   // id → {con, sin}: el precio sugerido de los perfumes traídos de internet (1-dic)
   function precioSugerido(id, caja) {
     const p = tienda.get(String(id));
+    if (!p && sugInternet.has(String(id))) return sugInternet.get(String(id))[caja === 'con' ? 'con' : 'sin'] || 0;
     if (p && (caja === 'con' ? p.con : p.sin) > 0) return caja === 'con' ? p.con : p.sin;
     const x = indice && indice.find((y) => y.id === String(id));
     return x ? (caja === 'con' ? x.con : x.sin) || 0 : 0;
@@ -329,7 +331,7 @@
     $('#f-cliente').value = editando.cliente || ''; $('#f-telefono').value = editando.telefono || '';
     $('#f-origen').value = editando.origen || 'otro'; $('#f-estado').value = '';
     $('#f-descuento').value = num(editando.descuento) || ''; $('#f-anticipo').value = num(editando.anticipo) || ''; $('#f-notas').value = editando.notas || '';
-    $('#f-buscar').value = ''; $('#f-resultados').innerHTML = ''; $('#f-mensaje').value = ''; $('#pegar').open = false;
+    $('#f-buscar').value = ''; $('#f-resultados').innerHTML = ''; if (document.getElementById('f-internet')) document.getElementById('f-internet').innerHTML = ''; $('#f-mensaje').value = ''; $('#pegar').open = false;
     $('#form').hidden = false; $('#nuevo').hidden = true;
     pintarItems(); $('#form').scrollIntoView({ block: 'start', behavior: 'smooth' });
     cargarIndice().catch((e) => aviso(e.message, 'mal'));
@@ -386,8 +388,47 @@
       const enT = tienda.has(x.id) && tienda.get(x.id).vis;
       return `<div class="res">${fotoHtml({ id: x.id })}<div class="que">${esc(x.nombre)}<small>${esc(x.marca)} · ${enT ? 'en tu tienda' : 'no está en tu tienda'} · con caja ${esc(dinero(precioSugerido(x.id, 'con')))} · sin caja ${esc(dinero(precioSugerido(x.id, 'sin')))}</small></div>
         <div class="botones"><button type="button" class="btn btn-tinta" data-add="${esc(x.id)}" data-caja="con">+ con caja</button><button type="button" class="btn btn-borde" data-add="${esc(x.id)}" data-caja="sin">+ sin caja</button></div></div>`;
-    }).join('') + `<div class="libre">${lista.length ? '¿No es ninguno?' : 'No está en la lista.'} <button type="button" class="btn btn-borde" data-libre="1">Agregar «${esc(texto)}» tal como lo escribiste</button></div>`;
+    }).join('') + `<div class="libre">${lista.length ? '¿No es ninguno?' : 'No está en la lista.'} <button type="button" class="btn btn-borde" data-libre="1">Agregar «${esc(texto)}» tal como lo escribiste</button>${window.BuscarInternet ? `<button type="button" class="btn btn-tinta inet-boton" data-internet="1">🌐 Buscar «${esc(texto)}» en internet: ficha, precios y dónde lo venden</button>` : ''}</div>`;
   }
+  // ── Buscar en internet (1-dic): ficha de Fragrantica + precios de Liverpool y Amazon; los trae la computadora ──
+  let inet = null;   // { texto, r } de la última búsqueda mostrada
+  function cajaInternet() {
+    let d = document.getElementById('f-internet');
+    if (!d) { d = document.createElement('div'); d.id = 'f-internet'; d.className = 'resultados'; $('#f-resultados').insertAdjacentElement('afterend', d); }
+    return d;
+  }
+  async function buscarEnInternet(texto) {
+    if (!texto) return;
+    if (!permiso) { aviso('Para buscar en internet hace falta la clave (arriba).', 'mal'); return; }
+    const d = cajaInternet(); inet = null;
+    d.innerHTML = '<p class="notas">Anotando la búsqueda…</p>';
+    try {
+      const r = await window.BuscarInternet.pedir(texto, (m) => { if (!inet) d.innerHTML = `<p class="notas">${esc(m)}</p>`; });
+      inet = { texto, r };
+      for (const f of r.fichas || []) if (!f.ya_en_base && r.sugerido) sugInternet.set(String(f.fid), { con: r.sugerido.con, sin: r.sugerido.sin });
+      d.innerHTML = window.BuscarInternet.html(r, texto, {
+        botonesFicha: (f) => `<button type="button" class="btn btn-tinta" data-ificha="${f.fid}" data-caja="con">+ con caja</button><button type="button" class="btn btn-borde" data-ificha="${f.fid}" data-caja="sin">+ sin caja</button>`,
+        botonSugerido: () => `<button type="button" class="btn btn-borde" data-isug="1">+ Agregar «${esc(texto)}» con este precio</button>`,
+      });
+    } catch (e) { d.innerHTML = `<p class="notas">No se pudo buscar en internet: ${esc(e.message)}</p>`; }
+  }
+  document.addEventListener('click', (e) => {
+    if (!inet || !editando || !e.target.closest('#f-internet')) return;
+    const b = e.target.closest('[data-ificha]'), s = e.target.closest('[data-isug]');
+    if (b) {
+      const f = (inet.r.fichas || []).find((x) => String(x.fid) === b.dataset.ificha); if (!f) return;
+      const caja = b.dataset.caja, id = String(f.fid);
+      // Si ya estaba en la lista grande manda el precio de la tienda o de la lista; si es nuevo, el sugerido de internet.
+      agregarItem({ id, marca: f.marca, nombre: f.nombre, caja, precio: precioSugerido(id, caja) });
+    }
+    if (s && inet.r.sugerido) {
+      // Sin ficha: entra como escrito a mano, con el precio sugerido y la foto de Amazon si la hay.
+      const ofs = inet.r.ofertas || [], top = Math.max(0, ...ofs.map((x) => x.coincide || 0));
+      const of = ofs.find((o) => o.foto && /^https:\/\//.test(o.foto) && (o.coincide || 0) >= top);
+      agregarItem({ id: '', marca: '', nombre: inet.texto, caja: 'con', precio: inet.r.sugerido.con, ...(of ? { foto: of.foto, foto_de: 'amazon' } : {}) });
+    }
+    if (b || s) { cajaInternet().innerHTML = ''; inet = null; }
+  });
   $('#f-buscar').addEventListener('input', buscarPerfume);
   $('#f-resultados').addEventListener('click', (e) => {
     const b = e.target.closest('[data-add]');
@@ -396,6 +437,7 @@
       agregarItem({ id: x.id, marca: x.marca, nombre: x.nombre, caja: b.dataset.caja, precio: precioSugerido(x.id, b.dataset.caja) });
       return;
     }
+    if (e.target.closest('[data-internet]')) { buscarEnInternet($('#f-buscar').value.trim()); return; }
     if (e.target.closest('[data-libre]')) {
       const texto = $('#f-buscar').value.trim(); if (!texto) return;
       agregarItem({ id: '', marca: '', nombre: texto, caja: 'con', precio: 0 });

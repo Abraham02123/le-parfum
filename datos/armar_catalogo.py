@@ -33,8 +33,12 @@ todos.update({x['fid']: x for x in sel})
 # Perfumes que NO están en la fuente de 24.063 (27-nov: el catálogo del dueño traía 19 más nuevos o que la fuente no
 # tiene, como Santal 33 o Yara Candy). extra.json: una fila por perfume, mismo formato que la fuente más «marca» y
 # «nombre» bien escritos; el id es el de Fragrantica, así la foto se baja sola igual que los demás. Se agregan a mano.
-if (AQUI / 'extra.json').exists():
-    for x in leer('extra.json'):
+# extra_internet.json (1-dic): las mismas fichas, traídas de internet desde el celular («Buscar en internet» de
+# precios.html las escribe al pulsar Guardar; las arma datos/buscar_internet.py desde Fragrantica). Lo de extra.json manda.
+for archivo_extra in ('extra.json', 'extra_internet.json'):
+    if not (AQUI / archivo_extra).exists():
+        continue
+    for x in leer(archivo_extra):
         x = {'votos': 0, 'nota': None, 'arabe': False, 'anio': None, 'acordes': [], 'salida': [], 'corazon': [],
              'fondo': [], **x}
         if x['fid'] not in todos:
