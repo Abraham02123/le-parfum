@@ -2,6 +2,7 @@ datos/fuente/
 datos/*.log
 __pycache__/
 reconstruir.lock/
+buscar.lock/
 reconstruir.pendiente
 
 # copias de lo bajado de Liverpool / Palacio para el precio de tienda (29-nov): no se publican
