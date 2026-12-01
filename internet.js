@@ -44,7 +44,9 @@
     }
     if (!r.ok) throw fallo(r.status);
     const j = await r.json();
-    const d = JSON.parse(deBase64(j.content));
+    let d = JSON.parse(deBase64(j.content));
+    if (Array.isArray(d)) d = { busquedas: d };          // archivo con otra forma: se conserva lo que traiga
+    if (!d || typeof d !== 'object') d = { busquedas: [] };
     if (!Array.isArray(d.busquedas)) d.busquedas = [];
     return { d, sha: j.sha };
   }

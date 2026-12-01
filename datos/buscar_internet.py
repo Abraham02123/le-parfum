@@ -266,6 +266,7 @@ def main():
         print(f'buscar en internet: no se pudo leer {ARCHIVO} ({err.strip()[:120]})'); return
     j = json.loads(out)
     datos = json.loads(base64.b64decode(j['content']).decode('utf-8'))
+    if not isinstance(datos, dict): datos = {'busquedas': datos if isinstance(datos, list) else []}   # archivo con otra forma: no reventar
     pend = [b for b in datos.get('busquedas', []) if b.get('estado') == 'pendiente'][:POR_VUELTA]
     if not pend: return
     fids, arabes = base_local()
@@ -282,6 +283,7 @@ def main():
         if cod: print(f'buscar en internet: no se pudo releer ({err.strip()[:100]})'); return
         j = json.loads(out)
         datos = json.loads(base64.b64decode(j['content']).decode('utf-8'))
+        if not isinstance(datos, dict): datos = {'busquedas': datos if isinstance(datos, list) else []}   # archivo con otra forma: no reventar
         for b in datos.get('busquedas', []):
             if b.get('id') in hechas and b.get('estado') == 'pendiente': b.update(hechas[b['id']])
         datos['busquedas'] = sorted(datos.get('busquedas', []), key=lambda b: b.get('pedida', ''))[-GUARDAR:]
