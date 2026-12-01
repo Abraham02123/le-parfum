@@ -113,14 +113,28 @@ conseguir o cobrar. Se abre desde `precios.html` («Pedidos →») o en `…/le-
 Para el perfume que **no está entre los 24.063** de la lista (la lista llega hasta 2024): al buscarlo aparece el botón
 «🌐 Buscar … en internet». En hasta ~5 minutos trae:
 
-- **La ficha** de Fragrantica (la enciclopedia de perfumes): foto, marca, año, notas de salida, corazón y fondo. Se
-  encuentra por el buscador Bing, que sí deja leer; dice si ya estaba en tu lista o es nuevo.
-- **Precios leídos en ese momento** en Liverpool y Amazon México, con enlace a cada producto; los que no son el mismo
-  perfume dicen «parecido, no igual».
-- **Precio sugerido con tu regla** (la de `calcular_precios.py`), sobre Liverpool primero; avisa si se calculó sobre
-  un kit, sobre un perfume parecido o solo con Amazon.
-- **Enlaces ya escritos** a Mercado Libre, Google Shopping, Walmart, Sanborns, Coppel… Esas tiendas bloquean la
-  lectura automática (medido 1-dic: Mercado Libre 403, Google pide JavaScript, Parfumo 403, DuckDuckGo 202).
+- **La ficha** de Fragrantica (la enciclopedia de perfumes), **igual que en el catálogo**: foto, marca, año, familia,
+  concentración, temporadas, notas de salida, corazón y fondo **en español**, «lo que más se siente» y la descripción.
+  Sale del mismo código que arma el catálogo (`datos/presentar.py`). Se encuentra por Bing o por la lista de la marca
+  en Fragrantica; dice si ya estaba en tu lista o es nuevo.
+- **Precios leídos en ese momento** en **Liverpool, Sephora México y Amazon México**, con enlace a cada producto y su
+  tamaño; los que no son el mismo perfume dicen «parecido, no igual», y los agotados «(agotado)».
+- **Precio sugerido con tu regla** (la de `calcular_precios.py`). Orden de qué precio manda (1-dic): **1)** el tuyo de
+  `precios.csv` si ya lo vendes (y aparte «con tu regla sobre el mercado de hoy saldría…»); **2)** Liverpool, el
+  mismo perfume; **3)** Sephora, el mismo; **4)** tu lista de 131 marcas; **5)** el promedio de esa marca en tu
+  tienda; **6)** Amazon, avisando que es poco fiable; **7)** al final, un parecido. Las tiendas físicas pesan más que
+  Amazon. Dentro de una tienda gana: el mismo perfume, frasco antes que kit, la misma concentración, el título más
+  limpio, el tamaño más cerca de 100 ml.
+- **Enlaces ya escritos** a Mercado Libre, Google Shopping, Walmart, Sanborns, Coppel, Suburbia, Bodega Aurrera,
+  Soriana, Sam's y Costco. Esas tiendas bloquean la lectura automática (medido 1-dic: Mercado Libre 403, Coppel 403,
+  Suburbia manda a iniciar sesión, Bodega Aurrera y Sam's devuelven página de bloqueo, Costco pide JavaScript, Soriana
+  no tiene buscador legible, Google pide JavaScript, Parfumo 403). Saltarse esos bloqueos no se hace.
+
+**Sephora: límite conocido.** En algunas marcas (Dior) la página del producto muestra solo un tamaño por visita y
+cambia entre visitas (100 ml una vez, 200 ml la otra): puede faltar un tamaño. Sephora no vende marcas árabes.
+
+**Fotos (1-dic):** se comprobó la foto de **los 24.080 perfumes** de la lista en la fuente: **0 sin foto**. Los 189 del
+catálogo tienen su foto guardada; en Precios, si falta la guardada, se usa la de la fuente.
 
 Después: en Pedidos, «+ con caja / + sin caja» lo mete al pedido con el precio sugerido (o «Agregar con este precio»
 si no hay ficha). En Precios, «Agregar a la tienda» lo deja como los demás nuevos (visible, no disponible) y al
@@ -133,7 +147,7 @@ cada 5 minutos, con su propio candado `buscar.lock`) y el teléfono pregunta cad
 búsqueda en los últimos 2 días sale al instante. **La computadora tiene que estar prendida.** Para respuestas en
 ~1 minuto: doble clic a `CREAR_TAREA_BUSCAR.bat` (crea la tarea `LeParfum_Buscar`; se quita con
 `schtasks /delete /tn LeParfum_Buscar /f`). Probar a mano: `python datos/buscar_internet.py --probar "texto"`.
-Registro: `datos/buscar_internet.log`. Volver atrás: `git revert f97a83b ab161f0` (después `bash publicar.sh`).
+Registro: `datos/buscar_internet.log`. Volver atrás: `git revert 8ffd46d 7ab7039 2643832` (Sephora, ficha como el catálogo, ficha por marca) y, para quitar todo, también `f97a83b ab161f0`; después `bash publicar.sh`.
 
 ## Estadísticas (`estadisticas.html`, 1-dic)
 
