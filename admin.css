@@ -3,7 +3,7 @@
   --fondo: #FBFAF8; --panel: #FFFFFF; --panel2: #F3F1F2; --linea: #E4E0E3;
   --texto: #1E1A1D; --suave: #6B6369; --oro: #4A2340; --oro2: #4A2340;
   --ok: #3F6B4E; --aviso: #9A6A1F; --encargo: #6B4A8A; --error: #B03A2E;
-  --radio: 10px; --serif: 'Bodoni Moda', Georgia, serif; --sans: 'Jost', system-ui, sans-serif;
+  --radio: 10px; --serif: 'Cormorant Garamond', Georgia, serif; --sans: 'Jost', system-ui, sans-serif;
 }
 * { box-sizing: border-box; }
 html { scroll-behavior: smooth; }

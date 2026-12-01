@@ -465,12 +465,12 @@
   });
   $('#buscar').addEventListener('input', () => { mostrar = POR_PAGINA; pintar(); });
   $('#solo-cambios').addEventListener('change', () => { mostrar = POR_PAGINA; pintar(); });
-  document.querySelectorAll('.filtros select').forEach((s) => s.addEventListener('change', () => { mostrar = POR_PAGINA; pintar(); }));
+  document.querySelectorAll('.filtros-editor select').forEach((s) => s.addEventListener('change', () => { mostrar = POR_PAGINA; pintar(); }));
   $('#ver-mas').addEventListener('click', () => { mostrar += POR_PAGINA; pintar(); });
   ['#f-desde', '#f-hasta'].forEach((s) => $(s).addEventListener('input', () => { mostrar = POR_PAGINA; pintar(); }));
   $('#limpiar-filtros').addEventListener('click', () => {
     $('#buscar').value = ''; $('#solo-cambios').checked = false; $('#f-desde').value = ''; $('#f-hasta').value = '';
-    document.querySelectorAll('.filtros select').forEach((s) => { s.value = ''; });
+    document.querySelectorAll('.filtros-editor select').forEach((s) => { s.value = ''; });
     mostrar = POR_PAGINA; pintar();
   });
 

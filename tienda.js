@@ -42,7 +42,7 @@
     catalogo.forEach((p) => { if (p.familia) cuenta[p.familia] = (cuenta[p.familia] || 0) + 1; });
     const familias = Object.keys(cuenta).sort((a, b) => cuenta[b] - cuenta[a]).slice(0, 9);
     $('#tiras').innerHTML = familias.map((fa, i) => `<button class="tira${f.familias.includes(fa) ? ' activa' : ''}" data-familia="${esc(fa)}"
-      style="--tono:${TONOS[fa] || '#B97A2B'};--giro:${((i % 3) - 1) * 1.6}deg" aria-pressed="${f.familias.includes(fa)}">
+      style="--tono:${TONOS[fa] || '#B97A2B'}" aria-pressed="${f.familias.includes(fa)}">
       <span class="tira-nombre">${esc(fa)}</span><span class="tira-cuenta">${cuenta[fa]}</span></button>`).join('');
   }
 

@@ -16,8 +16,8 @@
   <link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'%3E%3Crect x='11' y='3' width='10' height='6' rx='1.5' fill='%234A2340'/%3E%3Crect x='6' y='10' width='20' height='19' rx='5' fill='%23B97A2B'/%3E%3C/svg%3E">
   <link rel="preconnect" href="https://fonts.googleapis.com">
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-  <link href="https://fonts.googleapis.com/css2?family=Bodoni+Moda:ital,opsz,wght@0,6..96,400;0,6..96,500;1,6..96,400&family=Jost:wght@300;400;500&display=swap" rel="stylesheet" media="print" onload="this.media='all'">
-  <link rel="stylesheet" href="estilos.css?v=30d16303">
+  <link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:ital,wght@0,600;1,600&family=Jost:wght@300;400;500&display=swap" rel="stylesheet" media="print" onload="this.media='all'">
+  <link rel="stylesheet" href="estilos.css?v=1955642a">
   <script type="application/ld+json">{"@context":"https://schema.org","@type":"Store","name":"Le Parfum","description":"Perfumes originales árabes, de diseñador y de nicho. Pedidos por WhatsApp y pago contra entrega.","areaServed":"MX","currenciesAccepted":"MXN","paymentAccepted":"Efectivo, transferencia"}</script>
 </head>
 <body class="tienda">
@@ -48,21 +48,20 @@
       <p class="promo-letra">Combina las fragancias que quieras, con caja o sin caja. El descuento se aplica solo en tu carrito y aparece en tu pedido de WhatsApp.</p>
     </section>
 
+    <!-- Portada (1-dic, pedido del dueño): título «Perfumes originales. De Diseñador, Árabes y de Nicho», debajo lo que
+         prometemos, después las tiras por familia de aroma y al final el botón de las 4 preguntas. Sin el texto de ayuda
+         «Toca una tira…». #lema y #total-catalogo quedan ocultos porque tienda.js los rellena. -->
     <section class="portada" aria-labelledby="titulo-portada">
-      <div class="portada-texto">
-        <h1 id="titulo-portada">Encuentra tu perfume por cómo huele</h1>
-        <p id="lema" class="lema"></p>
-        <p class="portada-ayuda">Toca una tira para ver los perfumes de esa familia. Todos nuestros perfumes se pueden pedir: si no lo tenemos, lo conseguimos.<span id="total-catalogo" hidden></span></p>
-        <button id="abrir-quiz" class="btn btn-borde quiz-boton">¿No sabes cuál elegir? Responde 4 preguntas</button>
-      </div>
+      <h1 id="titulo-portada">Perfumes originales.<span>De Diseñador, Árabes y de Nicho</span></h1>
+      <p id="lema" class="lema" hidden></p><span id="total-catalogo" hidden></span>
+      <ul class="promesas" aria-label="Lo que te prometemos">
+        <li><b>Originales</b><span>Perfumes de la marca, nunca imitaciones</span></li>
+        <li><b>Pagas al recibir</b><span>En efectivo o por transferencia, cuando lo tienes en la mano</span></li>
+        <li><b>¿No está? Lo conseguimos</b><span>Pídelo aunque diga «no disponible»: te lo conseguimos en 2 días a 1 semana</span></li>
+      </ul>
       <div id="tiras" class="tiras" aria-label="Familias de aroma"></div>
+      <button id="abrir-quiz" class="btn btn-borde quiz-boton">¿No sabes cuál elegir? Responde 4 preguntas</button>
     </section>
-
-    <ul class="promesas" aria-label="Lo que te prometemos">
-      <li><b>Originales</b><span>Perfumes de la marca, nunca imitaciones</span></li>
-      <li><b>Pagas al recibir</b><span>En efectivo o por transferencia, cuando lo tienes en la mano</span></li>
-      <li><b>¿No está? Lo conseguimos</b><span>Pídelo aunque diga «no disponible»: te lo conseguimos en 2 días a 1 semana</span></li>
-    </ul>
 
     <section id="vistos" class="vistos" aria-labelledby="titulo-vistos" hidden>
       <h2 id="titulo-vistos">Vistos hace poco</h2>
@@ -254,6 +253,6 @@
   <script src="demo-catalogo.js?v=35fc6577"></script>
   <script src="catalogo.js?v=9e3a0b80"></script>
   <script src="datos.js?v=92929842"></script>
-  <script src="tienda.js?v=461ee7dd"></script>
+  <script src="tienda.js?v=47f852a2"></script>
 </body>
 </html>

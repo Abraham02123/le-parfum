@@ -3,7 +3,7 @@
 :root {
   --papel: #FBFAF8; --blanco: #FFFFFF; --tinta: #1E1A1D; --suave: #6B6369; --niebla: #E9E6E8; --linea: #E4E0E3;
   --oud: #4A2340; --ambar: #B97A2B; --salvia: #3F6B4E; --aviso: #9A6A1F; --encargo: #6B4A8A; --error: #B03A2E;
-  --serif: 'Bodoni Moda', 'Didot', Georgia, serif; --sans: 'Jost', system-ui, sans-serif;
+  --serif: 'Cormorant Garamond', Georgia, serif; --sans: 'Jost', system-ui, sans-serif;
   --r: 6px; --ancho: 1320px;
 }
 * { box-sizing: border-box; }
@@ -55,24 +55,28 @@ h1, h2, h3, h4 { margin: 0; font-weight: 400; }
 .boton-carrito.late { animation: late .45s ease; }
 @keyframes late { 40% { transform: scale(1.08); } }
 
-/* Portada: texto a la izquierda, tiras colgando a la derecha */
-.portada { max-width: var(--ancho); margin: 0 auto; padding: 56px max(4vw, 16px) 40px; display: grid;
-  grid-template-columns: minmax(280px, 5fr) 7fr; gap: 48px; align-items: center; }
-.portada h1 { font: 400 clamp(38px, 5.2vw, 70px)/1.02 var(--serif); letter-spacing: -.01em; max-width: 12ch; }
+/* Portada (1-dic): todo centrado en una columna: título, promesas, tiras y el botón de las 4 preguntas */
+.portada { max-width: var(--ancho); margin: 0 auto; padding: 48px max(4vw, 16px) 44px; display: flex; flex-direction: column;
+  align-items: center; text-align: center; }
+.portada h1 { font: 600 clamp(40px, 5vw, 66px)/1.05 var(--serif); letter-spacing: 0; color: var(--tinta); }
+.portada h1 span { display: block; margin-top: 10px; font: italic 600 clamp(24px, 2.7vw, 36px)/1.15 var(--serif); color: var(--oud); }
+.portada .promesas { width: 100%; margin: 30px 0 36px; padding: 20px 0; text-align: center; }
+.portada .promesas li { align-items: center; }
 .lema { margin: 18px 0 0; font-size: 18px; color: var(--suave); max-width: 44ch; }
 .portada-ayuda { margin: 22px 0 0; font-size: 15px; color: var(--suave); max-width: 46ch; }
 .tiras { display: flex; justify-content: center; align-items: flex-start; gap: clamp(8px, 1.4vw, 18px); min-height: 330px; padding-top: 6px;
   border-top: 2px solid var(--tinta); }
+.portada .tiras { width: fit-content; max-width: 100%; padding-left: 24px; padding-right: 24px; }
+/* Cormorant trae números «antiguos» (el 1 parece una I): se piden los números de altura normal */
+body { font-feature-settings: "lnum" 1; }   /* «font:» de cada título borra font-variant; esta no */
 .tira { --tono: var(--ambar); position: relative; flex: 0 0 auto; width: clamp(40px, 4.6vw, 58px); height: 300px; margin-top: -2px;
   border: 1px solid var(--linea); border-top: 0; border-radius: 0 0 4px 4px; padding: 18px 0 0;
   background: linear-gradient(to top, var(--tono) 0, color-mix(in srgb, var(--tono) 55%, #fff) 17%, #fff 31%);
-  transform: rotate(var(--giro)); transform-origin: top center; transition: transform .35s cubic-bezier(.3,1.4,.5,1), box-shadow .2s;
+  transform-origin: top center; transition: transform .35s cubic-bezier(.3,1.4,.5,1), box-shadow .2s;
   box-shadow: 0 10px 22px -16px rgba(30,26,29,.45); display: flex; flex-direction: column; align-items: center; justify-content: space-between; }
-.tira:nth-child(odd) { height: 270px; }
-.tira:nth-child(3n) { height: 316px; }
-.tira:hover { transform: rotate(0) translateY(6px); }
-.tira.activa { transform: rotate(0) translateY(14px); box-shadow: 0 16px 26px -14px rgba(30,26,29,.55); }
-.tira-nombre { writing-mode: vertical-rl; transform: rotate(180deg); font: italic 400 clamp(17px, 1.6vw, 21px)/1 var(--serif); white-space: nowrap; }
+.tira:hover { transform: translateY(6px); }
+.tira.activa { transform: translateY(14px); box-shadow: 0 16px 26px -14px rgba(30,26,29,.55); }
+.tira-nombre { writing-mode: vertical-rl; transform: rotate(180deg); font: italic 600 clamp(19px, 1.7vw, 23px)/1 var(--serif); white-space: nowrap; }
 .tira-cuenta { font-size: 13px; color: #fff; padding-bottom: 12px; text-shadow: 0 1px 2px rgba(0,0,0,.25); }
 
 /* Catálogo */
@@ -296,7 +300,6 @@ h1, h2, h3, h4 { margin: 0; font-weight: 400; }
 
 /* Tableta */
 @media (max-width: 980px) {
-  .portada { grid-template-columns: 1fr; gap: 30px; padding-top: 36px; }
   .tiras { justify-content: flex-start; overflow-x: auto; min-height: 250px; scrollbar-width: none; padding-left: 4px; padding-right: 4px; }
   .tira { height: 220px !important; width: 50px; }
   .cuerpo { grid-template-columns: 1fr; }
@@ -319,8 +322,9 @@ h1, h2, h3, h4 { margin: 0; font-weight: 400; }
   .buscador { order: 3; flex-basis: 100%; height: 42px; }
   .boton-carrito span { display: none; }
   .boton-carrito { height: 42px; padding: 0 12px; }
-  .portada { padding: 26px 16px 20px; }
-  .portada h1 { font-size: 40px; }
+  .portada { padding: 26px 16px 24px; }
+  .portada h1 { font-size: 36px; }
+  .portada h1 span { font-size: 23px; }
   .lema { font-size: 16px; }
   .catalogo { padding: 0 14px 30px; scroll-margin-top: 120px; }
   .rejilla { grid-template-columns: 1fr 1fr; gap: 26px 12px; }
@@ -367,11 +371,11 @@ h1, h2, h3, h4 { margin: 0; font-weight: 400; }
 .promesas { max-width: var(--ancho); margin: 0 auto 44px; padding: 22px max(4vw, 16px); list-style: none;
   display: grid; grid-template-columns: repeat(3, 1fr); gap: 24px; border-top: 1px solid var(--linea); border-bottom: 1px solid var(--linea); }
 .promesas li { display: flex; flex-direction: column; gap: 2px; }
-.promesas b { font: italic 400 21px/1.2 var(--serif); color: var(--oud); }
+.promesas b { font: italic 600 22px/1.2 var(--serif); color: var(--oud); }
 .promesas span { font-size: 14px; color: var(--suave); }
 
 /* ¿Qué perfume me va? */
-.quiz-boton { margin-top: 26px; }
+.quiz-boton { margin-top: 34px; }
 .quiz h2 { font: 400 30px/1.15 var(--serif); margin: 4px 0 22px; }
 .quiz-paso { margin: 0; font-size: 14px; color: var(--suave); }
 .quiz-opciones { display: grid; grid-template-columns: repeat(auto-fill, minmax(190px, 1fr)); gap: 10px; margin-bottom: 18px; }
@@ -384,6 +388,9 @@ h1, h2, h3, h4 { margin: 0; font-weight: 400; }
 @media (max-width: 760px) {
   .promesas { grid-template-columns: 1fr; gap: 12px; margin-bottom: 28px; }
   .promesas li { flex-direction: row; align-items: baseline; gap: 10px; flex-wrap: wrap; }
+  .portada .promesas { margin: 22px 0 26px; padding: 16px 0; }
+  .portada .tiras { width: 100%; padding-left: 4px; padding-right: 4px; }
+  .portada .promesas li { flex-direction: column; align-items: center; gap: 0; }
   .quiz-boton { width: 100%; }
 }
 
