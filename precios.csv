@@ -12,7 +12,7 @@ id,marca,nombre,sin caja,con caja,disponible,temporadas,visible,ml,precio promed
 1825,Tom Ford,Tobacco Vanille,1750,3150,no disponible,Otoño / Invierno,no,100,9000,35,"19,4444",9000,5999,,,,https://www.liverpool.com.mx/tienda/pdp/x/1133893885,,,,,,,
 17,Hermès,Terre d'Hermès,1500,2650,no disponible,Primavera / Verano,no,200,4890,"54,1922","30,6748",4890,2823,,,,https://www.liverpool.com.mx/tienda/pdp/x/66812138,,,,,,,
 631,Versace,Crystal Noir,1300,2300,no disponible,Primavera / Otoño,no,90,4000,"57,5","32,5",4000,1637,,,,https://www.liverpool.com.mx/tienda/pdp/x/1175034303,,,,,,,
-16657,Versace,Eros,1050,1850,no disponible,Primavera / Otoño,no,100,3000,"61,6667",35,3000,979,,,,https://www.liverpool.com.mx/tienda/pdp/x/1127606433,,,,,,,
+16657,Versace,Eros,1050,2500,con caja,Primavera / Otoño,si,200,3000,"61,6667",35,3000,979,,,,https://www.liverpool.com.mx/tienda/pdp/x/1127606433,,,,,,,
 253,Calvin Klein,Euphoria,950,1700,no disponible,Primavera / Otoño / Invierno,no,100,2700,"62,963","35,1852",2700,,,,,https://www.liverpool.com.mx/tienda/pdp/x/1178244104,,,,,,,
 33519,Maison Francis Kurkdjian,Baccarat Rouge 540,1750,3150,no disponible,Otoño / Invierno,no,70,13549,"23,2489","12,9161",13549,,,,,https://www.liverpool.com.mx/tienda/pdp/x/1188531268,otro,,,,,,
 632,Versace,Bright Crystal,1300,2300,sin caja,Primavera / Verano,si,90,4000,"57,5","32,5",4000,1304,,,,https://www.liverpool.com.mx/tienda/pdp/x/1157889954,,,,,,,
@@ -20,7 +20,7 @@ id,marca,nombre,sin caja,con caja,disponible,temporadas,visible,ml,precio promed
 9828,Creed,Aventus,1750,3150,no disponible,Otoño / Invierno,no,100,12000,"26,25","14,5833",12000,7068,,,,https://www.liverpool.com.mx/tienda/pdp/x/99936846427,otro,,,,,,
 5521,Yves Saint Laurent,La Nuit de l'Homme,1200,2150,no disponible,Primavera / Otoño,no,100,3600,"59,7222","33,3333",3600,,,,,https://www.liverpool.com.mx/tienda/pdp/x/1147733531,,,,,,,
 1834,Lalique,Encre Noire,550,700,no disponible,Primavera / Otoño,no,100,877,"79,8176","62,7138",,729,,,,,,,,,,877,Liverpool
-3747,Paco Rabanne,1 Million,1000,1750,no disponible,Otoño / Invierno,no,100,2850,"61,4035","35,0877",2850,1386,,,,https://www.liverpool.com.mx/tienda/pdp/x/1073588880,,,,,,,
+3747,Paco Rabanne,1 Million,1000,1750,no disponible,Otoño / Invierno,si,100,2850,"61,4035","35,0877",2850,1386,,,,https://www.liverpool.com.mx/tienda/pdp/x/1073588880,,,,,,,
 410,Giorgio Armani,Acqua di Giò,1050,1900,no disponible,Primavera / Verano,no,100,3070,"61,8893","34,202",3070,1559,,,,https://www.liverpool.com.mx/tienda/pdp/x/11374328,,,,,,,
 430,Jean Paul Gaultier,Le Mâle,1050,1900,sin caja,Primavera / Otoño,si,125,3100,"61,2903","33,871",3100,,,,,https://www.liverpool.com.mx/tienda/pdp/x/1208090166,,,,,,,
 228,Dior,Fahrenheit,1100,1900,sin caja,Primavera / Otoño,si,200,3130,"60,7029","35,1438",3130,,,,,https://www.liverpool.com.mx/tienda/pdp/x/1145520943,,,,,,,
@@ -597,11 +597,11 @@ id,marca,nombre,sin caja,con caja,disponible,temporadas,visible,ml,precio promed
 61769,Carolina Herrera,Good Girl Supreme,1300,1950,no disponible,Primavera / Otoño,si,100,2730,"62,2711","34,7985",,,,,,,,,,,,2730,Sears
 89717,Paco Rabanne,Phantom Intense,1050,1900,con caja,Primavera / Verano,si,100,3080,"61,6883","34,0909",3080,,,,,https://www.liverpool.com.mx/tienda/pdp/x/1151792016,,,,,,,
 74914,Jean Paul Gaultier,Scandal Le Parfum,1250,2000,no disponible,Primavera / Otoño / Invierno,si,80,3730,"58,9812","33,5121",3730,,,,,https://www.liverpool.com.mx/tienda/pdp/x/1123411851,,,,,,,
-71760,Valentino,Valentino Donna Born in Roma Coral Fantasy,1300,2350,no disponible,Primavera / Verano,si,100,4100,"57,3171","31,7073",4100,3064,,,,https://www.liverpool.com.mx/tienda/pdp/x/1137874993,,,,,,,
-55963,Valentino,Valentino Uomo Born in Roma,1150,2050,no disponible,Primavera / Verano,si,100,3450,"59,4203","33,3333",3450,3024,,,,https://www.liverpool.com.mx/tienda/pdp/x/1104015618,,,,,,,
+71760,Valentino,Valentino Donna Born in Roma Coral Fantasy,1300,2350,no disponible,Primavera / Verano,no,100,4100,"57,3171","31,7073",4100,3064,,,,https://www.liverpool.com.mx/tienda/pdp/x/1137874993,,,,,,,
+55963,Valentino,Valentino Uomo Born in Roma,1150,2050,no disponible,Primavera / Verano,no,100,3450,"59,4203","33,3333",3450,3024,,,,https://www.liverpool.com.mx/tienda/pdp/x/1104015618,,,,,,,
 18274,Lacoste,Eau de Lacoste l'12 12 Noir,700,1250,no disponible,Primavera / Verano,si,100,1890,"66,1376","37,037",,,,,,,,,,,,1890,Liverpool
 22857,Carolina Herrera,212 VIP Rose,1150,2000,no disponible,Primavera / Otoño,si,80,3360,"59,5238","34,2262",3360,1288,,,,https://www.liverpool.com.mx/tienda/pdp/x/1073613426,,,,,,,
-88988,Valentino,Valentino Donna Born in Roma Green Stravaganza,1300,2350,no disponible,Primavera / Otoño,si,100,4100,"57,3171","31,7073",,,,,,,,,,,,4100,Liverpool
+88988,Valentino,Valentino Donna Born in Roma Green Stravaganza,1300,2350,no disponible,Primavera / Otoño,no,100,4100,"57,3171","31,7073",,,,,,,,,,,,4100,Liverpool
 93272,Armaf,Club de Nuit Precieux,800,1450,no disponible,Primavera / Otoño,si,50,2206,"65,7298","36,2647",2206,,,,,https://www.liverpool.com.mx/tienda/pdp/x/1159021005,otro,,,,,,
 71765,Lacoste,L'12 12 Eau de Toilette Rose Eau Fraîche For Her,700,1200,no disponible,Primavera / Verano,si,100,1850,"64,8649","37,8378",,,,,,,,,,,,1850,Liverpool
 48103,Carolina Herrera,Good Girl Legere,1100,1900,no disponible,Primavera / Otoño,si,100,3160,"60,1266","34,8101",,,,,,,,,,,,3160,Sears
