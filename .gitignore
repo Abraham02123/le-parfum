@@ -23,3 +23,6 @@ logo2.jpeg
 # contador de Cloudflare (1-dic): archivos locales de la herramienta wrangler, no se publican
 contador/.wrangler/
 contador/node_modules/
+
+# Listas de perfumes por marca de Fragrantica (buscar_internet.py por_marca, 1-dic): cache de 7 días
+datos/cache_fragrantica/

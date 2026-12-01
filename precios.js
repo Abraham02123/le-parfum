@@ -326,7 +326,7 @@
     return `${marcas(diag(o))}<div class="ref"><p>${enlace} · Amazon ${amz > 0 ? dinero(amz) : 'no lo tiene'}${o.ml ? ` · ${esc(o.ml)} ml` : ''}</p>
       <p><b>Referencia ${dinero(p)}</b> (${como})</p><p>${lado('Con caja', o.con, r.pcc)}<br>${lado('Sin caja', o.sin, r.psc)}</p></div>`;
   }
-  const foto = (o) => `<img class="foto" src="img/${encodeURIComponent(o.id)}.webp" loading="lazy" alt="" onerror="this.style.visibility='hidden'">`;
+  const foto = (o) => `<img class="foto" src="img/${encodeURIComponent(o.id)}.webp" data-f="https://fimgs.net/mdimg/perfume/375x500.${encodeURIComponent(o.id)}.jpg" loading="lazy" alt="">`;
   function fila(o) {
     const dis = permiso ? '' : ' disabled';
     if (o.estado === 'quitar') {
@@ -500,8 +500,13 @@
     if (c === 'sin' || c === 'con') { const ref = art.querySelector('.ref'); if (ref) ref.outerHTML = refHtml(o); const rr = art.querySelector('.regla-rapida'); if (rr) rr.outerHTML = reglaRapida(o, ''); }   // el % se recalcula al teclear
     anotar(o, art);
   });
-  // Perfume sin foto (p. ej. recién agregado): se quita el hueco en vez de mostrar la imagen rota.
-  $('#lista').addEventListener('error', (e) => { if (e.target.classList && e.target.classList.contains('foto')) e.target.remove(); }, true);
+  // Perfume sin foto guardada en la tienda (4.467 de 5.100 el 1-dic: solo se bajan las de los exhibidos): se pide la
+  // de la fuente (fimgs.net, la de Fragrantica; tiene foto de los 24.080 de la base). Si tampoco está, se quita el hueco.
+  $('#lista').addEventListener('error', (e) => {
+    const im = e.target;
+    if (!im.classList || !im.classList.contains('foto')) return;
+    if (im.dataset.f && !im.dataset.probada) { im.dataset.probada = '1'; im.src = im.dataset.f; } else im.remove();
+  }, true);
   $('#lista').addEventListener('click', (e) => {
     const ac = e.target.closest('button[data-a]');
     if (ac) {

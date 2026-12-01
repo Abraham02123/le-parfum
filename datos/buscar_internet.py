@@ -65,6 +65,64 @@ NO_FRASCO = re.compile(r'\b(kit|set|estuche|coffret|muestras?|sample|body|lotion
 
 
 # ---------------------------------------------------------------- Fragrantica (la ficha)
+MARCAS_VISTAS = set()
+CACHE_MARCAS = AQUI / 'cache_fragrantica'          # en .gitignore: si no, reconstruir.sh vería la carpeta «sin publicar»
+GENERICAS = {'perfumes', 'parfums', 'fragrances', 'fragrance', 'profumi', 'perfumery', 'paris', 'london', 'cosmetics',
+             'beauty', 'collection', 'maison'}
+_marcas = None
+
+
+def cubre(buscadas, candidato):
+    """Cuántas palabras buscadas están en el candidato: igual, empezando igual (5 letras o más: «chocolat» =
+    «chocolate») o pegadas («9pm» = «9 PM»)."""
+    c = palabras(candidato)
+    pegado = ''.join(re.sub(r'[^a-z0-9]', '', w) for w in re.sub(r'[^a-z0-9 ]', ' ', candidato.lower()).split())
+    igual = lambda w: w in c or (len(w) >= 5 and any(x.startswith(w) or (len(x) >= 5 and w.startswith(x)) for x in c)) \
+        or (len(w) >= 3 and w in pegado)
+    return sum(1 for w in buscadas if igual(w)), len(c)
+
+
+def por_marca(texto, pistas=()):
+    """Segundo camino a la ficha cuando Bing no la da (1-dic: 3 de 10 perfumes probados, entre ellos «Armaf Odyssey
+    Dubai Chocolat» y «Afnan 9pm Rebel»). Fragrantica tiene una página por marca con TODOS sus perfumes (Armaf 440,
+    Afnan 175): se reconoce la marca en el texto, se abre esa página y se elige el perfume que tiene todas las palabras
+    buscadas y menos palabras de sobra («Odyssey Dubai Chocolat» antes que «… Body Mist»). La lista de cada marca se
+    guarda 7 días en cache_fragrantica/ para no volver a pedir 1-3 MB."""
+    global _marcas
+    if _marcas is None:
+        with gzip.open(AQUI / 'todos.json.gz', 'rt', encoding='utf-8') as fh:
+            _marcas = sorted({x['marca_slug'] for x in json.load(fh)})
+    tw = palabras(texto)
+    esenciales = lambda s: [w for w in s.split('-') if w not in GENERICAS] or s.split('-')
+    cands = [s for s in _marcas if all(cubre([w], ' '.join(tw))[0] for w in esenciales(s))]
+    cands.sort(key=lambda s: -len(esenciales(s)))           # la marca más larga primero («maison-alhambra» > «alhambra»)
+    cands += [s for s in pistas if s not in cands]
+    crudas = re.sub(r'[^a-z0-9 ]', ' ', texto.lower()).split()
+    cands += [s for s in ('-'.join(crudas[:k]) for k in (2, 1)) if s and s not in cands]   # marcas que la base no tiene
+    CACHE_MARCAS.mkdir(exist_ok=True)
+    for slug in cands[:4]:
+        arch = CACHE_MARCAS / (re.sub(r'[^a-z0-9-]', '_', slug)[:80] + '.json')
+        if arch.exists() and time.time() - arch.stat().st_mtime < 7 * 86400:
+            lista = json.loads(arch.read_text(encoding='utf-8'))
+        else:
+            try: t = pedir(f'https://www.fragrantica.com/designers/{slug}.html', 'en-US,en;q=0.9')
+            except Exception: continue                        # 404: no es una marca de Fragrantica
+            lista = sorted({(m, n, i) for m, n, i in re.findall(r'/perfume/([^/"]+)/([^/"]+)-(\d+)\.html', t)
+                            if m.lower() == slug})
+            arch.write_text(json.dumps(lista), encoding='utf-8')
+            time.sleep(1)
+        resto = [w for w in tw if not cubre([w], slug.replace('-', ' '))[0]] or tw
+        mejores = []
+        for m, n, i in lista:
+            p, total = cubre(resto, n.replace('-', ' '))
+            if p == len(resto):
+                mejores.append((total - p, len(n.split('-')), i, f'https://www.fragrantica.com/perfume/{m}/{n}-{i}.html'))
+        if mejores:
+            mejores.sort()
+            return [(i, u) for _, _, i, u in mejores[:3]]   # empate: el nombre más corto («Sauvage» antes que «Eau Sauvage»)
+    return []
+
+
 def enlaces_bing(texto):
     """Páginas de perfume de Fragrantica que Bing da para el texto. Los enlaces de Bing vienen envueltos
     (bing.com/ck/a?…&u=a1<base64>): se desenvuelven. Medido 1-dic: encuentra 2 de 4 perfumes de 2025 probados;
@@ -78,6 +136,10 @@ def enlaces_bing(texto):
             try: out.append(base64.urlsafe_b64decode(s).decode())
             except Exception: pass
     out += re.findall(r'href="(https?://www\.fragrantica\.[a-z.]+/perfume/[^"]+)"', t)
+    # Bing a veces ignora «site:» y da la página de la MARCA en Fragrantica (Rasasi, 1-dic): se guarda para por_marca().
+    for x in out:
+        m = re.search(r'fragrantica\.[a-z.]+/(?:designers|disenador|designer)/([^/?#"]+)\.html', x)
+        if m: MARCAS_VISTAS.add(m.group(1).lower())
     fids = {}
     for x in out:
         m = re.search(r'fragrantica\.[a-z.]+/perfume/([^/]+)/([^/?#]+)-(\d+)\.html', x)
@@ -211,7 +273,8 @@ def buscar(texto, base_fids=None, arabes=None):
             formas.append(primera + ' ' + texto)
             break
     parte = lambda u: re.sub(r'[-/]', ' ', u.split('/perfume/')[1])
-    entero = lambda u: (lambda p, n: n and p == n)(*parecido(texto, parte(u)))
+    entero = lambda u: bool(tw) and cubre(list(tw), parte(u))[0] == len(tw)
+    MARCAS_VISTAS.clear()
     enl = []
     for i, q in enumerate(formas):
         if i: time.sleep(1.5)
@@ -221,7 +284,19 @@ def buscar(texto, base_fids=None, arabes=None):
             res['avisos'].append(f'Bing no respondió: {str(e)[:80]}')
         if any(entero(u) for _, u in enl):
             break
-    enl.sort(key=lambda x: -parecido(texto, parte(x[1]))[0])
+    if not any(entero(u) for _, u in enl):
+        try:
+            # Pistas de marca: las páginas de marca que dio Bing y la marca de los productos de tienda que coinciden
+            # enteros (el texto «Club de Nuit Intense Man» no dice «Armaf»; Liverpool sí).
+            pistas = sorted(MARCAS_VISTAS)
+            for o in res['ofertas']:
+                if o.get('coincide', 0) >= len(tw):
+                    w = re.sub(r'[^a-z0-9 ]', ' ', o['titulo'].lower()).split()
+                    pistas += ['-'.join(w[:2]), w[0]] if w else []
+            enl = [x for x in por_marca(texto, list(dict.fromkeys(pistas))) if x[0] not in dict(enl)] + enl
+        except Exception as e:
+            res['avisos'].append(f'Lista de la marca en Fragrantica no respondió: {str(e)[:80]}')
+    enl.sort(key=lambda x: -cubre(list(tw), parte(x[1]))[0])      # orden estable: lo de por_marca queda delante
     for fid, url in enl[:3]:
         if base_fids and int(fid) in base_fids:
             res['fichas'].append({'fid': int(fid), 'ya_en_base': True, 'fuente': url,
