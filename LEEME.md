@@ -111,7 +111,8 @@ conseguir o cobrar. Se abre desde `precios.html` («Pedidos →») o en `…/le-
 ## Buscar en internet cualquier perfume (`pedidos.html` y `precios.html`, 1-dic)
 
 Para el perfume que **no está entre los 24.063** de la lista (la lista llega hasta 2024): al buscarlo aparece el botón
-«🌐 Buscar … en internet». En hasta ~5 minutos trae:
+«🌐 Buscar … en internet». Suele contestar en **menos de un minuto** (1-dic: la computadora mira cada 8 segundos
+durante 4,5 de cada 5 minutos y lee las tiendas a la vez: cada búsqueda tarda 5-9 s, antes 14-21 s). Trae:
 
 - **La ficha** de Fragrantica (la enciclopedia de perfumes), **igual que en el catálogo**: foto, marca, año, familia,
   concentración, temporadas, notas de salida, corazón y fondo **en español**, «lo que más se siente» y la descripción.
@@ -129,6 +130,15 @@ Para el perfume que **no está entre los 24.063** de la lista (la lista llega ha
   Soriana, Sam's y Costco. Esas tiendas bloquean la lectura automática (medido 1-dic: Mercado Libre 403, Coppel 403,
   Suburbia manda a iniciar sesión, Bodega Aurrera y Sam's devuelven página de bloqueo, Costco pide JavaScript, Soriana
   no tiene buscador legible, Google pide JavaScript, Parfumo 403). Saltarse esos bloqueos no se hace.
+
+**Botón por producto (1-dic).** Cada producto de tienda se intenta reconocer como un perfume de Fragrantica (por la
+marca escrita en el título, la lista de esa marca y las palabras del nombre; a igual número de palabras gana el de
+palabras más largas, y la misma concentración: el «Sauvage» EDT no sale como el EDP). Si se reconoce, la fila del
+producto dice «Es Marca Nombre» y lleva el **mismo botón** que la ficha («Agregar a la tienda» o «+ con caja / + sin
+caja»), con el **nombre original de Fragrantica**, su foto, notas y **su propio precio sugerido** (con los productos que
+son ese perfume). Hasta 8 fichas así por búsqueda; salen cortas, con las notas plegadas. Sin botón quedan: los sets y
+colecciones (nombran varios perfumes) y los títulos ambiguos (Bond No. 9 «Gold» puede ser Dubai Gold, Gold Coast o Gold
+Street): mejor sin botón que con el perfume equivocado.
 
 **Sephora: límite conocido.** En algunas marcas (Dior) la página del producto muestra solo un tamaño por visita y
 cambia entre visitas (100 ml una vez, 200 ml la otra): puede faltar un tamaño. Sephora no vende marcas árabes.
