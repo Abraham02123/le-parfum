@@ -340,7 +340,12 @@
     return `${marcas(diag(o))}<div class="ref"><p>${enlace} · Amazon ${amz > 0 ? dinero(amz) : 'no lo tiene'}${o.ml ? ` · ${esc(o.ml)} ml` : ''}</p>
       <p><b>Referencia ${dinero(p)}</b> (${como})</p><p>${lado('Con caja', o.con, r.pcc)}<br>${lado('Sin caja', o.sin, r.psc)}</p></div>`;
   }
-  const foto = (o) => `<img class="foto" src="img/${encodeURIComponent(o.id)}.webp" data-f="https://fimgs.net/mdimg/perfume/375x500.${encodeURIComponent(o.id)}.jpg" loading="lazy" alt="">`;
+  // 2-dic: los archivados casi nunca tienen foto guardada (4.475 de 4.912): pedir primero la guardada era una petición
+  // fallida por foto antes de la buena. Los de la tienda (todos con foto guardada) siguen igual; si falla, la otra.
+  const foto = (o) => {
+    const g = `img/${encodeURIComponent(o.id)}.webp`, f = `https://fimgs.net/mdimg/perfume/375x500.${encodeURIComponent(o.id)}.jpg`;
+    return `<img class="foto" src="${o.vis ? g : f}" data-f="${o.vis ? f : g}" loading="lazy" alt="">`;
+  };
   function fila(o) {
     const dis = permiso ? '' : ' disabled';
     if (o.estado === 'quitar') {

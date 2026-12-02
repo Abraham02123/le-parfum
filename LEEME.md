@@ -121,6 +121,7 @@ conseguir o cobrar. Se abre desde `precios.html` («Pedidos →») o en `…/le-
   ficha que coincide entera con lo escrito (no se adivina). Cada perfume revisado queda marcado (`en_lista`) y no se
   vuelve a revisar: si lo quitas de tu lista, no regresa solo. En el pedido se ve «· ya guardado en tu lista
   (archivado)». Volver: quitar la línea de `pedidos_a_base.py` en `reconstruir.sh`.
+- **Escrito a mano y dudoso → eliges con un toque (2-dic).** Si la computadora no encuentra UNA sola ficha que coincida entera con lo escrito, no adivina: deja hasta 4 opciones bajo el perfume («¿Cuál es? Tócalo y se guarda en tu lista»). Al tocar una, el perfume queda con su nombre original y en ≤5 minutos entra a la lista, archivado. Fotos de archivados: se piden directo a la fuente (4.475 de 4.912 no tienen foto guardada; antes cada una fallaba primero).
 - **Búsqueda más rápida (1-dic noche):** la lista de 24.063 perfumes se baja al abrir la página (antes al tocar «Nuevo
   pedido» o «+ Agregar»); con menos de 5 resultados se suman los que se escriben **casi igual** (una letra mal; dos en
   palabras de 7 o más), marcados «¿quisiste decir este?»: «channel blue» → Bleu de Chanel, «creed aventis» → Aventus

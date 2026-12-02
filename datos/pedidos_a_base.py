@@ -157,7 +157,16 @@ def main():
         exactas = {str(f['fid']): f for f in r['fichas'] if f.get('exacto') and not f.get('de_oferta')}
         if len(exactas) != 1:
             it['en_lista'] = False
-            informe.append(f'«{nombre}» escrito a mano: {len(exactas)} fichas coinciden enteras; no se adivina, queda como está')
+            # 2-dic: no se adivina, pero se le ofrecen al dueño las opciones (primero las que coinciden enteras) para que
+            # elija con un toque en Pedidos; al elegir, el perfume queda con su número y entra solo a la lista en la
+            # siguiente vuelta. Sin esto, un perfume escrito a mano y dudoso nunca llegaba a la lista.
+            orden = sorted(r['fichas'], key=lambda f: (not f.get('exacto'), bool(f.get('de_oferta'))))
+            vistos, cands = set(), []
+            for f in orden:
+                if f.get('fid') and str(f['fid']) not in vistos and len(cands) < 4:
+                    vistos.add(str(f['fid'])); cands.append({'id': str(f['fid']), 'marca': f.get('marca', ''), 'nombre': f.get('nombre', '')})
+            if cands: it['candidatos'] = cands
+            informe.append(f'«{nombre}» escrito a mano: {len(exactas)} fichas coinciden enteras; no se adivina: {len(cands)} opciones para que elijas en Pedidos')
             continue
         fid, f = next(iter(exactas.items()))
         ok = guardar_en_lista(fid, it, None if f.get('ya_en_base') else f, None if f.get('ya_en_base') else (f.get('sugerido') or r.get('sugerido')))

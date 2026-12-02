@@ -146,8 +146,10 @@
     const fuente = (id) => `https://fimgs.net/mdimg/perfume/375x500.${encodeURIComponent(id)}.jpg`;
     if (it._fotoNueva) return `<img class="foto" src="${it._fotoNueva}" alt="">`;
     if (it.id) {
-      const primera = tienda.has(String(it.id)) ? `img/${encodeURIComponent(it.id)}.webp` : fuente(it.id);
-      return `<img class="foto" src="${primera}" data-alt="${tienda.has(String(it.id)) ? fuente(it.id) : ''}" loading="lazy" alt="">`;
+      // 2-dic: la guardada solo si está en la tienda (visible); un archivado casi nunca la tiene y su intento fallaba
+      const guardada = tienda.get(String(it.id))?.vis;
+      const primera = guardada ? `img/${encodeURIComponent(it.id)}.webp` : fuente(it.id);
+      return `<img class="foto" src="${primera}" data-alt="${guardada ? fuente(it.id) : ''}" loading="lazy" alt="">`;
     }
     if (it.foto && it.foto.startsWith('fotos/')) {
       const ya = fotosRepo.get(it.foto);
@@ -263,11 +265,17 @@
       : `<p class="vacio">${ps.length ? 'Ningún pedido en este grupo.' : 'Todavía no hay pedidos. Toca «+ Nuevo pedido».'}</p>`;
     bajarFotosRepo();
   }
+  // 2-dic: un perfume escrito a mano que la computadora no pudo identificar sin dudas trae sus opciones (candidatos);
+  // con un toque se elige cuál es, queda con su número y entra solo a la lista (pedidos_a_base.py).
+  function eligeHtml(it) {
+    if (it.id || !(it.candidatos || []).length) return '';
+    return `<div class="elige"><span>¿Cuál es? Tócalo y se guarda en tu lista:</span>${it.candidatos.map((c) => `<button type="button" class="btn btn-borde" data-a="elegir" data-k="${esc(it.k)}" data-fid="${esc(c.id)}">${esc(c.marca)} ${esc(c.nombre)}</button>`).join('')}</div>`;
+  }
   function tarjeta(p) {
     const varios = (p.items || []).length > 1;
     const cuantos = ORDEN.map((e) => [e, (p.items || []).filter((it) => it.estado === e).length]).filter(([, n]) => n);
     const insignia = cuantos.length > 1 ? cuantos.map(([e, n]) => `${n} ${NOMBRE_ESTADO[e].split(' ')[0]}`).join(' · ') + ' — va según el más atrasado: ' + NOMBRE_ESTADO[p.estado] : NOMBRE_ESTADO[p.estado] || p.estado;
-    const lineas = (p.items || []).map((it) => `<div class="linea">${fotoHtml(it)}<div class="que">${esc(it.nombre)}<small>${esc(it.marca || (it.id ? '' : 'escrito a mano'))}${it.caja ? ' · ' + (it.caja === 'con' ? 'con caja' : 'sin caja') : ''}${+it.cantidad > 1 ? ' · ' + it.cantidad + ' piezas' : ''}</small></div><span class="cuanto">${num(it.precio) ? esc(dinero(valor(it))) : 'sin precio'}</span>${varios ? `<select class="paso-item e-${esc(it.estado)}" data-k="${esc(it.k)}" aria-label="Cómo va ${esc(it.nombre)}">${ESTADOS.map(([e, n]) => `<option value="${e}"${it.estado === e ? ' selected' : ''}>${esc(n)}</option>`).join('')}</select>` : ''}</div>`).join('');
+    const lineas = (p.items || []).map((it) => `<div class="linea">${fotoHtml(it)}<div class="que">${esc(it.nombre)}<small>${esc(it.marca || (it.id ? '' : 'escrito a mano'))}${it.caja ? ' · ' + (it.caja === 'con' ? 'con caja' : 'sin caja') : ''}${+it.cantidad > 1 ? ' · ' + it.cantidad + ' piezas' : ''}</small></div><span class="cuanto">${num(it.precio) ? esc(dinero(valor(it))) : 'sin precio'}</span>${varios ? `<select class="paso-item e-${esc(it.estado)}" data-k="${esc(it.k)}" aria-label="Cómo va ${esc(it.nombre)}">${ESTADOS.map(([e, n]) => `<option value="${e}"${it.estado === e ? ' selected' : ''}>${esc(n)}</option>`).join('')}</select>` : ''}</div>${eligeHtml(it)}`).join('');
     const ult = (p.historial || []).slice(-1)[0];
     const tel = telWa(p.telefono);
     return `<article class="pedido e-${esc(p.estado)}" data-id="${esc(p.id)}">
@@ -318,6 +326,19 @@
       return;
     }
     const a = e.target.closest('[data-a]'); if (!a) return;
+    if (a.dataset.a === 'elegir') {
+      const k = a.dataset.k, fid = a.dataset.fid;
+      const c = ((p.items || []).find((it) => it.k === k)?.candidatos || []).find((x) => String(x.id) === fid); if (!c) return;
+      a.disabled = true;
+      const ok = await guardarCambio((d) => {
+        const it = (d.pedidos.find((y) => y.id === id)?.items || []).find((y) => y.k === k);
+        if (!it || it.id) throw new Error('ese perfume ya cambió (lo editó alguien más)');
+        it.id = String(c.id); it.marca = c.marca; it.nombre = c.nombre;
+        for (const x of ['en_lista', 'candidatos', 'base_id', 'base_nombre']) delete it[x];
+      }, `Pedido de ${p.cliente || 'sin nombre'}: es ${c.marca} ${c.nombre}`);
+      if (ok) aviso(`✓ Es ${c.marca} ${c.nombre}. En unos minutos queda en tu lista.`, 'ok');
+      return;
+    }
     if (a.dataset.a === 'editar') abrirForm(p);
     if (a.dataset.a === 'borrar') {
       if (!confirm(`¿Borrar el pedido de ${p.cliente || 'sin nombre'}?\n\nSi solo no se concretó, mejor márcalo «Cancelado»: así queda en la lista.`)) return;
@@ -567,7 +588,7 @@
           for (const it of p.items) {
             // 1-dic: la marca «ya está en tu lista» que pone la computadora (pedidos_a_base.py) no se pierde.
             const m = (viejo.items || []).find((y) => y.k === it.k && 'en_lista' in y && String(y.id || '') === String(it.id || '') && y.nombre === it.nombre);
-            if (m && !('en_lista' in it)) for (const c of ['en_lista', 'base_id', 'base_nombre']) if (c in m) it[c] = m[c];
+            if (m && !('en_lista' in it)) for (const c of ['en_lista', 'base_id', 'base_nombre', 'candidatos']) if (c in m) it[c] = m[c];
             if (it.id || it.foto) continue;
             const v = (viejo.items || []).find((y) => !y.id && y.nombre === it.nombre && (y.foto || y.foto_buscada));
             if (v) Object.assign(it, { foto: v.foto, foto_de: v.foto_de, foto_buscada: v.foto_buscada });
