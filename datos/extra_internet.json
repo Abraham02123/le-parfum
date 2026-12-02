@@ -39,5 +39,74 @@
   "arabe": false,
   "marca_slug": "montblanc",
   "nombre_slug": "legend-elixir"
+ },
+ {
+  "fid": 99586,
+  "marca": "Lattafa Perfumes",
+  "nombre": "Teriaq Intense",
+  "genero": "unisex",
+  "anio": 2024,
+  "acordes": [
+   "amber",
+   "warm spicy",
+   "fruity",
+   "aromatic",
+   "cinnamon",
+   "vanilla",
+   "spice"
+  ],
+  "salida": [
+   "saffron",
+   "bergamot"
+  ],
+  "corazon": [
+   "plum liquor",
+   "cinnamon"
+  ],
+  "fondo": [
+   "amber",
+   "tonka bean",
+   "benzoin"
+  ],
+  "nota": 4.37,
+  "votos": 5315,
+  "fuente": "https://www.fragrantica.com/perfume/Lattafa-Perfumes/Teriaq-Intense-99586.html",
+  "arabe": true,
+  "marca_slug": "lattafa-perfumes",
+  "nombre_slug": "teriaq-intense"
+ },
+ {
+  "fid": 41799,
+  "marca": "Melanie Martinez",
+  "nombre": "Cry Baby Perfume Milk",
+  "genero": "mujer",
+  "anio": 2016,
+  "acordes": [
+   "fruity",
+   "lactonic",
+   "powdery",
+   "sweet",
+   "caramel",
+   "woody",
+   "savory"
+  ],
+  "salida": [
+   "milk",
+   "strawberry",
+   "forest fruits"
+  ],
+  "corazon": [
+   "powdery notes"
+  ],
+  "fondo": [
+   "caramel",
+   "woody notes"
+  ],
+  "nota": 4.2,
+  "votos": 857,
+  "fuente": "https://www.fragrantica.com/perfume/Melanie-Martinez/Cry-Baby-Perfume-Milk-41799.html",
+  "arabe": false,
+  "marca_slug": "melanie-martinez",
+  "nombre_slug": "cry-baby-perfume-milk"
  }
 ]
