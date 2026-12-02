@@ -8,7 +8,7 @@
 # Cómo funciona (la página es fija en GitHub y el teléfono no puede leer otras tiendas: el navegador se lo prohíbe):
 #   1. El teléfono (pedidos.html o «+ Agregar» de precios.html) anota la búsqueda en busquedas.json del repositorio
 #      PRIVADO de pedidos, con estado «pendiente».
-#   2. ESTA computadora (tarea LeParfum_Buscar, cada minuto) la ve y busca:
+#   2. ESTA computadora (buscar_internet.sh, que lanza reconstruir.sh cada 5 min y se queda vigilando ~4,5 min) la ve y busca:
 #        · la ficha (marca, año, género, notas, acordes, foto) en Fragrantica, encontrando la página con Bing;
 #        · el precio y el enlace en Liverpool y en Amazon México (las dos tiendas que dejan consultar; medido 1-dic:
 #          Mercado Libre y Google piden comprobar que no es un robot, y Walmart, Sam's, Coppel, Sanborns, Suburbia,
@@ -19,9 +19,11 @@
 # Nada de esto toca la tienda pública: lo que el dueño decide agregar lo guarda la página (precios.csv y
 # datos/extra_internet.json) y lo publica reconstruir.sh como cualquier agregado.
 #
-# Uso a mano:  python -I datos/buscar_internet.py               (atiende lo pendiente)
+# Uso a mano:  python -I datos/buscar_internet.py               (atiende lo pendiente y vigila ~4,5 min)
+#              python -I datos/buscar_internet.py --una         (atiende lo pendiente una vez y sale)
 #              python -I datos/buscar_internet.py --probar "khamrah dukhan"   (busca e imprime, sin GitHub)
-import base64, gzip, html, json, re, subprocess, sys, tempfile, time, urllib.parse
+import base64, gzip, html, json, re, subprocess, sys, tempfile, time, unicodedata, urllib.parse
+from concurrent.futures import ThreadPoolExecutor
 from datetime import datetime, timezone
 from pathlib import Path
 
@@ -33,8 +35,10 @@ from fotos_pedidos import gh, palabras, REPO, RAMA   # noqa: E402  mismo reposit
 import presentar as P          # noqa: E402  notas en español, familia, épocas, concentración y descripción (= catálogo)
 
 ARCHIVO = 'busquedas.json'
-POR_VUELTA = 2          # búsquedas por vuelta: cada una tarda ~30-60 s (pausas para que Amazon y Bing no corten)
+POR_VUELTA = 2          # búsquedas por mirada: cada una tarda ~5-10 s (medido 1-dic, tiendas a la vez)
 GUARDAR = 40            # búsquedas que se conservan en el archivo (las más nuevas)
+VIGILAR = 270           # s que cada vuelta se queda mirando si hay búsquedas nuevas (reconstruir.sh la relanza cada 5 min)
+ESPERA = 8              # s entre una mirada y la siguiente
 UA = L.UA
 
 
@@ -83,36 +87,58 @@ def cubre(buscadas, candidato):
     return sum(1 for w in buscadas if igual(w)), len(c)
 
 
-def por_marca(texto, pistas=()):
-    """Segundo camino a la ficha cuando Bing no la da (1-dic: 3 de 10 perfumes probados, entre ellos «Armaf Odyssey
-    Dubai Chocolat» y «Afnan 9pm Rebel»). Fragrantica tiene una página por marca con TODOS sus perfumes (Armaf 440,
-    Afnan 175): se reconoce la marca en el texto, se abre esa página y se elige el perfume que tiene todas las palabras
-    buscadas y menos palabras de sobra («Odyssey Dubai Chocolat» antes que «… Body Mist»). La lista de cada marca se
-    guarda 7 días en cache_fragrantica/ para no volver a pedir 1-3 MB."""
+def _cargar_marcas():
     global _marcas
     if _marcas is None:
         with gzip.open(AQUI / 'todos.json.gz', 'rt', encoding='utf-8') as fh:
             _marcas = sorted({x['marca_slug'] for x in json.load(fh)})
-    tw = palabras(texto)
+    return _marcas
+
+
+def lista_marca(slug):
+    """Todos los perfumes de una marca en Fragrantica [(marca, nombre, fid)], o None si no es una marca de Fragrantica.
+    Se guarda 7 días en cache_fragrantica/ para no volver a pedir 1-3 MB."""
+    CACHE_MARCAS.mkdir(exist_ok=True)
+    arch = CACHE_MARCAS / (re.sub(r'[^a-z0-9-]', '_', slug)[:80] + '.json')
+    if arch.exists() and time.time() - arch.stat().st_mtime < 7 * 86400:
+        return json.loads(arch.read_text(encoding='utf-8'))
+    try: t = pedir(f'https://www.fragrantica.com/designers/{slug}.html', 'en-US,en;q=0.9')
+    except Exception: return None                         # 404: no es una marca de Fragrantica
+    lista = sorted({(m, n, i) for m, n, i in re.findall(r'/perfume/([^/"]+)/([^/"]+)-(\d+)\.html', t) if m.lower() == slug})
+    arch.write_text(json.dumps(lista), encoding='utf-8')
+    return lista
+
+
+def marcas_en(texto):
+    """Marcas de Fragrantica escritas en el texto, la más larga primero («maison-alhambra» antes que «alhambra»).
+    Una palabra de la marca cuenta si está tal cual en el texto (1-dic: «Bond No 9» no se reconocía porque «9», de una
+    sola letra, se quitaba antes de comparar), empieza igual (5 letras o más) o va pegada («9pm»)."""
+    crudas = set(re.sub(r'[^a-z0-9 ]', ' ', texto.lower()).split())
+    pal = set(palabras(texto))
+    pegado = re.sub(r'[^a-z0-9]', '', texto.lower())
+    esta = lambda w: w in crudas or w in pal or (len(w) >= 3 and w in pegado) or \
+        (len(w) >= 5 and any(x.startswith(w) or (len(x) >= 5 and w.startswith(x)) for x in pal))
     esenciales = lambda s: [w for w in s.split('-') if w not in GENERICAS] or s.split('-')
-    cands = [s for s in _marcas if all(cubre([w], ' '.join(tw))[0] for w in esenciales(s))]
-    cands.sort(key=lambda s: -len(esenciales(s)))           # la marca más larga primero («maison-alhambra» > «alhambra»)
+    cands = [s for s in _cargar_marcas() if all(esta(w) for w in esenciales(s))]
+    cands.sort(key=lambda s: -len(esenciales(s)))
+    return cands
+
+
+def por_marca(texto, pistas=()):
+    """Segundo camino a la ficha cuando Bing no la da (1-dic: 3 de 10 perfumes probados, entre ellos «Armaf Odyssey
+    Dubai Chocolat» y «Afnan 9pm Rebel»). Fragrantica tiene una página por marca con TODOS sus perfumes (Armaf 440,
+    Afnan 175): se reconoce la marca en el texto, se abre esa página y se elige el perfume que tiene todas las palabras
+    buscadas y menos palabras de sobra («Odyssey Dubai Chocolat» antes que «… Body Mist»)."""
+    tw = palabras(texto)
+    cands = marcas_en(texto)
     cands += [s for s in pistas if s not in cands]
     crudas = re.sub(r'[^a-z0-9 ]', ' ', texto.lower()).split()
     cands += [s for s in ('-'.join(crudas[:k]) for k in (2, 1)) if s and s not in cands]   # marcas que la base no tiene
-    CACHE_MARCAS.mkdir(exist_ok=True)
     for slug in cands[:4]:
-        arch = CACHE_MARCAS / (re.sub(r'[^a-z0-9-]', '_', slug)[:80] + '.json')
-        if arch.exists() and time.time() - arch.stat().st_mtime < 7 * 86400:
-            lista = json.loads(arch.read_text(encoding='utf-8'))
-        else:
-            try: t = pedir(f'https://www.fragrantica.com/designers/{slug}.html', 'en-US,en;q=0.9')
-            except Exception: continue                        # 404: no es una marca de Fragrantica
-            lista = sorted({(m, n, i) for m, n, i in re.findall(r'/perfume/([^/"]+)/([^/"]+)-(\d+)\.html', t)
-                            if m.lower() == slug})
-            arch.write_text(json.dumps(lista), encoding='utf-8')
-            time.sleep(1)
-        resto = [w for w in tw if not cubre([w], slug.replace('-', ' '))[0]] or tw
+        lista = lista_marca(slug)
+        if not lista: continue
+        de_marca = set(slug.split('-'))
+        resto = [w for w in tw if w not in de_marca and not cubre([w], slug.replace('-', ' '))[0]] or tw
         mejores = []
         for m, n, i in lista:
             p, total = cubre(resto, n.replace('-', ' '))
@@ -122,6 +148,46 @@ def por_marca(texto, pistas=()):
             mejores.sort()
             return [(i, u) for _, _, i, u in mejores[:3]]   # empate: el nombre más corto («Sauvage» antes que «Eau Sauvage»)
     return []
+
+
+def _esta(w, texto_crudo, texto_palabras):
+    """¿La palabra w (de un nombre de Fragrantica) está en el título de una tienda? Igual, o empezando igual con 5 letras
+    o más; pegada solo si lleva números («9pm» = «9 PM»). Más estricto que cubre(): aquí el texto es largo (título de
+    tienda) y una palabra corta pegada daría falsos aciertos («man» dentro de «romance»)."""
+    if w in texto_palabras: return True
+    if len(w) >= 5 and any(x.startswith(w) or (len(x) >= 5 and w.startswith(x)) for x in texto_palabras): return True
+    return bool(re.search(r'\d', w)) and w in texto_crudo.replace(' ', '')
+
+
+def ficha_de_titulo(titulo):
+    """Producto de tienda → su ficha de Fragrantica (1-dic, dueño: «hice una búsqueda y me aparecieron los links, necesito
+    un botón para agregar ese producto… con imágenes, nombre completo»). Sin ficha no hay foto, notas ni nombre limpio.
+    Cómo: se reconoce la marca en el título, se abre su lista de perfumes en Fragrantica y se elige el perfume cuyo
+    nombre está ENTERO dentro del título; si varios, el de más palabras («Sauvage Elixir» antes que «Sauvage») y la
+    misma concentración. El nombre que se guarda es el de Fragrantica: sin «100 ml», «para hombre», «estuche»…"""
+    crudo = re.sub(r'[^a-z0-9 ]', ' ', unicodedata.normalize('NFD', titulo.lower()).encode('ascii', 'ignore').decode())
+    tp = set(palabras(titulo))
+    conc = P.concentracion_de(titulo)
+    for slug in marcas_en(titulo)[:3]:
+        lista = lista_marca(slug)
+        if not lista: continue
+        de_marca = set(slug.split('-'))
+        mejores = []
+        for m, n, i in lista:
+            nw = [w for w in palabras(n.replace('-', ' ')) if w not in de_marca]
+            if nw and all(_esta(w, crudo, tp) for w in nw):
+                # Concentración: la misma del título primero; después el nombre que no dice ninguna (el original:
+                # «Sauvage» es el EDT); al final el que dice OTRA («Sauvage Eau de Parfum» para un título EDT).
+                c = P.concentracion_de(n.replace('-', ' '))
+                orden_c = 0 if c == conc else 1 if c is None else 2
+                # A igual número de palabras, las más largas ganan (1-dic: «New York Lafayette Street» salía como
+                # «Eau de New York» y no como «Lafayette Street»: «new york» y «lafayette street» son 2 palabras cada uno).
+                mejores.append((-len(nw), -sum(map(len, nw)), orden_c, len(n), i,
+                                f'https://www.fragrantica.com/perfume/{m}/{n}-{i}.html'))
+        if mejores:
+            mejores.sort()
+            return mejores[0][4], mejores[0][5]
+    return None
 
 
 def enlaces_bing(texto):
@@ -192,10 +258,13 @@ def liverpool(texto, cuantos=3):
         if n and p * 2 >= n: cands.append((p, r))
     cands.sort(key=lambda x: -x[0])
     out = []
-    for p, r in cands[:cuantos]:
-        try: f = L._ficha(r['productId'])
-        except Exception: continue
-        foto = None
+    def leer(pr):
+        try: return L._ficha(pr[1]['productId'])
+        except Exception: return None
+    # Las páginas de producto a la vez (1-dic: de una en una eran ~8 s de los ~20 de una búsqueda).
+    with ThreadPoolExecutor(3) as ex: hojas = list(ex.map(leer, cands[:cuantos]))
+    for (p, r), f in zip(cands[:cuantos], hojas):
+        if not f: continue
         for v in f.get('variantes', []):
             pr = v.get('antes')
             if not pr: continue
@@ -220,7 +289,7 @@ def amazon(texto, cuantos=6):
         if not (asin and tit and precios): continue
         try: pr = float(precios[0].replace('$', '').replace(',', '').strip())
         except ValueError: continue
-        titulo = html.unescape(tit.group(1)).strip()
+        titulo = re.sub(r'^\s*Anuncio patrocinado:\s*', '', html.unescape(tit.group(1))).strip()   # 1-dic: venía pegado al nombre
         p, n = parecido(texto, titulo)
         if not n or p * 2 < n: continue
         out.append({'tienda': 'Amazon México', 'titulo': titulo, 'ml': ml_de(titulo), 'precio': pr, 'coincide': p,
@@ -282,7 +351,6 @@ def sephora(texto, pistas=(), cuantos=3):
                     vistos[pid] = [pid, html.unescape(nm.group(1)), html.unescape(br.group(1)) if br else '']
             return list(vistos.values())
         prods = _cache(f'sephora_{slug}.json', 1, traer)
-        time.sleep(1)
         # Las 3 primeras fichas de CADA página de marca son de otras marcas (un carrusel de anuncios): se queda la marca
         # que más se repite en la página, que es la de la página.
         from collections import Counter
@@ -299,10 +367,12 @@ def sephora(texto, pistas=(), cuantos=3):
             cubiertas, largo = cubre(resto, nombre)
             cands.append((-p, -cubiertas, largo - cubiertas, pid, nombre, marca, p))
         cands.sort()
-        for _, _, sobra, pid, nombre, marca, p in cands[:cuantos]:
-            time.sleep(1.5)
-            try: t = pedir(f'{SEPHORA}/products-{pid}.html')
-            except Exception: continue
+        def hoja(c):
+            try: return pedir(f'{SEPHORA}/products-{c[3]}.html')
+            except Exception: return None
+        with ThreadPoolExecutor(3) as ex: hojas = list(ex.map(hoja, cands[:cuantos]))   # a la vez (1-dic: rapidez)
+        for (_, _, sobra, pid, nombre, marca, p), t in zip(cands[:cuantos], hojas):
+            if not t: continue
             tam = {a: re.sub(r'\s+', ' ', b).strip() for a, b in
                    re.findall(r'data-pid="(\d+)"[^>]*>\s*([^<]{1,30}?)\s*</option>', t)}
             precios = []
@@ -412,34 +482,112 @@ def sugerido(ofertas, texto, ficha=None, propios=None):
     return None
 
 
+VARIOS = re.compile(r'gift|piece|piezas|collection|colecci[oó]n|\d\s*[x×]\s*\d', re.I)
+# En la base, los perfumes sin nombre bonito traen el de la dirección web («bond-no-9», «the-scent-of-peace», «dior»).
+bonito = lambda t: t.replace('-', ' ').title() if t and t == t.lower() else t
+
+
+def _ficha_o_base(fid, url, base_fids, arabes):
+    if base_fids and int(fid) in base_fids:
+        b = dict(base_fids[int(fid)])
+        b['marca'], b['nombre'] = bonito(b.get('marca')), bonito(b.get('nombre'))
+        return {'fid': int(fid), 'ya_en_base': True, 'fuente': url,
+                'foto': f'https://fimgs.net/mdimg/perfume/375x500.{fid}.jpg', **b}
+    f = ficha_fragrantica(fid, url)
+    f['arabe'] = bool(arabes and f['marca_slug'] in arabes)
+    return f
+
+
+def sugerido_de(f, ofertas, propios):
+    """Precio sugerido de UNA ficha con los productos de tienda que son ese perfume (los que se reconocieron como otro
+    perfume no cuentan: 1-dic, que «Sauvage Elixir» no ponga precio a «Sauvage»)."""
+    t2 = f"{f.get('marca') or ''} {f.get('nombre') or ''}"
+    ofs = [{**o, 'coincide': parecido(t2, o['titulo'])[0]} for o in ofertas if o.get('fid') in (None, f['fid'])]
+    return sugerido(ofs, t2, f, propios)
+
+
+# Cuántas fichas nuevas salen de productos de tienda. 1-dic: con 3, «Blonde no 9» dejó sin botón 5 perfumes de Bond
+# No. 9 de Amazon que sí se habían reconocido. Las que ya están en la base no cuestan nada; las otras, una lectura
+# de Fragrantica cada una (4 a la vez).
+MAX_DE_OFERTAS = 8
+
+
+def de_ofertas(res, base_fids, arabes, entero):
+    """Cada producto de tienda → su ficha de Fragrantica (ficha_de_titulo). Marca o['fid'] en el producto y agrega a
+    res['fichas'] hasta MAX_DE_OFERTAS fichas nuevas con «de_oferta» (de qué producto salió), para que el dueño las agregue con su
+    botón aunque lo que escribió no se pareciera («Blonde no 9» → Bond No. 9 de Liverpool)."""
+    # Los sets y colecciones no son un perfume: su título nombra varios y daría una ficha cualquiera (1-dic: «My Yara
+    # Collection 4×25 ml» salía como «Yara Moi»).
+    orden = sorted([o for o in res['ofertas'] if not (NO_FRASCO.search(o['titulo']) or VARIOS.search(o['titulo']))],
+                   key=lambda o: (o['tienda'] not in FISICAS, -o.get('coincide', 0)))[:16]
+    # Mismo producto en otro tamaño = misma ficha. La clave guarda «eau de toilette» / «parfum» (palabras() los quita y
+    # el EDT de Sauvage salía con la ficha del EDP, 1-dic); solo se quitan números y unidades.
+    clave = lambda o: ' '.join(w for w in re.sub(r'[^a-z ]', ' ', o['titulo'].lower()).split() if w not in ('ml', 'oz'))
+    # Las listas de marca que faltan, a la vez (cada una 1-3 MB; después quedan 7 días guardadas).
+    slugs = list(dict.fromkeys(s for o in orden for s in marcas_en(o['titulo'])[:1]))
+    with ThreadPoolExecutor(3) as ex: list(ex.map(lista_marca, slugs[:4]))
+    vistas = {f['fid'] for f in res['fichas']}
+    hechos, nuevas = {}, {}
+    for o in orden:
+        k = clave(o)
+        if k not in hechos:
+            r = ficha_de_titulo(o['titulo'])
+            hechos[k] = (int(r[0]), r[1]) if r else None
+        if not hechos[k]: continue
+        fid, url = hechos[k]
+        o['fid'] = fid
+        if fid not in vistas and fid not in nuevas and len(nuevas) < MAX_DE_OFERTAS: nuevas[fid] = (url, o)
+
+    def traer(x):
+        fid, (url, o) = x
+        try: f = _ficha_o_base(fid, url, base_fids, arabes)
+        except Exception as e: return f'Fragrantica no respondió para {url}: {str(e)[:80]}'
+        f['de_oferta'] = {'tienda': o['tienda'], 'titulo': o['titulo'], 'enlace': o['enlace']}
+        f['exacto'] = bool(entero(url))
+        if not f.get('ya_en_base'): f.update(como_catalogo(f))
+        return f
+    with ThreadPoolExecutor(4) as ex:
+        for f in ex.map(traer, nuevas.items()):
+            if isinstance(f, str): res['avisos'].append(f)
+            else: res['fichas'].append(f)
+    # Los productos que no se reconocieron siguen igual (sin botón): se cuentan para medir cuánto pasa.
+    res['sin_ficha'] = sum(1 for o in res['ofertas'] if not o.get('fid'))
+
+
 def buscar(texto, base_fids=None, arabes=None, propios=None):
+    """Busca la ficha y los precios. 1-dic (dueño: «¿puedes hacer más rápida la búsqueda?»): las tiendas, Bing, las
+    fichas y Sephora van A LA VEZ, no en fila con pausas (antes 14-21 s, la mitad esperando)."""
     res = {'fichas': [], 'ofertas': [], 'avisos': []}
-    for nombre, fn in (('Liverpool', liverpool), ('Amazon México', amazon)):
-        try: res['ofertas'] += fn(texto)
-        except Exception as e: res['avisos'].append(f'{nombre} no respondió: {str(e)[:80]}')
-        time.sleep(2)
-    # Formas de pedirle a Bing la ficha, de la más literal a la más ayudada. Bing cambia lo que devuelve (Khamrah Dukhan,
-    # 1-dic: «Khamrah Dukhan» no trajo su ficha y «Lattafa Khamrah Dukhan» sí): si el texto no trae la marca, se la
-    # toma de la primera palabra de un producto de tienda que coincide entero.
     tw = set(palabras(texto))
-    formas = [texto, texto + ' perfume notes']
+    parte = lambda u: re.sub(r'[-/]', ' ', u.split('/perfume/')[1])
+    entero = lambda u: bool(tw) and cubre(list(tw), parte(u))[0] == len(tw)
+    MARCAS_VISTAS.clear()
+    _cargar_marcas()
+    enl = []
+    with ThreadPoolExecutor(3) as ex:
+        tareas = [('Liverpool', ex.submit(liverpool, texto)), ('Amazon México', ex.submit(amazon, texto)),
+                  ('Bing', ex.submit(enlaces_bing, texto))]
+        for nombre, t in tareas:
+            try:
+                v = t.result()
+                if nombre == 'Bing': enl = v
+                else: res['ofertas'] += v
+            except Exception as e:
+                res['avisos'].append(f'{nombre} no respondió: {str(e)[:80]}')
+    # Otras formas de pedirle a Bing la ficha, solo si la primera no la trajo. Bing cambia lo que devuelve (Khamrah
+    # Dukhan, 1-dic: «Khamrah Dukhan» no trajo su ficha y «Lattafa Khamrah Dukhan» sí): si el texto no trae la marca,
+    # se la toma de la primera palabra de un producto de tienda que coincide entero.
+    formas = [texto + ' perfume notes']
     for o in res['ofertas']:
         primera = (palabras(o['titulo']) or [''])[0]
         if o.get('coincide', 0) >= len(tw) and primera and primera not in tw:
             formas.append(primera + ' ' + texto)
             break
-    parte = lambda u: re.sub(r'[-/]', ' ', u.split('/perfume/')[1])
-    entero = lambda u: bool(tw) and cubre(list(tw), parte(u))[0] == len(tw)
-    MARCAS_VISTAS.clear()
-    enl = []
-    for i, q in enumerate(formas):
-        if i: time.sleep(1.5)
-        try:
-            enl += [x for x in enlaces_bing(q) if x[0] not in dict(enl)]
-        except Exception as e:
-            res['avisos'].append(f'Bing no respondió: {str(e)[:80]}')
-        if any(entero(u) for _, u in enl):
-            break
+    for q in formas:
+        if any(entero(u) for _, u in enl): break
+        time.sleep(1)
+        try: enl += [x for x in enlaces_bing(q) if x[0] not in dict(enl)]
+        except Exception as e: res['avisos'].append(f'Bing no respondió: {str(e)[:80]}')
     if not any(entero(u) for _, u in enl):
         try:
             # Pistas de marca: las páginas de marca que dio Bing y la marca de los productos de tienda que coinciden
@@ -453,29 +601,35 @@ def buscar(texto, base_fids=None, arabes=None, propios=None):
         except Exception as e:
             res['avisos'].append(f'Lista de la marca en Fragrantica no respondió: {str(e)[:80]}')
     enl.sort(key=lambda x: -cubre(list(tw), parte(x[1]))[0])      # orden estable: lo de por_marca queda delante
-    for fid, url in enl[:3]:
-        if base_fids and int(fid) in base_fids:
-            res['fichas'].append({'fid': int(fid), 'ya_en_base': True, 'fuente': url,
-                                  'foto': f'https://fimgs.net/mdimg/perfume/375x500.{fid}.jpg', **base_fids[int(fid)]})
-            continue
-        time.sleep(1.5)
-        try:
-            f = ficha_fragrantica(fid, url)
-            f['arabe'] = bool(arabes and f['marca_slug'] in arabes)
-            res['fichas'].append(f)
-        except Exception as e:
-            res['avisos'].append(f'Fragrantica no respondió para {url}: {str(e)[:80]}')
+    # Sephora (su marca sale de la ficha o de Liverpool: Dior, Carolina Herrera…) a la vez que las fichas.
+    pistas = [re.search(r'/perfume/([^/]+)/', u).group(1).replace('-', ' ') for _, u in enl if entero(u)][:1]
+    pistas += [o['titulo'] for o in res['ofertas'] if o['tienda'] == 'Liverpool' and o.get('coincide', 0) >= len(tw)][:1]
+
+    def traer(x):
+        try: return _ficha_o_base(x[0], x[1], base_fids, arabes)
+        except Exception as e: return f'Fragrantica no respondió para {x[1]}: {str(e)[:80]}'
+    with ThreadPoolExecutor(4) as ex:
+        seph = ex.submit(sephora, texto, pistas)
+        for f in ex.map(traer, enl[:3]):
+            if isinstance(f, str): res['avisos'].append(f)
+            else: res['fichas'].append(f)
+        try: res['ofertas'] += seph.result()
+        except Exception as e: res['avisos'].append(f'Sephora no respondió: {str(e)[:80]}')
     for f in res['fichas']:
         f['exacto'] = bool(entero(f['fuente']))
+        if f.get('ya_en_base'): continue
         try: f.update(como_catalogo(f))
         except Exception as e: res['avisos'].append(f'No se pudo preparar la ficha {f.get("fid")}: {str(e)[:60]}')
+    try: de_ofertas(res, base_fids, arabes, entero)
+    except Exception as e: res['avisos'].append(f'No se pudo reconocer el perfume de los productos de tienda: {str(e)[:80]}')
     ficha = next((f for f in res['fichas'] if f['exacto']), None)
-    # Sephora, después de la ficha: su marca (Dior, Carolina Herrera…) ayuda a encontrar la página de la marca.
-    pistas = [f['marca'] for f in res['fichas'] if f.get('exacto')]
-    pistas += [o['titulo'] for o in res['ofertas'] if o['tienda'] == 'Liverpool' and o.get('coincide', 0) >= len(tw)][:1]
-    try: res['ofertas'] += sephora(texto, pistas)
-    except Exception as e: res['avisos'].append(f'Sephora no respondió: {str(e)[:80]}')
-    res['sugerido'] = sugerido(res['ofertas'], texto, ficha, propios)
+    # El sugerido general: con los productos que son esa ficha (o que no se reconocieron), no con los de otro perfume.
+    ofs = [o for o in res['ofertas'] if not ficha or o.get('fid') in (None, ficha['fid'])] or res['ofertas']
+    res['sugerido'] = sugerido(ofs, texto, ficha, propios)
+    for f in res['fichas']:
+        if f.get('ya_en_base'): continue
+        try: f['sugerido'] = res['sugerido'] if f is ficha else sugerido_de(f, res['ofertas'], propios)
+        except Exception as e: res['avisos'].append(f'Sin precio sugerido para {f.get("nombre")}: {str(e)[:60]}')
     return res
 
 
@@ -523,6 +677,20 @@ def main():
     if '--probar' in sys.argv:
         texto = sys.argv[sys.argv.index('--probar') + 1]
         print(json.dumps(buscar(texto, *base_local()), ensure_ascii=False, indent=1)); return
+    # 1-dic (dueño: «¿puedes hacer más rápida la búsqueda?»): antes se miraba busquedas.json una vez por vuelta de
+    # reconstruir.sh (cada 5 minutos), así que el celular esperaba hasta 5 min aunque la búsqueda tarda segundos. Ahora
+    # cada vuelta se queda VIGILANDO ~4 min 30 s, mirando cada 8 s: contesta en menos de medio minuto. La siguiente
+    # vuelta la vuelve a lanzar reconstruir.sh (el candado buscar.lock evita que corran dos a la vez).
+    # Coste: una consulta a GitHub cada 8 s (~450 por hora, de las 5.000 que permite).
+    fin = time.time() + (0 if '--una' in sys.argv else VIGILAR)
+    cache = {}
+    while True:
+        atender(cache)
+        if time.time() + ESPERA > fin: return
+        time.sleep(ESPERA)
+
+
+def atender(cache):
     cod, out, err = gh(f'repos/{REPO}/contents/{ARCHIVO}?ref={RAMA}')
     if cod:
         if '404' in err or 'Not Found' in err: return   # todavía nadie buscó nada: no hay archivo
@@ -532,7 +700,8 @@ def main():
     if not isinstance(datos, dict): datos = {'busquedas': datos if isinstance(datos, list) else []}   # archivo con otra forma: no reventar
     pend = [b for b in datos.get('busquedas', []) if b.get('estado') == 'pendiente'][:POR_VUELTA]
     if not pend: return
-    fids, arabes, propios = base_local()
+    if 'base' not in cache: cache['base'] = base_local()      # 24.063 perfumes: se leen una vez por vuelta, no cada 8 s
+    fids, arabes, propios = cache['base']
     hechas = {}
     for b in pend:
         t0 = time.time()

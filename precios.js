@@ -445,7 +445,7 @@
       botonesFicha: (f) => {
         const ya = items.find((o) => o.id === String(f.fid) && o.estado !== 'quitar');
         return ya ? `<span class="ya">${ya.estado === 'nuevo' ? 'Agregado (falta guardar)' : 'Ya está en la tienda'}</span>`
-          : `<button type="button" class="btn btn-tinta" data-ificha="${f.fid}">Agregar a la tienda${!f.ya_en_base && r.sugerido ? ` (${esc(L.dinero(r.sugerido.con, C))} con caja)` : ''}</button>`;
+          : `<button type="button" class="btn btn-tinta" data-ificha="${f.fid}">Agregar a la tienda${!f.ya_en_base && (f.sugerido || r.sugerido) ? ` (${esc(L.dinero((f.sugerido || r.sugerido).con, C))} con caja)` : ''}</button>`;
       },
       botonSugerido: () => (r.fichas || []).some((f) => !f.ya_en_base) ? '' : '<small>Sin ficha de Fragrantica no se puede agregar a la tienda (no hay foto ni notas). Para un cliente, agrégalo en Pedidos; o prueba escribiendo la marca y el nombre completo.</small>',
     }) + '<button type="button" class="btn btn-borde" data-icerrar="1">Cerrar la búsqueda de internet</button>';
@@ -458,11 +458,13 @@
     const id = String(f.fid);
     if (items.some((o) => o.id === id && o.estado !== 'quitar')) return;
     if (f.ya_en_base) { cargarIndice().then(() => { agregar(id); pintarInternet(); }); return; }
-    const s = inet.r.sugerido;
+    // El precio de ESA ficha (1-dic: una ficha reconocida en un producto de tienda trae el suyo); las búsquedas viejas
+    // solo traen el general.
+    const s = f.sugerido || inet.r.sugerido;
     // Lo que va a extra_internet.json: el mismo formato que extra.json. Lo ya traducido para mostrar (familia, notas en
     // español, épocas, descripción; 1-dic) no se guarda: el catálogo lo vuelve a hacer con la misma cuenta (presentar.py).
     const { foto, ya_en_base, exacto, familia, concentracion, notas_salida, notas_corazon, notas_fondo, acordes_es,
-      temporadas, descripcion, ...ficha } = f;
+      temporadas, descripcion, sugerido, de_oferta, ...ficha } = f;
     const o = { id, marca: f.marca, nombre: f.nombre, sin: s ? String(s.sin) : '', con: s ? String(s.con) : '', disp: 'no',
       temp: (temporadas || []).length ? temporadas.slice() : L.TEMPORADAS.slice(), vis: true, estado: 'nuevo', orig: '', ml: '100', _ficha: ficha };
     items.push(o); anotar(o);

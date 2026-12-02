@@ -405,7 +405,8 @@
     try {
       const r = await window.BuscarInternet.pedir(texto, (m) => { if (!inet) d.innerHTML = `<p class="notas">${esc(m)}</p>`; });
       inet = { texto, r };
-      for (const f of r.fichas || []) if (!f.ya_en_base && r.sugerido) sugInternet.set(String(f.fid), { con: r.sugerido.con, sin: r.sugerido.sin });
+      // Cada ficha con SU precio (1-dic: las reconocidas en productos de tienda traen el suyo); si no, el general.
+      for (const f of r.fichas || []) { const sg = f.sugerido || r.sugerido; if (!f.ya_en_base && sg) sugInternet.set(String(f.fid), { con: sg.con, sin: sg.sin }); }
       d.innerHTML = window.BuscarInternet.html(r, texto, {
         botonesFicha: (f) => `<button type="button" class="btn btn-tinta" data-ificha="${f.fid}" data-caja="con">+ con caja</button><button type="button" class="btn btn-borde" data-ificha="${f.fid}" data-caja="sin">+ sin caja</button>`,
         botonSugerido: () => `<button type="button" class="btn btn-borde" data-isug="1">+ Agregar «${esc(texto)}» con este precio</button>`,
