@@ -108,5 +108,40 @@
   "arabe": false,
   "marca_slug": "melanie-martinez",
   "nombre_slug": "cry-baby-perfume-milk"
+ },
+ {
+  "fid": 113886,
+  "marca": "Dolce&Gabbana",
+  "nombre": "My Devotion Eau de Parfum Intense",
+  "genero": "mujer",
+  "anio": 2025,
+  "acordes": [
+   "floral",
+   "fresh",
+   "fruity",
+   "vanilla",
+   "amber",
+   "white floral",
+   "rose"
+  ],
+  "salida": [
+   "pear blossom",
+   "blackcurrant"
+  ],
+  "corazon": [
+   "peony",
+   "orange blossom"
+  ],
+  "fondo": [
+   "madagascar vanilla",
+   "ambroxan",
+   "amberwood"
+  ],
+  "nota": 4.07,
+  "votos": 1602,
+  "fuente": "https://www.fragrantica.com/perfume/Dolce-Gabbana/My-Devotion-Eau-de-Parfum-Intense-113886.html",
+  "arabe": false,
+  "marca_slug": "dolce-gabbana",
+  "nombre_slug": "my-devotion-eau-de-parfum-intense"
  }
 ]
