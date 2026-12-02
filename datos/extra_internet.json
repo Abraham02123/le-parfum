@@ -1,0 +1,43 @@
+[
+ {
+  "fid": 126541,
+  "marca": "Montblanc",
+  "nombre": "Legend Elixir",
+  "genero": "hombre",
+  "anio": 2026,
+  "acordes": [
+   "warm spicy",
+   "vanilla",
+   "aromatic",
+   "amber",
+   "lavender",
+   "powdery",
+   "soft spicy",
+   "floral"
+  ],
+  "salida": [
+   "lavender",
+   "cardamom",
+   "pink pepper",
+   "bergamot"
+  ],
+  "corazon": [
+   "cinnamon",
+   "iris",
+   "pomarose",
+   "clary sage"
+  ],
+  "fondo": [
+   "vanilla",
+   "ambrofix™",
+   "benzoin",
+   "labdanum"
+  ],
+  "nota": 4.05,
+  "votos": 350,
+  "fuente": "https://www.fragrantica.com/perfume/Montblanc/Legend-Elixir-126541.html",
+  "arabe": false,
+  "marca_slug": "montblanc",
+  "nombre_slug": "legend-elixir"
+ }
+]
