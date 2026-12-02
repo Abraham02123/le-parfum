@@ -143,5 +143,37 @@
   "arabe": false,
   "marca_slug": "dolce-gabbana",
   "nombre_slug": "my-devotion-eau-de-parfum-intense"
+ },
+ {
+  "fid": 136133,
+  "marca": "Yves Saint Laurent",
+  "nombre": "Libre Santal Couture",
+  "genero": "mujer",
+  "anio": 2026,
+  "acordes": [
+   "woody",
+   "lavender",
+   "white floral",
+   "powdery",
+   "warm spicy",
+   "aromatic",
+   "citrus",
+   "sweet"
+  ],
+  "salida": [
+   "lavender"
+  ],
+  "corazon": [
+   "orange blossom"
+  ],
+  "fondo": [
+   "sandalwood"
+  ],
+  "nota": 3.71,
+  "votos": 513,
+  "fuente": "https://www.fragrantica.com/perfume/Yves-Saint-Laurent/Libre-Santal-Couture-136133.html",
+  "arabe": false,
+  "marca_slug": "yves-saint-laurent",
+  "nombre_slug": "libre-santal-couture"
  }
 ]
