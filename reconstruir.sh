@@ -37,7 +37,10 @@ export TIENDA_CANDADO_TOMADO=1   # publicar.sh no vuelve a pedirlo (30-nov)
 # pendiente es una consulta de ~1 s; un fallo aquí no frena la reconstrucción de la tienda.
 for c in python py /d/trading-ai-system/venv/Scripts/python.exe; do
   if command -v "$c" >/dev/null 2>&1; then
-    FOTOS=$("$c" -I datos/fotos_pedidos.py 2>&1 | tail -n 12); [ -n "$FOTOS" ] && anotar "$FOTOS"; break
+    FOTOS=$("$c" -I datos/fotos_pedidos.py 2>&1 | tail -n 12); [ -n "$FOTOS" ] && anotar "$FOTOS"
+    # 1-dic: todo perfume pedido que no esté en precios.csv se agrega solo, archivado (pedidos_a_base.py). Escribe en
+    # GitHub, no en esta carpeta: el cambio baja en el «fetch» de abajo y se publica en esta misma vuelta o la siguiente.
+    LISTA=$("$c" -I datos/pedidos_a_base.py 2>&1 | tail -n 12); [ -n "$LISTA" ] && anotar "$LISTA"; break
   fi
 done
 

@@ -76,16 +76,30 @@
 
   const token = () => localStorage.getItem(CLAVE) || '';
   const cabeceras = () => ({ Accept: 'application/vnd.github+json', Authorization: 'Bearer ' + token(), 'X-GitHub-Api-Version': '2022-11-28' });
+  // 1-dic: se lee «en crudo» y la huella (sha) se calcula aquí, igual que la calcula git. Antes se leía en el formato
+  // normal de GitHub, que devuelve el contenido VACÍO cuando el archivo pasa de 1 MB: precios.csv pesa 0,77 MB y crece
+  // con cada perfume que entra por un pedido. Leer vacío y guardar habría borrado la lista entera.
+  async function leerCrudo(url) {
+    const r = await fetch(url, { headers: { ...cabeceras(), Accept: 'application/vnd.github.raw+json' }, cache: 'no-store' });
+    if (!r.ok) return { r };
+    const b = new Uint8Array(await r.arrayBuffer()), cab = new TextEncoder().encode(`blob ${b.length}\0`);
+    const todo = new Uint8Array(cab.length + b.length); todo.set(cab); todo.set(b, cab.length);
+    const sha = [...new Uint8Array(await crypto.subtle.digest('SHA-1', todo))].map((x) => x.toString(16).padStart(2, '0')).join('');
+    const texto = new TextDecoder().decode(b);
+    if (!/^\s*"?id"?\s*,/i.test(texto) || texto.split('\n').length < 100)
+      throw new Error('la lista llegó vacía o incompleta de GitHub; no se toca nada. Recarga la página en un minuto');
+    return { r, texto, sha };
+  }
   async function leerDeGithub() {
-    const r = await fetch(API + '?ref=' + encodeURIComponent(C.ramaGithub || 'master') + '&t=' + Date.now(), { headers: cabeceras(), cache: 'no-store' });
-    if (r.status === 404) {
+    const x = await leerCrudo(API + '?ref=' + encodeURIComponent(C.ramaGithub || 'master') + '&t=' + Date.now());
+    if (x.r.status === 404) {
       // Puede ser otra rama principal: se prueba sin indicar la rama.
-      const r2 = await fetch(API + '?t=' + Date.now(), { headers: cabeceras(), cache: 'no-store' });
-      if (!r2.ok) throw new Error(errorGithub(r2.status));
-      const j2 = await r2.json(); return { texto: deBase64(j2.content), sha: j2.sha, rama: null };
+      const x2 = await leerCrudo(API + '?t=' + Date.now());
+      if (!x2.r.ok) throw new Error(errorGithub(x2.r.status));
+      return { texto: x2.texto, sha: x2.sha, rama: null };
     }
-    if (!r.ok) throw new Error(errorGithub(r.status));
-    const j = await r.json(); return { texto: deBase64(j.content), sha: j.sha, rama: C.ramaGithub || 'master' };
+    if (!x.r.ok) throw new Error(errorGithub(x.r.status));
+    return { texto: x.texto, sha: x.sha, rama: C.ramaGithub || 'master' };
   }
   function errorGithub(s) {
     return { 401: 'la clave no es válida o caducó: crea una nueva y pégala arriba',
@@ -382,12 +396,30 @@
       texto: L.norm(x[1] + ' ' + x[2]) }));
     return indice;
   }
+  let parecidos = null;   // «¿Quisiste decir…?» (1-dic): se prepara la primera vez que hace falta (~0,1 s)
+  const buscarParecidos = (q) => (parecidos = parecidos || L.indiceParecidos(indice, (x) => x.texto))(q);
+  // 1-dic: si la lista no tiene NADA parecido, se busca en internet solo, a los 2 s de dejar de escribir. Una vez por
+  // texto y como mucho una cada 20 s, porque Amazon frena («vas muy rápido») si se le pide mucho seguido.
+  let autoTimer = 0, autoUltimo = 0; const autoHechos = new Set();
+  function internetSolo(texto) {
+    clearTimeout(autoTimer);
+    const q = L.norm(texto).trim();
+    if (!permiso || !window.BuscarInternet || q.length < 4 || autoHechos.has(q)) return;
+    autoTimer = setTimeout(() => {
+      if (L.norm($('#buscar-nuevo').value).trim() !== q || Date.now() - autoUltimo < 20000) return;
+      autoHechos.add(q); autoUltimo = Date.now(); buscarEnInternet(texto);
+    }, 2000);
+  }
   function pintarAgregar() {
     if (!indice) { cargarIndice().then(pintarAgregar).catch((e) => aviso(e.message, 'mal')); return; }
     const q = L.norm($('#buscar-nuevo').value).trim();
     if (q.length < 2) { $('#cuenta-agregar').textContent = `Escribe la marca o el nombre: hay ${indice.length.toLocaleString('es-MX')} perfumes para elegir, de los más conocidos a los menos.`; $('#resultados').innerHTML = ''; return; }
     const porId = new Map(items.map((o) => [o.id, o]));
-    const hall = indice.filter((x) => coincideTexto(q, x.texto + ' ' + x.id)), lista = hall.slice(0, 30);
+    const hall = indice.filter((x) => coincideTexto(q, x.texto + ' ' + x.id));
+    // 1-dic: con pocos resultados, también los que se escriben casi igual (una letra cambiada: «creed aventis» → Aventus).
+    const exactos = new Set(hall.map((x) => x.id));
+    if (hall.length < 5 && q.length >= 4) hall.push(...buscarParecidos(q).filter((x) => !exactos.has(x.id)).slice(0, 12));
+    const lista = hall.slice(0, 30);
     $('#cuenta-agregar').textContent = hall.length ? `${hall.length} encontrado${hall.length === 1 ? '' : 's'}` + (hall.length > 30 ? ' · se ven los 30 más conocidos; escribe más para afinar' : '') : 'Ninguno coincide. Prueba solo con la marca o con una palabra del nombre.';
     const botonInternet = window.BuscarInternet ? `<div class="libre-inet">${hall.length ? '¿No es ninguno?' : '¿No está?'} <button type="button" class="btn btn-tinta inet-boton" data-internet="1"${permiso ? '' : ' disabled'}>🌐 Buscar «${esc($('#buscar-nuevo').value.trim())}» en internet: ficha, precios y dónde lo venden</button></div>` : '';
     $('#resultados').innerHTML = botonInternet + lista.map((x) => {
@@ -396,9 +428,10 @@
         : ya.estado === 'quitar' ? '<span class="ya">Marcado para quitar</span>'
         : ya.vis ? `<span class="ya">${ya.estado === 'nuevo' ? 'Agregado (falta guardar)' : 'Ya está en la tienda'}</span>`
         : `<button type="button" class="btn btn-borde" data-restaurar="${x.id}"${permiso ? '' : ' disabled'}>Está archivado: restaurar</button>`;
-      return `<article class="item resultado"><h2>${esc(x.nombre)}<small>${esc(x.marca)} · ${GENERO[x.genero] || 'unisex'}${x.anio ? ' · ' + x.anio : ''}</small></h2>
+      return `<article class="item resultado"><h2>${esc(x.nombre)}<small>${exactos.has(x.id) ? '' : '¿quisiste decir este? · '}${esc(x.marca)} · ${GENERO[x.genero] || 'unisex'}${x.anio ? ' · ' + x.anio : ''}</small></h2>
         <p class="nota-item">${ya && ya.estado !== 'quitar' && L.pesos(ya.con) > 0 ? `En tu lista: ${esc(L.dinero(L.pesos(ya.sin), C))} sin caja · ${esc(L.dinero(L.pesos(ya.con), C))} con caja` : `Precio de la regla: ${esc(L.dinero(x.sin, C))} sin caja · ${esc(L.dinero(x.con, C))} con caja`} · ${[...x.ep].map((e) => EPOCA[e]).filter(Boolean).join(', ') || 'sin época'}</p>${estado}</article>`;
     }).join('');
+    if (!hall.length) internetSolo($('#buscar-nuevo').value.trim());
   }
   function agregar(id) {
     const x = indice.find((y) => y.id === id); if (!x || items.some((o) => o.id === id)) return;
@@ -630,4 +663,6 @@
 
   if (!REPO) { aviso('Falta «repoGithub» en config.js: sin eso no se sabe dónde guardar.', 'mal'); }
   cargar().catch((e) => { $('#cuenta').textContent = ''; aviso(e.message, 'mal'); });
+  // 1-dic: la lista de 24.063 perfumes se baja al abrir la página, no al tocar «Agregar»: la primera búsqueda no espera.
+  cargarIndice().then(() => pintarAgregar()).catch(() => {});
 })();

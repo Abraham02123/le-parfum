@@ -127,6 +127,8 @@
     indice = (await r.json()).map((x) => ({ id: String(x[0]), marca: x[1], nombre: x[2], sin: x[5], con: x[6], texto: norm(x[1] + ' ' + x[2]) }));
     return indice;
   }
+  let parecidos = null;   // «¿Quisiste decir…?» (1-dic): se prepara la primera vez que hace falta (~0,1 s)
+  const buscarParecidos = (q) => (parecidos = parecidos || L.indiceParecidos(indice, (x) => x.texto))(q);
   const hayEnTienda = (id, caja) => { const p = tienda.get(String(id)); return !!p && p.vis && (p.disp === 'ambas' || p.disp === (caja === 'con' ? 'con_caja' : 'sin_caja')); };
   const sugInternet = new Map();   // id → {con, sin}: el precio sugerido de los perfumes traídos de internet (1-dic)
   function precioSugerido(id, caja) {
@@ -345,7 +347,7 @@
   }
   function pintarItems() {
     $('#f-items').innerHTML = editando.items.length ? editando.items.map((it, i) => `<div class="item-form" data-i="${i}">${fotoHtml(it)}
-      <div class="nombre">${esc(it.nombre)}<small>${esc(it.marca || 'escrito a mano: la foto la busca la computadora, o ponle una abajo')}${it.id ? (hayEnTienda(it.id, it.caja) ? ' · lo tienes' : ' · no lo tienes en la tienda') : ''}</small></div>
+      <div class="nombre">${esc(it.nombre)}<small>${esc(it.marca || 'escrito a mano: la foto la busca la computadora, o ponle una abajo')}${it.id ? (hayEnTienda(it.id, it.caja) ? ' · lo tienes' : ' · no lo tienes en la tienda') : ''}${it.en_lista && !tienda.get(String(it.base_id || it.id))?.vis ? ' · ya guardado en tu lista (archivado)' : ''}</small></div>
       <div class="ajustes">
         <label>Versión<select data-c="caja"><option value="con"${it.caja === 'con' ? ' selected' : ''}>con caja</option><option value="sin"${it.caja === 'sin' ? ' selected' : ''}>sin caja</option></select></label>
         <label>Piezas<input data-c="cantidad" inputmode="numeric" value="${esc(it.cantidad || 1)}"></label>
@@ -383,12 +385,28 @@
     // Primero los que están en la tienda, después el resto de la lista (ya viene de más a menos conocido).
     const deTienda = indice.filter((x) => tienda.has(x.id) && tienda.get(x.id).vis && coincide(x.texto));
     const resto = indice.filter((x) => !(tienda.has(x.id) && tienda.get(x.id).vis) && coincide(x.texto));
-    const lista = [...deTienda, ...resto].slice(0, 12);
+    let lista = [...deTienda, ...resto].slice(0, 12);
+    // 1-dic: con pocos resultados, también los que se escriben casi igual (una letra cambiada: «channel blue» → Chanel Bleu).
+    const exactos = new Set(lista.map((x) => x.id));
+    if (lista.length < 5 && q.length >= 4) lista = lista.concat(buscarParecidos(q).filter((x) => !exactos.has(x.id)).slice(0, 12 - lista.length));
     $('#f-resultados').innerHTML = lista.map((x) => {
       const enT = tienda.has(x.id) && tienda.get(x.id).vis;
-      return `<div class="res">${fotoHtml({ id: x.id })}<div class="que">${esc(x.nombre)}<small>${esc(x.marca)} · ${enT ? 'en tu tienda' : 'no está en tu tienda'} · con caja ${esc(dinero(precioSugerido(x.id, 'con')))} · sin caja ${esc(dinero(precioSugerido(x.id, 'sin')))}</small></div>
+      return `<div class="res">${fotoHtml({ id: x.id })}<div class="que">${esc(x.nombre)}<small>${esc(x.marca)} · ${exactos.has(x.id) ? '' : '¿quisiste decir este? · '}${enT ? 'en tu tienda' : 'no está en tu tienda'} · con caja ${esc(dinero(precioSugerido(x.id, 'con')))} · sin caja ${esc(dinero(precioSugerido(x.id, 'sin')))}</small></div>
         <div class="botones"><button type="button" class="btn btn-tinta" data-add="${esc(x.id)}" data-caja="con">+ con caja</button><button type="button" class="btn btn-borde" data-add="${esc(x.id)}" data-caja="sin">+ sin caja</button></div></div>`;
     }).join('') + `<div class="libre">${lista.length ? '¿No es ninguno?' : 'No está en la lista.'} <button type="button" class="btn btn-borde" data-libre="1">Agregar «${esc(texto)}» tal como lo escribiste</button>${window.BuscarInternet ? `<button type="button" class="btn btn-tinta inet-boton" data-internet="1">🌐 Buscar «${esc(texto)}» en internet: ficha, precios y dónde lo venden</button>` : ''}</div>`;
+    if (!lista.length) internetSolo(texto, buscarEnInternet);
+  }
+  // 1-dic: si la lista no tiene NADA parecido, se busca en internet solo, a los 2 s de dejar de escribir. Una vez por
+  // texto y como mucho una cada 20 s, porque Amazon frena («vas muy rápido») si se le pide mucho seguido.
+  let autoTimer = 0, autoUltimo = 0; const autoHechos = new Set();
+  function internetSolo(texto, buscar) {
+    clearTimeout(autoTimer);
+    const q = norm(texto);
+    if (!permiso || !window.BuscarInternet || q.length < 4 || autoHechos.has(q)) return;
+    autoTimer = setTimeout(() => {
+      if (norm($('#f-buscar').value) !== q || Date.now() - autoUltimo < 20000) return;
+      autoHechos.add(q); autoUltimo = Date.now(); buscar(texto);
+    }, 2000);
   }
   // ── Buscar en internet (1-dic): ficha de Fragrantica + precios de Liverpool y Amazon; los trae la computadora ──
   let inet = null;   // { texto, r } de la última búsqueda mostrada
@@ -547,6 +565,9 @@
           // La foto que la computadora le haya puesto mientras se editaba no se pierde.
           const viejo = d.pedidos[i];
           for (const it of p.items) {
+            // 1-dic: la marca «ya está en tu lista» que pone la computadora (pedidos_a_base.py) no se pierde.
+            const m = (viejo.items || []).find((y) => y.k === it.k && 'en_lista' in y && String(y.id || '') === String(it.id || '') && y.nombre === it.nombre);
+            if (m && !('en_lista' in it)) for (const c of ['en_lista', 'base_id', 'base_nombre']) if (c in m) it[c] = m[c];
             if (it.id || it.foto) continue;
             const v = (viejo.items || []).find((y) => !y.id && y.nombre === it.nombre && (y.foto || y.foto_buscada));
             if (v) Object.assign(it, { foto: v.foto, foto_de: v.foto_de, foto_buscada: v.foto_buscada });
@@ -586,4 +607,7 @@
   $('#f-estado').innerHTML = '<option value="">— elegir —</option>' + ESTADOS.map(([v, n]) => `<option value="${v}">${n}</option>`).join('');
   if (!REPO) { aviso('Falta «repoPedidos» en config.js: sin eso no se sabe dónde están los pedidos.', 'mal'); return; }
   cargarTienda().catch(() => {}).then(cargar);
+  // 1-dic: la lista de 24.063 perfumes se baja de una vez al abrir la página, no al tocar «Nuevo pedido»: la primera
+  // búsqueda ya no espera la descarga.
+  cargarIndice().catch(() => {});
 })();

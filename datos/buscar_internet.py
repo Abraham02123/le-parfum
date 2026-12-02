@@ -38,7 +38,7 @@ ARCHIVO = 'busquedas.json'
 POR_VUELTA = 2          # búsquedas por mirada: cada una tarda ~5-10 s (medido 1-dic, tiendas a la vez)
 GUARDAR = 40            # búsquedas que se conservan en el archivo (las más nuevas)
 VIGILAR = 270           # s que cada vuelta se queda mirando si hay búsquedas nuevas (reconstruir.sh la relanza cada 5 min)
-ESPERA = 8              # s entre una mirada y la siguiente
+ESPERA = 3              # s entre una mirada y la siguiente (1-dic: antes 8; cada mirada sin cambios no gasta cupo, ver atender)
 UA = L.UA
 
 
@@ -679,9 +679,10 @@ def main():
         print(json.dumps(buscar(texto, *base_local()), ensure_ascii=False, indent=1)); return
     # 1-dic (dueño: «¿puedes hacer más rápida la búsqueda?»): antes se miraba busquedas.json una vez por vuelta de
     # reconstruir.sh (cada 5 minutos), así que el celular esperaba hasta 5 min aunque la búsqueda tarda segundos. Ahora
-    # cada vuelta se queda VIGILANDO ~4 min 30 s, mirando cada 8 s: contesta en menos de medio minuto. La siguiente
+    # cada vuelta se queda VIGILANDO ~4 min 30 s, mirando cada 3 s (1-dic noche: antes 8). La siguiente
     # vuelta la vuelve a lanzar reconstruir.sh (el candado buscar.lock evita que corran dos a la vez).
-    # Coste: una consulta a GitHub cada 8 s (~450 por hora, de las 5.000 que permite).
+    # Coste: una consulta a GitHub cada 3 s, pero «¿cambió algo?» con la huella del archivo (ETag): si no cambió, GitHub
+    # contesta 304 sin mandar el archivo y NO la cuenta en el cupo de 5.000 por hora (medido con gh api rate_limit).
     fin = time.time() + (0 if '--una' in sys.argv else VIGILAR)
     cache = {}
     while True:
@@ -691,15 +692,21 @@ def main():
 
 
 def atender(cache):
-    cod, out, err = gh(f'repos/{REPO}/contents/{ARCHIVO}?ref={RAMA}')
-    if cod:
-        if '404' in err or 'Not Found' in err: return   # todavía nadie buscó nada: no hay archivo
+    # Se pregunta «¿cambió desde la última vez?» (If-None-Match con la huella anterior). Sin cambios GitHub contesta 304
+    # (gh sale con código 1) y no se baja nada: así mirar cada 3 s es barato.
+    previa = ['-H', f'If-None-Match: {cache["etag"]}'] if cache.get('etag') else []
+    cod, out, err = gh('-i', *previa, f'repos/{REPO}/contents/{ARCHIVO}?ref={RAMA}')
+    cab, _, cuerpo = out.replace('\r\n', '\n').partition('\n\n')
+    if ' 304' in cab.split('\n', 1)[0]: return
+    if cod or not cuerpo.strip():
+        if '404' in err or 'Not Found' in err or ' 404' in cab[:40]: return   # todavía nadie buscó nada: no hay archivo
         print(f'buscar en internet: no se pudo leer {ARCHIVO} ({err.strip()[:120]})'); return
-    j = json.loads(out)
+    etag = next((l.split(':', 1)[1].strip() for l in cab.split('\n') if l.lower().startswith('etag:')), '')
+    j = json.loads(cuerpo)
     datos = json.loads(base64.b64decode(j['content']).decode('utf-8'))
     if not isinstance(datos, dict): datos = {'busquedas': datos if isinstance(datos, list) else []}   # archivo con otra forma: no reventar
     pend = [b for b in datos.get('busquedas', []) if b.get('estado') == 'pendiente'][:POR_VUELTA]
-    if not pend: return
+    if not pend: cache['etag'] = etag; return
     if 'base' not in cache: cache['base'] = base_local()      # 24.063 perfumes: se leen una vez por vuelta, no cada 8 s
     fids, arabes, propios = cache['base']
     hechas = {}

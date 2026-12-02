@@ -33,11 +33,31 @@
   };
 
   // Cada palabra buscada tiene que aparecer, tal cual o con 1-2 letras de error.
-  function coincide(p, q) {
+  function coincide(p, q) { return pareceTexto(texto(p), q); }
+  // 1-dic: «¿Quisiste decir…?» rápido sobre listas grandes (los 24.063 perfumes de Pedidos y Perfumes y precios): cada
+  // palabra buscada se compara contra las palabras DISTINTAS de la lista (unas miles) y no contra cada perfume; el
+  // criterio es el mismo de pareceTexto. Medido en la computadora: ~100 ms por tecla antes, ver LEEME para el de ahora.
+  function indiceParecidos(lista, textoDe) {
+    const pals = lista.map((x) => [...new Set(textoDe(x).split(/[^a-z0-9]+/).filter(Boolean))]);
+    const voc = [...new Set(pals.flat())];
+    return (q) => {
+      const toks = norm(q).split(/[^a-z0-9]+/).filter(Boolean);
+      if (!toks.length) return [];
+      const cerca = toks.map((tok) => {
+        const tol = tok.length >= 7 ? 2 : tok.length >= 4 ? 1 : 0;
+        return new Set(voc.filter((w) => w.includes(tok) || (tol > 0 && (distancia(tok, w) <= tol ||
+          (w.length > tok.length && distancia(tok, w.slice(0, tok.length)) <= tol)))));
+      });
+      return lista.filter((x, i) => cerca.every((c) => pals[i].some((w) => c.has(w))));
+    };
+  }
+  // ¿El texto (ya normalizado) tiene cada palabra buscada, entera o con 1 letra mal (2 si la palabra tiene 7 o más)?
+  // 1-dic: la usan también Pedidos y Perfumes y precios para «¿Quisiste decir…?». `palabras` se puede pasar ya
+  // partida para no repetir el trabajo en cada tecla (son 24.063 perfumes).
+  function pareceTexto(t, q, palabras) {
     const toks = norm(q).split(/\s+/).filter(Boolean);
     if (!toks.length) return true;
-    const t = texto(p);
-    const palabras = t.split(/[^a-z0-9]+/).filter(Boolean);
+    palabras = palabras || t.split(/[^a-z0-9]+/).filter(Boolean);
     return toks.every((tok) => {
       if (t.includes(tok)) return true;
       const tol = tok.length >= 7 ? 2 : tok.length >= 4 ? 1 : 0;
@@ -251,7 +271,7 @@
     return id ? `https://docs.google.com/spreadsheets/d/${id[1]}/gviz/tq?tqx=out:csv&headers=1` : '';
   }
 
-  g.Logica = { norm, distancia, coincide, filtrar, disponibilidad, dinero, repartirPedido, ORDENES,
+  g.Logica = { norm, distancia, coincide, pareceTexto, indiceParecidos, filtrar, disponibilidad, dinero, repartirPedido, ORDENES,
     normalizar, hay, hayAlgo, precioDe, PLAZO, leerCsv, aplicarHoja, urlHoja, pesos, leerDisponible,
     TEMPORADAS, EMOJI_TEMPORADA, leerTemporadas, textoTemporadas, estadoPromo, promoVigente, descuentoPromo };
 })(typeof window !== 'undefined' ? window : globalThis);

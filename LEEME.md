@@ -83,6 +83,11 @@ cambios (`git pull`) antes de armar nada. No cambiar la columna `id`; una fila c
 
 El panel (`admin.html`) descarga y sube la misma tabla en CSV, con las mismas columnas.
 
+- **Lectura segura de la lista (1-dic noche):** la página lee `precios.csv` «en crudo» y calcula su huella (sha) ella
+  misma. Antes usaba la forma normal de GitHub, que devuelve el archivo **vacío** cuando pasa de 1 MB (hoy 0,77 MB y
+  crece con los perfumes de los pedidos): guardar tras una lectura vacía habría borrado la lista. Si llega vacía o sin
+  la columna `id`, no se guarda nada y avisa.
+
 ## Pedidos (`pedidos.html`, 1-dic)
 
 Para anotar los pedidos que les hacen **en persona, por WhatsApp directo o desde la página**, y no perder cuál falta
@@ -107,12 +112,28 @@ conseguir o cobrar. Se abre desde `precios.html` («Pedidos →») o en `…/le-
   cambio se leen poniendo a cada perfume el estado que tenía el pedido. Antes: un solo estado por pedido (volver:
   `git revert aa982bb`).
 - Si dos personas guardan a la vez, la página relee y vuelve a aplicar el cambio (hasta 4 veces): no se pisan.
+- **Todo perfume pedido queda guardado en tu lista (1-dic noche, orden del dueño):** cada 5 minutos la computadora
+  (`datos/pedidos_a_base.py`, lo llama `reconstruir.sh`) mira los perfumes de los pedidos. Si uno no está en
+  `precios.csv`, lo agrega **archivado** (visible = no, «no disponible»): queda en «Archivados» de Perfumes y precios
+  con su precio sugerido, y con un toque («restaurar») pasa a la tienda. No se muestra solo porque un pedido dice que
+  alguien lo quiere, no que tú lo tengas. Si vino de internet, su ficha (foto, notas, año) se guarda también en
+  `datos/extra_internet.json`. Los escritos a mano se buscan en internet una vez: solo se guardan si sale **una sola**
+  ficha que coincide entera con lo escrito (no se adivina). Cada perfume revisado queda marcado (`en_lista`) y no se
+  vuelve a revisar: si lo quitas de tu lista, no regresa solo. En el pedido se ve «· ya guardado en tu lista
+  (archivado)». Volver: quitar la línea de `pedidos_a_base.py` en `reconstruir.sh`.
+- **Búsqueda más rápida (1-dic noche):** la lista de 24.063 perfumes se baja al abrir la página (antes al tocar «Nuevo
+  pedido» o «+ Agregar»); con menos de 5 resultados se suman los que se escriben **casi igual** (una letra mal; dos en
+  palabras de 7 o más), marcados «¿quisiste decir este?»: «channel blue» → Bleu de Chanel, «creed aventis» → Aventus
+  (~25 ms por tecla medido en la computadora); y si la lista no tiene **nada**, a los 2 segundos de dejar de escribir
+  se busca en internet solo (una vez por texto y como mucho una cada 20 s, por el freno de Amazon). Igual en Perfumes
+  y precios.
 
 ## Buscar en internet cualquier perfume (`pedidos.html` y `precios.html`, 1-dic)
 
 Para el perfume que **no está entre los 24.063** de la lista (la lista llega hasta 2024): al buscarlo aparece el botón
-«🌐 Buscar … en internet». Suele contestar en **menos de un minuto** (1-dic: la computadora mira cada 8 segundos
-durante 4,5 de cada 5 minutos y lee las tiendas a la vez: cada búsqueda tarda 5-9 s, antes 14-21 s). Trae:
+«🌐 Buscar … en internet». Suele contestar en **menos de medio minuto** (1-dic noche: la computadora mira cada 3 segundos, antes 8,
+durante 4,5 de cada 5 minutos, preguntando a GitHub «¿cambió algo?»: si no cambió no se baja nada ni se gasta cupo;
+el celular revisa cada 2 s, antes 4; cada búsqueda tarda 5-9 s, antes 14-21 s). Trae:
 
 - **La ficha** de Fragrantica (la enciclopedia de perfumes), **igual que en el catálogo**: foto, marca, año, familia,
   concentración, temporadas, notas de salida, corazón y fondo **en español**, «lo que más se siente» y la descripción.

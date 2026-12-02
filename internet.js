@@ -6,7 +6,7 @@
  *   2. la computadora (datos/buscar_internet.py; desde el 1-dic se queda mirando cada 8 segundos durante 4,5 de cada
  *      5 minutos) busca la ficha en Fragrantica (la encuentra con Bing), los precios en Liverpool, Sephora y Amazon
  *      México (a la vez: 5-10 s), calcula el precio sugerido con la regla de la tienda, y lo escribe ahí;
- *   3. el celular revisa cada 4 segundos y lo muestra.
+ *   3. el celular revisa cada 2 segundos y lo muestra (1-dic noche: antes 4).
  * Cada producto de tienda que se reconoce como un perfume de Fragrantica trae su ficha (f.de_oferta) y su botón para
  * agregarlo, con el nombre limpio de Fragrantica y su propio precio sugerido (f.sugerido).
  * Si alguien ya buscó lo mismo en los últimos 2 días, sale al instante.
@@ -84,7 +84,7 @@
       const s = Math.round((Date.now() - t0) / 1000);
       if (s > ESPERA_MAX) throw new Error('la computadora de la tienda no contestó en 7 minutos. ¿Está prendida y con internet? La búsqueda quedó anotada: vuelve a pulsar el botón más tarde y saldrá el resultado.');
       alAvanzar(`Buscando en internet… la computadora de la tienda suele contestar en menos de un minuto (van ${s < 60 ? s + ' s' : Math.floor(s / 60) + ' min ' + (s % 60) + ' s'}). Puedes seguir usando la página.`);
-      await dormir(4000);
+      await dormir(2000);   // 1-dic noche: antes 4000; la computadora ahora mira cada 3 s
       try {
         const { d } = await leer();
         const b = d.busquedas.find((x) => x.id === id);

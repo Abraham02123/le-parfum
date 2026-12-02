@@ -5,7 +5,7 @@
 # puede leer Liverpool, Amazon ni Fragrantica por sí mismo (los navegadores lo bloquean), esta computadora sí.
 #
 # Qué hace: si ya hay otra búsqueda corriendo, sale (candado buscar.lock/; se libera solo a los 10 minutos). Si no,
-# corre datos/buscar_internet.py, que mira busquedas.json cada 8 s durante ~4,5 min (1-dic: antes una sola
+# corre datos/buscar_internet.py, que mira busquedas.json cada 3 s durante ~4,5 min (1-dic: antes una sola
 # vez por vuelta, y el celular esperaba hasta 5 min), contesta cada búsqueda (~5-10 s, tiendas a la vez) y escribe el
 # resultado en el mismo archivo para que el celular lo muestre.
 # No toca la carpeta de la tienda ni su candado (reconstruir.lock): trabaja solo sobre el repositorio privado.
