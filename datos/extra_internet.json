@@ -175,5 +175,40 @@
   "arabe": false,
   "marca_slug": "yves-saint-laurent",
   "nombre_slug": "libre-santal-couture"
+ },
+ {
+  "fid": 94983,
+  "marca": "Yves Saint Laurent",
+  "nombre": "MYSLF Le Parfum",
+  "genero": "hombre",
+  "anio": 2024,
+  "acordes": [
+   "white floral",
+   "vanilla",
+   "woody",
+   "citrus",
+   "sweet",
+   "amber",
+   "fresh spicy",
+   "warm spicy"
+  ],
+  "salida": [
+   "black pepper"
+  ],
+  "corazon": [
+   "orange blossom"
+  ],
+  "fondo": [
+   "bourbon vanilla",
+   "amber",
+   "woody notes",
+   "patchouli"
+  ],
+  "nota": 4.32,
+  "votos": 5848,
+  "fuente": "https://www.fragrantica.com/perfume/Yves-Saint-Laurent/MYSLF-Le-Parfum-94983.html",
+  "arabe": false,
+  "marca_slug": "yves-saint-laurent",
+  "nombre_slug": "myslf-le-parfum"
  }
 ]
