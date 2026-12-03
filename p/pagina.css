@@ -23,3 +23,6 @@
   .producto-foto { position: static; padding: 12px; max-width: 360px; margin: 0 auto; width: 100%; }
   .pagina-fija .volver { font-size: 14px; padding: 0 12px; }
 }
+@media (max-width: 620px) {
+  .rejilla-marca { grid-template-columns: repeat(3, minmax(0, 1fr)); } /* 3 por fila en el teléfono, como la portada (2-dic) */
+}

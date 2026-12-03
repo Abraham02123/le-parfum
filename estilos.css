@@ -309,6 +309,7 @@ body { font-feature-settings: "lnum" 1; }   /* «font:» de cada título borra f
   .tiras { justify-content: flex-start; overflow-x: auto; min-height: 250px; scrollbar-width: none; padding-left: 4px; padding-right: 4px; }
   .tira { height: 220px !important; width: 50px; }
   .cuerpo { grid-template-columns: 1fr; }
+  .rejilla { grid-template-columns: repeat(auto-fill, minmax(170px, 1fr)); gap: 30px 16px; } /* tableta: nunca menos de 3 por fila (2-dic) */
   .solo-movil { display: inline-flex !important; }
   .filtros { position: fixed; inset: auto 0 0 0; top: auto; z-index: 55; max-height: 86vh; background: var(--papel); border-radius: 14px 14px 0 0;
     padding: 18px 20px 16px; box-shadow: 0 -20px 50px -10px rgba(0,0,0,.35); transform: translateY(105%); transition: transform .28s ease; visibility: hidden; }
@@ -334,13 +335,29 @@ body { font-feature-settings: "lnum" 1; }   /* «font:» de cada título borra f
   .portada h1 span { font-size: 23px; }
   .lema { font-size: 16px; }
   .catalogo { padding: 0 14px 30px; scroll-margin-top: 120px; }
-  .rejilla { grid-template-columns: 1fr 1fr; gap: 26px 12px; }
-  .foto { padding: 8px; }
-  .tarjeta h3 { font-size: 17px; }
-  .t-pie { flex-direction: column; align-items: stretch; gap: 8px; }
-  .t-precios { grid-template-columns: 1fr; gap: 6px; }
-  .opcion-precio { flex-direction: row; justify-content: space-between; align-items: center; min-height: 44px; padding: 6px 22px 6px 10px; }
-  .opcion-precio.hay::after { top: 50%; right: 8px; margin-top: -4px; }
+  /* 3 perfumes por fila en el teléfono (pedido 2-dic; antes 2): cada tarjeta mide ~115 px de ancho en un
+     celular de 390, así que todo lo de adentro baja de tamaño. Antes: 1fr 1fr, foto 8px, nombre 17px,
+     precio en una sola línea. Copia del archivo anterior en el historial de git. */
+  .catalogo { padding-left: 10px; padding-right: 10px; }
+  .rejilla { grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 18px 8px; }
+  .foto { padding: 4px; border-radius: 8px; }
+  .fav { width: 28px; height: 28px; top: 3px; right: 3px; }
+  .fav svg { width: 15px; }
+  .sello { top: 5px; left: 5px; font-size: 10px; padding: 2px 6px; }
+  .datos-tarjeta { padding-top: 7px; }
+  .t-marca { font-size: 10.5px; letter-spacing: .02em; white-space: nowrap; overflow: hidden; text-overflow: ellipsis; }
+  .tarjeta h3 { font-size: 14px; line-height: 1.15; margin: 2px 0 4px; overflow-wrap: anywhere;
+    display: -webkit-box; -webkit-line-clamp: 3; -webkit-box-orient: vertical; overflow: hidden; }
+  .t-familia { font-size: 10.5px; gap: 4px; margin: 0 0 6px; flex-wrap: wrap; line-height: 1.25; }
+  .t-familia i { width: 7px; height: 7px; }
+  .t-temporadas { font-size: 10px; letter-spacing: 0; margin-left: 0; }
+  .t-pie { flex-direction: column; align-items: stretch; gap: 6px; }
+  .t-precios { grid-template-columns: 1fr; gap: 4px; }
+  .opcion-precio { flex-direction: column; align-items: flex-start; justify-content: center; min-height: 40px; padding: 4px 6px; gap: 0; }
+  .opcion-precio .op-caja { font-size: 10.5px; }
+  .opcion-precio .op-precio { font-size: 13.5px; }
+  .opcion-precio.hay::after { top: 6px; right: 6px; width: 6px; height: 6px; margin-top: 0; }
+  .disp { font-size: 10.5px; margin-top: 5px; line-height: 1.25; }
   .agregar { width: 100%; padding: 9px; }
   .barra { flex-wrap: wrap; gap: 10px; }
   .conteo { order: 3; flex-basis: 100%; }
