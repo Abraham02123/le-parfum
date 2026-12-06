@@ -14,8 +14,11 @@ Costo: **0**. No se instala nada: son archivos sueltos que abre cualquier navega
 mensaje de WhatsApp muestran subtotal, descuento, «te ahorras $X (Y %)» y total rebajado (también junto al total del
 paso de pedido); antes del 1-dic el carrito ya le enseña al cliente cuánto pagaría y cuánto se ahorraría con lo que lleva; cuenta perfumes (unidades), con caja o sin caja; con
 5 o más se queda el 20 %. Pasado `hasta` todo desaparece solo. La imagen que sale al compartir el enlace también
-cambia sola (`imagen_compartir.sh`: `img/compartir_diciembre.jpg` en esas fechas, `img/compartir_fragancias.jpg` el
+cambia sola (`imagen_compartir.sh`: `img/compartir_diciembre_2.jpg` en esas fechas, `img/compartir_fragancias_2.jpg` el
 resto); `reconstruir.sh` vuelve a publicar cuando la fecha la cambia. Ninguna de las dos dice ya «500 perfumes».
+Desde el 5-dic las arma `python -I datos/imagen_compartir.py` con los colores del logo (azul marino #0B1140 y dorado
+#CFA14C) a partir de `datos/fuente_compartir.jpg`; para cambiar un texto o un color se edita ese guion y se vuelve a correr.
+Si se cambia la imagen, cambiar también su nombre (`_3`…): WhatsApp guarda la vista previa por dirección.
 
 👉 **Los pasos para ponerla en internet, uno por uno, están en `GUIA_PASOS.md`.**
 
