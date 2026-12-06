@@ -179,5 +179,16 @@ ${p0.id},si
     for (const [r, c, s] of [[500, 700, 550], [990, 700, 550], [1000, 700, 550], [1730, 1150, 650], [2512, 1600, 900], [2890, 1800, 1000], [4321, 2400, 1350], [6999, 3150, 1750], [7000, 3150, 1750], [12000, 3150, 1750]])
       ok(JSON.stringify(f(r)) === JSON.stringify([c, s]), `regla del editor en ${r}: ${f(r)} y debía ${c}/${s}`);
   }
+  // 5-dic (orden del dueño): la versión que no hay sale en gris y no se puede elegir.
+  const pSin = { disponible: 'sin_caja' }, pAmbas = { disponible: 'ambas' }, pNo = { disponible: 'no' };
+  ok(L.SE_PUEDE_ENCARGAR === false, 'la tienda no deja encargar lo que no hay (5-dic)');
+  ok(L.elegible(pSin, 'sin') && !L.elegible(pSin, 'con'), 'solo sin caja → «con caja» no se elige');
+  ok(L.elegible(pAmbas, 'con') && L.elegible(pAmbas, 'sin'), 'las dos → las dos se eligen');
+  ok(!L.elegible(pNo, 'con') && !L.elegible(pNo, 'sin') && !L.elegibleAlgo(pNo), 'no disponible → ninguna se elige');
+  ok(!/conseguimos/i.test(L.disponibilidad(pNo).texto), 'el aviso ya no promete conseguirlo');
+  const css = fs.readFileSync(__dirname + '/estilos.css', 'utf8');
+  ok(/\.opcion-precio\.agotado[^{]*\{[^}]*pointer-events:\s*none/.test(css), 'la versión agotada no se puede tocar (css)');
+  const tjs = fs.readFileSync(__dirname + '/tienda.js', 'utf8');
+  ok(/if \(!L\.elegible\(p, caja\)\) return;/.test(tjs), 'agregar() rechaza la versión que no hay');
   console.log(`TODAS OK (${n} comprobaciones)`);
 })().catch((e) => { console.error('FALLA:', e.message); process.exit(1); });

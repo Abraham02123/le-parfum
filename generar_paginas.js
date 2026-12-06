@@ -101,10 +101,10 @@ for (const p of cat) {
         <p class="f-marca"><a href="marca-${slug(p.marca)}.html">${esc(p.marca)}</a></p>
         <h1>${esc(p.nombre)}</h1>
         <ul class="f-detalles">${detalles.map((x) => `<li>${esc(x)}</li>`).join('')}${(p.temporadas || []).length ? `<li class="f-temporadas">${esc(L.textoTemporadas(p))}</li>` : ''}</ul>
-        <div class="f-opciones">${[['con', 'Con caja'], ['sin', 'Sin caja']].map(([k, t]) => `<a class="opcion-ficha${L.hay(p, k) ? ' hay' : ''}" data-caja="${k}" href="../#p=${p.id}"><span class="op-caja">${t}</span><b class="op-precio">${dinero(L.precioDe(p, k))}</b><small>${L.hay(p, k) ? 'Disponible ahora' : 'Te lo conseguimos en 2 días a 1 semana'}</small></a>`).join('')}</div>
+        <div class="f-opciones">${[['con', 'Con caja'], ['sin', 'Sin caja']].map(([k, t]) => `<a class="opcion-ficha${L.hay(p, k) ? ' hay' : ''}${L.elegible(p, k) ? '' : ' agotado'}" data-caja="${k}"${L.elegible(p, k) ? ` href="../#p=${p.id}"` : ' aria-disabled="true"'}><span class="op-caja">${t}</span><b class="op-precio">${dinero(L.precioDe(p, k))}</b><small>${L.hay(p, k) ? 'Disponible ahora' : L.elegible(p, k) ? 'Te lo conseguimos en 2 días a 1 semana' : L.TEXTO_NO_HAY}</small></a>`).join('')}</div>
         ${C.preciosReferencia ? '<p class="f-nota-precio">Precio de referencia. Te confirmamos el precio final y la presentación por WhatsApp antes de enviar.</p>' : ''}
         <p class="disp ${d.clase}">${esc(d.texto)}</p>
-        <div class="f-comprar"><a class="btn btn-tinta" href="../#p=${p.id}">Pedir este perfume</a></div>
+        <div class="f-comprar"${L.elegibleAlgo(p) ? '' : ' hidden'}><a class="btn btn-tinta" href="../#p=${p.id}">Pedir este perfume</a></div>
         ${(p.acordes || []).length ? `<section class="f-acordes"><h2>Cómo huele</h2>${p.acordes.slice(0, 5).map((a, i) => `<div class="acorde"><span>${esc(a)}</span><b style="--ancho:${100 - i * 16}%"></b></div>`).join('')}</section>` : ''}
         ${(p.notas_salida || p.notas_corazon || p.notas_fondo) ? `<section class="f-piramide"><h2>Sus notas</h2>${piramide('Salida', p.notas_salida)}${piramide('Corazón', p.notas_corazon)}${piramide('Fondo', p.notas_fondo)}</section>` : ''}
         ${p.descripcion ? `<p class="f-desc">${esc(p.descripcion)}</p>` : ''}

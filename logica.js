@@ -74,6 +74,13 @@
   const hayAlgo = (p) => estado(p) !== 'no';
   // ¿Esa versión se entrega ya? caja = 'con' | 'sin'
   const hay = (p, caja) => { const e = estado(p); return e === 'ambas' || e === (caja === 'con' ? 'con_caja' : 'sin_caja'); };
+  // 5-dic, orden del dueño: «los perfumes que no tengan disponible ya sea caja o sin caja, no se pueda seleccionar y
+  // esté como en gris». Antes (27-nov) la versión que no había se podía pedir igual («te lo conseguimos»).
+  // Para volver a eso: SE_PUEDE_ENCARGAR = true.
+  const SE_PUEDE_ENCARGAR = false;
+  const elegible = (p, caja) => SE_PUEDE_ENCARGAR || hay(p, caja);
+  const elegibleAlgo = (p) => SE_PUEDE_ENCARGAR || hayAlgo(p);
+  const TEXTO_NO_HAY = 'No disponible';
   const precioDe = (p, caja) => +(caja === 'con' ? p.precio_con_caja : p.precio_sin_caja) || +p.precio || 0;
   // Completa los campos nuevos si faltan (datos viejos o de demostración). «precio» = el más barato de los dos:
   // es el que usan los filtros y el orden por precio.
@@ -121,7 +128,7 @@
     if (e === 'ambas') return { texto: 'Disponible: saldo con caja y sin caja', clase: 'ok' };
     if (e === 'con_caja') return { texto: 'Disponible: saldo con caja', clase: 'ok' };
     if (e === 'sin_caja') return { texto: 'Disponible: saldo sin caja', clase: 'ok' };
-    return { texto: 'No disponible: ' + PLAZO, clase: 'encargo' };
+    return { texto: SE_PUEDE_ENCARGAR ? 'No disponible: ' + PLAZO : 'No disponible por ahora', clase: 'encargo' };
   }
 
   function dinero(n, cfg) {
@@ -272,6 +279,6 @@
   }
 
   g.Logica = { norm, distancia, coincide, pareceTexto, indiceParecidos, filtrar, disponibilidad, dinero, repartirPedido, ORDENES,
-    normalizar, hay, hayAlgo, precioDe, PLAZO, leerCsv, aplicarHoja, urlHoja, pesos, leerDisponible,
+    normalizar, hay, hayAlgo, elegible, elegibleAlgo, SE_PUEDE_ENCARGAR, TEXTO_NO_HAY, precioDe, PLAZO, leerCsv, aplicarHoja, urlHoja, pesos, leerDisponible,
     TEMPORADAS, EMOJI_TEMPORADA, leerTemporadas, textoTemporadas, estadoPromo, promoVigente, descuentoPromo };
 })(typeof window !== 'undefined' ? window : globalThis);

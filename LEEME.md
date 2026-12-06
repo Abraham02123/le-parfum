@@ -3,7 +3,8 @@
 Catálogo de perfumes (los que están con `visible = si` en `precios.csv`; empezó con 500) con foto del frasco, buscador que perdona errores de escritura, categorías
 (mujer, hombre, unisex, árabes, diseñador, nicho), filtros (familia de aroma, marca, precio;
 concentración y tamaño aparecen solos cuando se cargan esos datos), orden (destacados, más populares, precio, novedades, nombre), ficha con «cómo huele», notas y
-parecidos, carrito y pedido. Lo agotado se sigue mostrando y se puede pedir «por encargo».
+parecidos, carrito y pedido. Lo agotado se sigue mostrando, pero desde el 5-dic la versión que no hay (con caja o sin caja) sale en gris y no se
+puede elegir (interruptor `SE_PUEDE_ENCARGAR` en `logica.js`; en `true` vuelve el «por encargo» de antes).
 
 Costo: **0**. No se instala nada: son archivos sueltos que abre cualquier navegador.
 
@@ -40,8 +41,9 @@ Cada vez que se vuelve a correr sube los cambios; la tienda se actualiza en 1-2 
 Desde el 27-nov ya no hay hoja de Google (el dueño no tiene espacio en Google). Todo vive en **`precios.csv`**,
 dentro de la propia tienda: `id, marca, nombre, sin caja, con caja, disponible, temporadas, visible`.
 
-- **Disponibilidad**: `con caja`, `sin caja`, `con y sin caja` o `no disponible` (la tienda dice «te lo conseguimos
-  en 2 días a 1 semana»).
+- **Disponibilidad**: `con caja`, `sin caja`, `con y sin caja` o `no disponible`. Desde el 5-dic
+  (orden del dueño) la versión que no hay sale en gris y no se puede elegir; un perfume «no disponible» se ve con
+  las dos en gris y sin botón de pedir. Antes decía «te lo conseguimos en 2 días a 1 semana» y se podía pedir igual.
 - **Temporadas** (épocas del año): una o varias de `Primavera / Verano / Otoño / Invierno` (o `todo el año`).
   Las iniciales las calcula `datos/armar_catalogo.py` con los 5 olores principales de cada perfume: frescos y
   cítricos → primavera y verano; vainilla, ámbar, cuero, tabaco → otoño e invierno; en medio → primavera y otoño;

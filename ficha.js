@@ -38,11 +38,15 @@
       return;
     }
     el.querySelectorAll('.opcion-ficha[data-caja]').forEach((a) => {
-      const k = a.dataset.caja, hay = L.hay(p, k);
+      const k = a.dataset.caja, hay = L.hay(p, k), se = L.elegible(p, k);
       a.classList.toggle('hay', hay);
+      a.classList.toggle('agotado', !se);   // 5-dic: la versión que no hay, en gris y sin enlace
+      if (se) { a.setAttribute('href', '../#p=' + p.id); a.removeAttribute('aria-disabled'); }
+      else { a.removeAttribute('href'); a.setAttribute('aria-disabled', 'true'); }
       const b = a.querySelector('.op-precio'); if (b) b.textContent = dinero(L.precioDe(p, k));
-      const s = a.querySelector('small'); if (s) s.textContent = hay ? 'Disponible ahora' : 'Te lo conseguimos en 2 días a 1 semana';
+      const s = a.querySelector('small'); if (s) s.textContent = hay ? 'Disponible ahora' : se ? 'Te lo conseguimos en 2 días a 1 semana' : L.TEXTO_NO_HAY;
     });
+    el.querySelectorAll('.f-comprar').forEach((x) => { x.hidden = !L.elegibleAlgo(p); });
     const d = L.disponibilidad(p), disp = el.querySelector('.disp');
     if (disp) { disp.className = 'disp ' + d.clase; disp.textContent = d.texto; }
     const t = el.querySelector('.f-temporadas'); if (t && p.temporadas.length) t.textContent = L.textoTemporadas(p);

@@ -151,6 +151,11 @@ body { font-feature-settings: "lnum" 1; }   /* «font:» de cada título borra f
 .op-caja { font-size: 12.5px; color: var(--suave); }
 .op-precio { font-size: 16px; font-weight: 500; }
 .opcion-precio.hay::after, .opcion-ficha.hay::after { content: ''; position: absolute; top: 9px; right: 9px; width: 8px; height: 8px; border-radius: 50%; background: var(--salvia); }
+/* 5-dic: la versión que no hay, en gris y sin poder elegirse */
+.opcion-precio.agotado, .opcion-ficha.agotado { background: #eeeeec; border-color: #dcdcd8; color: #9a9a96; filter: grayscale(1);
+  opacity: .6; cursor: not-allowed; pointer-events: none; }
+.opcion-precio.agotado .op-caja, .opcion-precio.agotado .op-precio, .opcion-ficha.agotado .op-caja, .opcion-ficha.agotado .op-precio, .opcion-ficha.agotado small, .opcion-precio.agotado small { color: #9a9a96; }
+.opcion-precio.agotado::after, .opcion-ficha.agotado::after { display: none; }
 .f-elige { margin: 4px 0 8px; font-size: 14px; color: var(--suave); }
 .f-opciones { display: grid; grid-template-columns: 1fr 1fr; gap: 10px; }
 .opcion-ficha { padding: 12px 14px; min-height: 76px; }

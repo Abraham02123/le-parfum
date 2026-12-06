@@ -94,12 +94,14 @@
 
   // ── Catálogo ────────────────────────────────────────────────────────────
   // Cada perfume tiene dos versiones con su precio (27-nov): con caja y sin caja. Cada botón agrega esa versión.
-  // La versión que hay ahora se marca con un punto verde; la otra se puede pedir igual (te lo conseguimos).
+  // La versión que hay ahora se marca con un punto verde. 5-dic (orden del dueño): la que no hay va en gris y no se
+  // puede elegir; antes se podía pedir igual («te lo conseguimos»). Volver: L.SE_PUEDE_ENCARGAR = true en logica.js.
   const CAJAS = [['con', 'Con caja'], ['sin', 'Sin caja']];
   const opciones = (p, clase, etiqueta, sub) => CAJAS.map(([caja, t]) => {
-    const h = L.hay(p, caja);
-    return `<button class="${clase}${h ? ' hay' : ''}" data-agregar="${p.id}" data-caja="${caja}" aria-label="${etiqueta(caja)}">
-      <span class="op-caja">${t}</span><b class="op-precio">${dinero(L.precioDe(p, caja))}</b>${sub ? `<small>${sub(h)}</small>` : ''}</button>`;
+    const h = L.hay(p, caja), se = L.elegible(p, caja);
+    // 5-dic: la versión que no hay va en gris y no se puede elegir (L.SE_PUEDE_ENCARGAR = false).
+    return `<button class="${clase}${h ? ' hay' : ''}${se ? '' : ' agotado'}" data-agregar="${p.id}" data-caja="${caja}"${se ? '' : ' disabled aria-disabled="true"'} aria-label="${se ? etiqueta(caja) : t + ': no disponible'}">
+      <span class="op-caja">${t}</span><b class="op-precio">${dinero(L.precioDe(p, caja))}</b>${sub ? `<small>${se ? sub(h) : L.TEXTO_NO_HAY}</small>` : ''}</button>`;
   }).join('');
   // Épocas del año en la tarjeta: solo los dibujitos (🌸 ☀️ 🍂 ❄️), con el texto para quien pasa el dedo o usa lector.
   const epocas = (p) => (p.temporadas || []).length
@@ -213,6 +215,7 @@
   function agregar(id, caja) {
     caja = caja === 'con' ? 'con' : 'sin';
     const p = catalogo.find((x) => String(x.id) === String(id)); if (!p) return;
+    if (!L.elegible(p, caja)) return; // 5-dic: la versión que no hay no entra al carrito
     window.Contar && Contar('carrito', nombreCompleto(p), caja + ' caja', L.precioDe(p, caja));
     const l = carrito.find((x) => mismaLinea(x, id, caja));
     if (l) l.cantidad = Math.min(50, l.cantidad + 1); else carrito.push({ perfume_id: p.id, caja, cantidad: 1 });
@@ -457,7 +460,7 @@
       const fav = e.target.closest('[data-fav]');
       if (fav) { alternarFav(fav.dataset.fav); return; }
       const ver = e.target.closest('[data-ver]'), ag = e.target.closest('[data-agregar]'), comp = e.target.closest('[data-compartir]');
-      if (ag) { agregar(ag.dataset.agregar, ag.dataset.caja); return; }
+      if (ag) { if (!ag.disabled) agregar(ag.dataset.agregar, ag.dataset.caja); return; }
       // El nombre es un enlace a la página propia del perfume (para Google y para abrir en otra pestaña);
       // un clic normal abre la ficha aquí mismo, sin salir de la tienda.
       if (ver) { if (ver.tagName === 'A' && (e.ctrlKey || e.metaKey || e.shiftKey)) return; e.preventDefault(); abrirFicha(ver.dataset.ver); return; }
