@@ -210,5 +210,38 @@
   "arabe": false,
   "marca_slug": "yves-saint-laurent",
   "nombre_slug": "myslf-le-parfum"
+ },
+ {
+  "fid": 120986,
+  "marca": "Valentino",
+  "nombre": "Valentino Uomo Born in Roma Purple Melancholia",
+  "genero": "hombre",
+  "anio": 2026,
+  "acordes": [
+   "coconut",
+   "lavender",
+   "warm spicy",
+   "aromatic",
+   "sweet",
+   "amber",
+   "lactonic",
+   "vanilla"
+  ],
+  "salida": [
+   "cardamom"
+  ],
+  "corazon": [
+   "coconut",
+   "lavender"
+  ],
+  "fondo": [
+   "amberwood"
+  ],
+  "nota": 4.08,
+  "votos": 2823,
+  "fuente": "https://www.fragrantica.com/perfume/Valentino/Valentino-Uomo-Born-in-Roma-Purple-Melancholia-120986.html",
+  "arabe": false,
+  "marca_slug": "valentino",
+  "nombre_slug": "valentino-uomo-born-in-roma-purple-melancholia"
  }
 ]
